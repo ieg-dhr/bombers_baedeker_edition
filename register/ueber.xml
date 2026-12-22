@@ -6,8 +6,16 @@
     <p>Diese Website zeigt den Bomber’s Baedeker als Scan und als Text. Sie ist ein Prototyp, an dem Aufbau, Suche und Firmenregister erprobt werden.</p>
     <div>
       <head>Was von der Quelle stammt und was von der Edition</head>
-      <p>Der Text der Quelle steht in Schwarz. Was die Edition ergänzt, steht in <hi>Blau</hi>: umgerechnete Koordinaten, Berichtigungen, Firmenbezüge und Links zu Normdaten. Verantwortlich ist das DH Lab.</p>
-      <p>Grundlage ist die <ref target="https://doi.org/10.5281/zenodo.25518486">TEI-Edition, Version v2</ref>. Welche Schreibweisen dort vereinheitlicht wurden, steht im Header der TEI-Datei. Kolumnentitel und Kustoden des Drucks fehlen in der Transkription.</p>
+      <p>Maßgeblich ist der Druck, wie ihn die Scans der Universitätsbibliothek Mainz zeigen. Sein Wortlaut steht in Schwarz. Was die Edition ergänzt, steht in <hi>Blau</hi>, im laufenden Text zusätzlich in eckigen Klammern. Verantwortlich für die Ergänzungen ist das DH Lab. Im Text sind es:</p>
+      <list>
+        <item>Angaben, die der Druck nur einmal für eine ganze Gruppe von Betrieben macht: der Standort, etwa <hi>[Reinickendorf West Waldstr.]</hi>, und die Priorität, etwa [2] statt (2).</item>
+        <item>Aufgelöste Unterführungszeichen: " " " <hi>[Focke Wulf G.m.b.H.]</hi> Hastedt.</item>
+        <item>Berichtigte Druckfehler: Ashaffenburg <hi>[Aschaffenburg]</hi>.</item>
+        <item>Eine Überschrift, die im Druck fehlt: <hi>[Public Utility Services]</hi> bei Finkenheerd.</item>
+      </list>
+      <p>Über dem Text kommen umgerechnete und berichtigte Koordinaten, Firmenbezüge und Links zu Normdaten hinzu. Listen, Karte und Suche zeigen Namen mit der Ergänzung, aber ohne die Unterführungszeichen und Druckfehler. Prioritäten stehen dort immer in runden Klammern. Die Suche findet beide Schreibweisen.</p>
+      <p>Überschriften der Branchen lauten auf den Ortsseiten wie im Druck. Für Suche, Karte und die Links zu den Branchen sind sie vereinheitlicht: Aus „Aircraft and Aero Engines“ wird „Aircraft and Aero-Engines“.</p>
+      <p>Grundlage ist die TEI-Edition in der <ref target="https://doi.org/10.5281/zenodo.25521563">Version v3</ref> auf Zenodo. Was sie gegenüber früheren Versionen ändert, steht im <ref target="https://github.com/ieg-dhr/bombers_baedeker/blob/v3/tei/CHANGELOG.md">Änderungsverzeichnis</ref>, welche Regeln für die Transkription gelten, im Header der TEI-Datei. Kolumnentitel und Kustoden des Drucks fehlen in der Transkription.</p>
     </div>
     <div>
       <head>Prioritäten</head>
@@ -31,7 +39,6 @@
         <item>Scans gibt es für 34 Seiten, darunter Kassel, Mainz, Schweinfurt und Stuttgart. Die übrigen Seiten verweisen auf die Universitätsbibliothek Mainz.</item>
         <item>Vorwort, Register und die beiden Karten des Buchs fehlen.</item>
         <item>Firmenname und Standort stehen in der TEI-Datei noch in einem Feld, etwa „Carl Zeiss Carl Zeiss Str.“</item>
-        <item>Einwohnerzahlen haben in der TEI-Datei einen Punkt, wo der Druck ein Komma setzt: 8.000 statt 8,000.</item>
         <item>Die Oberfläche gibt es nur auf Deutsch.</item>
       </list>
     </div>

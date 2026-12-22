@@ -4,7 +4,7 @@
   const RANG = { "1+": 4, 1: 3, 2: 2, 3: 1, "-": 0, "": -1 };
   const FARBE = { 4: "#102c57", 3: "#2b5a9b", 2: "#6f94c8", 1: "#b3c7e3", 0: "#ffffff", "-1": "#ffffff" };
   const KLASSE = { "1+": "p1plus", 1: "p1", 2: "p2", 3: "p3", "-": "p0" };
-  const lesbar = (b) => b.replaceAll("_", " ").replace("Textiles Rayon", "Textiles, Rayon");
+  const lesbar = (b) => b.replaceAll("_", " ").replace("Textiles Rayon Pulp", "Textiles, Rayon, Pulp");
 
   const karte = L.map("karte", { minZoom: 5, maxZoom: 10, zoomSnap: 0.5, preferCanvas: true, maxBounds: [[44.5, -4], [58.5, 26]] });
   const flaeche = (g, stil) => L.geoJSON(g, { interactive: false, style: stil }).addTo(karte);
@@ -19,7 +19,8 @@
   daten.branchen.map((b, i) => [b, i]).sort((a, b) => summe[b[1]] - summe[a[1]]).forEach(([b, i]) => {
     const l = document.createElement("label");
     l.innerHTML = `<input type="checkbox" value="${i}" checked> <span lang="en"></span> <span class="anzahl">${summe[i]}</span>`;
-    l.children[1].textContent = lesbar(b);
+    l.children[1].textContent = b ? lesbar(b) : "ohne Angabe";
+    if (!b) l.children[1].removeAttribute("lang");
     kasten.append(l);
   });
 

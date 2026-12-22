@@ -1,19 +1,19 @@
 """Zerlegt die TEI-Datei der Edition in eine Datei je Ort.
 
 Eingabe:  data/quelle/bombers_baedeker.xml (von shellscripts/fetch_data.sh geholt)
-Ausgabe:  data/editions/ort-*.xml          je Ort eine TEI-Datei mit IDs für alle Einträge
+Ausgabe:  data/editions/ort-*.xml          je Ort eine TEI-Datei
           data/indices/listplace.xml       Ortsregister
           data/json/orte.json              Orte und Einträge für Karten und Suche
 
-Am Text wird nichts geändert. Ergänzt werden nur xml:id und, wenn ein Ort mitten
-auf einer Seite beginnt, ein vorangestellter Seitenumbruch (rend="beginnt-auf").
+Die IDs stammen aus der TEI-Datei (ab Version v3). Am Text wird nichts geändert.
+Ergänzt wird nur, wenn ein Ort mitten auf einer Seite beginnt, ein vorangestellter
+Seitenumbruch (rend="beginnt-auf").
 """
 
 import copy
 import json
 import re
 import shutil
-import unicodedata
 from pathlib import Path
 
 from lxml import etree
@@ -48,11 +48,25 @@ def text(node):
     return re.sub(r"\s+", " ", "".join(teile)).strip()
 
 
-def slug(name):
-    for a, b in (("ä", "ae"), ("ö", "oe"), ("ü", "ue"), ("ß", "ss")):
-        name = name.lower().replace(a, b)
-    name = unicodedata.normalize("NFKD", name).encode("ascii", "ignore").decode()
-    return re.sub(r"[^a-z0-9]+", "-", name).strip("-")
+def fassung(node, art):
+    """Text eines Eintrags in einer von zwei Fassungen.
+
+    art="druck": Wortlaut des Drucks, ohne alle Ergänzungen des DH Lab.
+    art="lese":  Lesefassung für Listen, Karte und Suche. Was das DH Lab ergänzt
+                 oder berichtigt, steht in eckigen Klammern: [Focke Wulf G.m.b.H.] Hastedt
+    """
+    if node is None:
+        return ""
+    ergaenzt = {T + "reg", T + "corr", T + "supplied"}
+    raus = {T + "unit"} | (ergaenzt if art == "druck" else {T + "orig", T + "sic"})
+
+    def lauf(e):
+        if e.tag in raus:
+            return ""
+        innen = (e.text or "") + "".join((lauf(k) if isinstance(k.tag, str) else "") + (k.tail or "") for k in e)
+        return f"[{innen.strip()}]" if e.tag in ergaenzt else innen
+
+    return re.sub(r"\s+", " ", lauf(node)).strip()
 
 
 def anzeige(name):
@@ -99,10 +113,8 @@ def zerlege():
         ort.tail = None
         name = text(ort.find(f"{T}placeName/{T}settlement"))
         region = text(ort.find(f"{T}placeName/{T}region"))
-        kennung = slug(e.get("n"))
-        if kennung in ids:
-            kennung = f"{kennung}-{slug(region) or '2'}"
-        assert kennung not in ids, kennung
+        kennung = e.get(XID)
+        assert kennung and kennung not in ids, f"Ort ohne eindeutige xml:id: {name}"
         ids.add(kennung)
 
         # Beginnt der Ort auf einer schon laufenden Seite?
@@ -117,19 +129,20 @@ def zerlege():
             if x.tag == T + "pb":
                 lfd = x
             if x is not ort and x.tag == T + "item" and x.getparent().get("type") == "companies_public-facilities":
-                nr = len(eintraege) + 1
-                x.set(XID, f"{kennung}.{nr}")
+                assert (x.get(XID) or "").startswith(kennung + "."), f"Eintrag ohne xml:id bei {name}"
                 kopf = x.find(T + "label")
                 pb = kopf.find(T + "pb") if kopf is not None else None
                 erste_seite = pb if pb is not None and not (kopf.text or "").strip() else lfd
                 branche = next((l.get("n") for o in x.iterancestors(T + "item") for l in o.findall(T + "label") if l.get("n")), "")
+                name_lese, name_druck = fassung(kopf, "lese"), fassung(kopf, "druck")
                 eintraege.append({
-                    "id": f"{kennung}.{nr}",
-                    "name": text(kopf) or text(x)[:80],
+                    "id": x.get(XID),
+                    "name": name_lese or fassung(x, "lese")[:80],
+                    "name_druck": name_druck if name_druck != name_lese else "",
                     "branche": branche,
                     "prio": prio(x),
                     "seite": erste_seite.get("n"),
-                    "text": " ".join(text(c) for c in x if isinstance(c.tag, str) and c.tag not in (T + "label", T + "measure")),
+                    "text": " ".join(fassung(c, "lese") for c in x if isinstance(c.tag, str) and c.tag not in (T + "label", T + "measure")),
                 })
 
         wahl = ort.find(f"{T}placeName/{T}choice")
@@ -145,7 +158,7 @@ def zerlege():
             "meilen": int(meilen.group()) if meilen else None,
             "einwohner": text(ort.find(f".//{T}population")),
             "seiten": seiten,
-            "einleitung": " ".join(text(p) for p in ort.findall(T + "p")),
+            "einleitung": " ".join(fassung(p, "lese") for p in ort.findall(T + "p") + ort.findall(f"{T}list/{T}item/{T}p")),
             "eintraege": eintraege,
         })
 

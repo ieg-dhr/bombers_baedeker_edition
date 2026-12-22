@@ -49,7 +49,7 @@
                 </div>
                 <div class="werkzeuge">
                     <xsl:if test="$umbrueche[key('scan', replace(@facs, '.*/', ''), $scans)]"><button type="button" id="scans-schalter" aria-pressed="false">Scans ausblenden</button></xsl:if>
-                    <p class="legende"><span class="quelle">Schwarz: Text der Quelle.</span><xsl:text> </xsl:text><span class="zusatz">Blau: Ergänzung der Edition.</span></p>
+                    <p class="legende"><span class="quelle">Schwarz: Text der Quelle.</span><xsl:text> </xsl:text><span class="zusatz">Blau: Ergänzung der Edition, im Text in [eckigen Klammern].</span></p>
                 </div>
                 <xsl:for-each select="$umbrueche">
                     <xsl:variable name="i" select="position()"/>
@@ -120,6 +120,26 @@
         <xsl:if test=". &gt;&gt; $von and (empty($bis) or . &lt;&lt; $bis)"><xsl:value-of select="."/></xsl:if>
     </xsl:template>
     <xsl:template match="tei:pb | tei:reg | tei:corr | tei:unit" mode="teil"/>
+
+    <!-- Ergänzungen des DH Lab: Der Druck bleibt stehen, die Ergänzung folgt blau in eckigen Klammern -->
+    <xsl:template match="tei:supplied" mode="teil">
+        <xsl:param name="von" tunnel="yes"/>
+        <xsl:param name="bis" tunnel="yes"/>
+        <xsl:if test="bb:drin(., $von, $bis)">
+            <span class="zusatz" title="{if (@reason = 'repeated-from-group') then 'Ergänzt vom DH Lab: Im Druck steht die Angabe nur einmal für die ganze Gruppe' else 'Ergänzt vom DH Lab: Fehlt im Druck'}">[{normalize-space(.)}]</span>
+        </xsl:if>
+    </xsl:template>
+    <xsl:template match="tei:choice[not(.//tei:geo)]" mode="teil">
+        <xsl:param name="von" tunnel="yes"/>
+        <xsl:param name="bis" tunnel="yes"/>
+        <xsl:if test="bb:drin(., $von, $bis)">
+            <xsl:apply-templates select="tei:orig | tei:sic" mode="teil"/>
+            <xsl:text> </xsl:text>
+            <span class="zusatz" title="{if (tei:corr) then 'Berichtigt vom DH Lab' else 'Unterführungszeichen, aufgelöst vom DH Lab'}">[{normalize-space(tei:reg | tei:corr)}]</span>
+        </xsl:if>
+    </xsl:template>
+    <!-- Branchen: Überschrift wie im Druck, die einheitliche Bezeichnung nur als Hinweis -->
+    <xsl:template match="tei:label[@n]/tei:choice" mode="teil" priority="2"><xsl:apply-templates select="tei:orig" mode="teil"/></xsl:template>
     <xsl:template match="tei:lb" mode="teil"><br/></xsl:template>
     <xsl:template match="*" mode="teil"><xsl:apply-templates mode="teil"/></xsl:template>
 
@@ -139,7 +159,10 @@
         <xsl:param name="von" tunnel="yes"/>
         <xsl:param name="bis" tunnel="yes"/>
         <xsl:if test="bb:drin(., $von, $bis)">
-            <h3 id="b-{count(../preceding-sibling::tei:item[tei:label/@n]) + 1}"><xsl:apply-templates mode="teil"/></h3>
+            <h3 id="b-{count(../preceding-sibling::tei:item[tei:label/@n]) + 1}">
+                <xsl:if test="tei:choice"><xsl:attribute name="title" select="'In Suche und Karte geführt als: ' || normalize-space(tei:choice/tei:reg)"/></xsl:if>
+                <xsl:apply-templates mode="teil"/>
+            </h3>
         </xsl:if>
     </xsl:template>
 
@@ -154,7 +177,11 @@
                     <div class="kopf{if (string-length(normalize-space(tei:label)) &gt; 110) then ' lang' else ''}">
                         <h4><xsl:apply-templates select="tei:label" mode="teil"/></h4>
                         <xsl:variable name="p" select="bb:prio(.)"/>
-                        <xsl:if test="$p != ''"><span class="prio {bb:klasse($p)}" title="Priorität">({$p})</span></xsl:if>
+                        <xsl:choose>
+                            <xsl:when test="$p = ''"/>
+                            <xsl:when test="tei:measure/tei:num/tei:supplied"><span class="prio {bb:klasse($p)}" title="Priorität, ergänzt vom DH Lab: Im Druck steht sie nur einmal für die ganze Gruppe">[{$p}]</span></xsl:when>
+                            <xsl:otherwise><span class="prio {bb:klasse($p)}" title="Priorität">({$p})</span></xsl:otherwise>
+                        </xsl:choose>
                         <a class="anker" href="#{@xml:id}" aria-label="Link zu diesem Eintrag" title="Link zu diesem Eintrag">{substring-after(@xml:id, '.')}</a>
                     </div>
                     <xsl:variable name="bezug" select="key('firma-zu-eintrag', @xml:id, $firmen)"/>

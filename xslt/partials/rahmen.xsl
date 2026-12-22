@@ -10,7 +10,8 @@
     <xsl:key name="ort" match="tei:place" use="@xml:id"/>
     <xsl:key name="firma-zu-eintrag" match="tei:ptr" use="substring-after(@target, '#')"/>
     <xsl:key name="scan" match="s" use="string(.)"/>
-    <xsl:variable name="tei-doi" select="'10.5281/zenodo.25518486'"/>
+    <!-- Bei einer neuen Version der TEI-Datei: DOI hier und Versionsnummer in der Fußzeile ändern -->
+    <xsl:variable name="tei-link" select="'https://doi.org/10.5281/zenodo.25521563'"/>
     <xsl:variable name="fenster" select="(-45, -400, 970, 690)"/>
 
     <!-- Rang der Prioritäten für Farbe und Sortierung -->
@@ -24,7 +25,7 @@
     </xsl:function>
     <xsl:function name="bb:branche" as="xs:string">
         <xsl:param name="schluessel" as="xs:string?"/>
-        <xsl:sequence select="replace(replace(string($schluessel), '_', ' '), 'Textiles Rayon', 'Textiles, Rayon')"/>
+        <xsl:sequence select="replace(replace(string($schluessel), '_', ' '), 'Textiles Rayon Pulp', 'Textiles, Rayon, Pulp')"/>
     </xsl:function>
 
     <xsl:template name="seite">
@@ -63,7 +64,7 @@
                 <main id="inhalt"><xsl:sequence select="$inhalt"/></main>
                 <footer>
                     <p>Prototyp des DH Lab am Leibniz-Institut für Europäische Geschichte, Dezember 2026. Firmenzuordnungen und Normdaten sind Vorschläge und noch nicht bestätigt.</p>
-                    <p>Text: <a href="https://doi.org/{$tei-doi}">TEI-Edition, Version v2</a>, CC BY-SA 4.0. Scans: <a href="https://gutenberg-capture.ub.uni-mainz.de/histbuch/content/titleinfo/452051">Universitätsbibliothek Mainz</a>, gemeinfrei. Aufgebaut auf <a href="https://github.com/acdh-oeaw/dse-static-cookiecutter">dse-static</a>.</p>
+                    <p>Text: <a href="{$tei-link}">TEI-Edition, Version v3</a>, CC BY-SA 4.0. Scans: <a href="https://gutenberg-capture.ub.uni-mainz.de/histbuch/content/titleinfo/452051">Universitätsbibliothek Mainz</a>, gemeinfrei. Aufgebaut auf <a href="https://github.com/acdh-oeaw/dse-static-cookiecutter">dse-static</a>.</p>
                 </footer>
                 <xsl:for-each select="$skripte"><script src="{.}" type="{if (ends-with(., '.mjs')) then 'module' else 'text/javascript'}"/></xsl:for-each>
             </body>

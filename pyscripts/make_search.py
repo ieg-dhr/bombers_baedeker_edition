@@ -19,7 +19,7 @@ HILFE = ROOT / "data/suchseiten"
 
 
 def branche(b):
-    return b.replace("_", " ").replace("Textiles Rayon", "Textiles, Rayon")
+    return "ohne Angabe" if not b else b.replace("_", " ").replace("Textiles Rayon Pulp", "Textiles, Rayon, Pulp")
 
 
 def firmen():
@@ -53,9 +53,10 @@ def main():
         for e in o["eintraege"]:
             nr += 1
             p = f"({e['prio']})" if e["prio"] else ""
-            schreibe(nr, f"{e['name'].rstrip('.')}. {e['text']}",
+            druck = f"Im Druck: {e['name_druck'].rstrip('.')}. " if e["name_druck"] else ""
+            schreibe(nr, f"{e['name'].rstrip('.')}. {druck}{e['text']}",
                      {"title": e["name"] if len(e["name"]) < 110 else e["name"][:90].rsplit(" ", 1)[0] + " …",
-                      "ort": f"{o['name']}, {branche(e['branche'])}, Seite {e['seite'].strip('[]')}", "prio": p, "ziel": f"ort-{o['id']}.html#{e['id']}"},
+                      "ort": f"{o['name']}, {branche(e['branche']) + ', ' if e['branche'] else ''}Seite {e['seite'].strip('[]')}", "prio": p, "ziel": f"ort-{o['id']}.html#{e['id']}"},
                      {"Priorität": [p or "ohne Angabe"], "Branche": [branche(e["branche"])], "Region": [o["region"]], "Firma": zu_firma.get(e["id"], [])})
     subprocess.run([sys.executable, "-m", "pagefind", "--site", str(HILFE), "--output-path", str(ROOT / "html/pagefind"), "--quiet"], check=True)
     shutil.rmtree(HILFE)
