@@ -86,6 +86,31 @@
     <xsl:template match="w" mode="satz"><xsl:param name="w1" as="item()*" tunnel="yes"/><xsl:sequence select="$w1"/></xsl:template>
     <xsl:template match="*" mode="satz"><xsl:element name="{local-name()}"><xsl:copy-of select="@*"/><xsl:apply-templates mode="satz"/></xsl:element></xsl:template>
 
+    <!-- Vollständige Adresse einer Seite; $website oben ist die einzige Stelle, an der sie festgelegt ist -->
+    <xsl:function name="bb:adresse" as="xs:string">
+        <xsl:param name="datei" as="xs:string"/>
+        <xsl:sequence select="bb:adresse($datei, $sprache)"/>
+    </xsl:function>
+    <xsl:function name="bb:adresse" as="xs:string">
+        <xsl:param name="datei" as="xs:string"/>
+        <xsl:param name="in" as="xs:string"/>
+        <xsl:sequence select="$website || (if ($in = 'de') then '' else 'en/') || (if ($datei = 'index.html') then '' else $datei)"/>
+    </xsl:function>
+
+    <!-- Seitenangabe für Zitate: 381 oder 381–384 -->
+    <xsl:function name="bb:zitatseiten" as="xs:string">
+        <xsl:param name="von" as="xs:string"/>
+        <xsl:param name="bis" as="xs:string"/>
+        <xsl:sequence select="if ($von = $bis) then bb:t('zitat-seite', $von) else bb:t('zitat-seiten', $von || '–' || $bis)"/>
+    </xsl:function>
+    <xsl:template name="zitat">
+        <xsl:param name="id" as="xs:string"/>
+        <xsl:param name="titel" select="''"/>
+        <xsl:param name="seiten" select="''"/>
+        <xsl:param name="datei" as="xs:string"/>
+        <p class="zitattext">{bb:t($id, ($titel, $seiten, $tei-version))}<a href="{bb:adresse($datei)}">{bb:adresse($datei)}</a><span class="abruf"/>.</p>
+    </xsl:template>
+
     <xsl:template name="seite">
         <xsl:param name="datei" as="xs:string"/>
         <xsl:param name="titel" as="xs:string"/>
@@ -94,21 +119,40 @@
         <xsl:param name="beschreibung" select="bb:t('beschreibung')"/>
         <xsl:param name="skripte" select="()"/>
         <xsl:param name="stile" select="()"/>
+        <xsl:param name="meta" as="node()*"/>
+        <xsl:param name="fehlerseite" select="false()"/>
         <xsl:param name="inhalt"/>
+        <xsl:variable name="adresse" select="bb:adresse($datei)"/>
+        <xsl:variable name="voller-titel" select="string-join(($titel[. != ''], 'The Bomber''s Baedeker'), ' – ')"/>
         <xsl:variable name="andere" select="if ($sprache = 'de') then 'en' else 'de'"/>
         <html lang="{$sprache}">
             <head>
                 <meta charset="utf-8"/>
                 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-                <title>{if ($titel = '') then '' else concat($titel, ' – ')}The Bomber's Baedeker</title>
+                <title>{$voller-titel}</title>
                 <meta name="description" content="{$beschreibung}"/>
-                <xsl:for-each select="('de', 'en')"><link rel="alternate" hreflang="{.}" href="{$website}{if (. = 'de') then '' else 'en/'}{if ($datei = 'index.html') then '' else $datei}"/></xsl:for-each>
+                <xsl:choose>
+                    <!-- Die Fehlerseite erscheint unter beliebigen Adressen, deshalb gelten ihre Verweise ab der Startadresse -->
+                    <xsl:when test="$fehlerseite"><base href="{$website}"/><meta name="robots" content="noindex"/></xsl:when>
+                    <xsl:otherwise>
+                        <link rel="canonical" href="{$adresse}"/>
+                        <xsl:for-each select="('de', 'en')"><link rel="alternate" hreflang="{.}" href="{bb:adresse($datei, .)}"/></xsl:for-each>
+                        <meta property="og:type" content="website"/>
+                        <meta property="og:site_name" content="The Bomber's Baedeker"/>
+                        <meta property="og:title" content="{$voller-titel}"/>
+                        <meta property="og:description" content="{$beschreibung}"/>
+                        <meta property="og:url" content="{$adresse}"/>
+                        <meta property="og:image" content="{$website}images/vorschau.png"/>
+                        <meta property="og:locale" content="{if ($sprache = 'de') then 'de_DE' else 'en_GB'}"/>
+                        <xsl:sequence select="$meta"/>
+                    </xsl:otherwise>
+                </xsl:choose>
                 <link rel="icon" href="{$wurzel}images/zeichen.svg" type="image/svg+xml"/>
                 <xsl:for-each select="$stile"><link rel="stylesheet" href="{$wurzel}{.}{$v}"/></xsl:for-each>
                 <link rel="stylesheet" href="{$wurzel}css/stil.css{$v}"/>
             </head>
-            <body class="{$klasse}">
-                <a class="sprung" href="#inhalt">{bb:t('zum-inhalt')}</a>
+            <body class="{$klasse}" data-stand="{$tei-version}">
+                <xsl:if test="not($fehlerseite)"><a class="sprung" href="#inhalt">{bb:t('zum-inhalt')}</a></xsl:if>
                 <header class="deckel">
                     <a class="marke" href="index.html">The Bomber's Baedeker</a>
                     <nav aria-label="{bb:t('hauptmenue')}">
@@ -119,7 +163,7 @@
                             </a>
                         </xsl:for-each>
                     </nav>
-                    <a class="sprache" lang="{$andere}" hreflang="{$andere}" href="{if ($sprache = 'de') then 'en/' else '../'}{$datei}" title="{bb:t('andere-sprache-titel')}">{bb:t('andere-sprache')}</a>
+                    <a class="sprache" lang="{$andere}" hreflang="{$andere}" href="{if ($sprache = 'de') then 'en/' else '../'}{if ($fehlerseite) then '' else $datei}" title="{bb:t('andere-sprache-titel')}">{bb:t('andere-sprache')}</a>
                 </header>
                 <main id="inhalt"><xsl:sequence select="$inhalt"/></main>
                 <footer>
@@ -159,7 +203,9 @@
         <xsl:param name="ringe" select="true()"/>
         <xsl:param name="beschriftet" select="false()"/>
         <xsl:param name="ausschnitt" select="$fenster"/>
-        <svg xmlns="http://www.w3.org/2000/svg" class="{$klasse}" viewBox="{$ausschnitt}" role="img" aria-label="{$titel}">
+        <xsl:variable name="viele" select="count($punkte) gt 50"/>
+        <xsl:if test="$viele"><a class="sprung" href="#nach-karte">{bb:t('karte-ueberspringen')}</a></xsl:if>
+        <svg xmlns="http://www.w3.org/2000/svg" class="{$klasse}" viewBox="{$ausschnitt}" role="group" aria-label="{$titel}">
             <image href="{$wurzel}karten/basis.svg{$v}" x="{$fenster[1]}" y="{$fenster[2]}" width="{$fenster[3]}" height="{$fenster[4]}"/>
             <xsl:if test="$ringe">
                 <g class="ringe">
@@ -172,9 +218,10 @@
             </xsl:if>
             <g class="punkte">
                 <xsl:for-each select="$punkte">
-                    <a href="{@href}"><circle cx="{@x}" cy="{@y}" r="{@r}" class="{@klasse}"><title><xsl:value-of select="@titel"/></title></circle></a>
+                    <a href="{@href}"><title><xsl:value-of select="@titel"/></title><circle cx="{@x}" cy="{@y}" r="{@r}" class="{@klasse}"/></a>
                 </xsl:for-each>
             </g>
         </svg>
+        <xsl:if test="$viele"><span id="nach-karte" tabindex="-1"/></xsl:if>
     </xsl:template>
 </xsl:stylesheet>

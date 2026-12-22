@@ -18,6 +18,7 @@
                     <div class="kartenraum">
                         <form id="kartenfilter" aria-label="{bb:t('karte-filtern')}">
                             <h1>{bb:t('nav-karte')}</h1>
+                            <noscript><p class="ohne-js"><xsl:call-template name="satz"><xsl:with-param name="id" select="'ohne-js-karte'"/></xsl:call-template></p></noscript>
                             <fieldset id="f-prio"><legend>{bb:t('prioritaet')}</legend>
                                 <xsl:for-each select="('1+', '1', '2', '3', '-')">
                                     <label><input type="checkbox" value="{.}" checked=""/><span class="prio {bb:klasse(.)}">({.})</span> {bb:t('stufe-' || (if (. = '1+') then '1plus' else if (. = '-') then '0' else .))}</label>
@@ -100,6 +101,7 @@
                     <div class="kartenraum">
                         <form id="kartenfilter" aria-label="{bb:t('druckkarten-form')}">
                             <h1>{bb:t('nav-druckkarten')}</h1>
+                            <noscript><p class="ohne-js"><xsl:call-template name="satz"><xsl:with-param name="id" select="'ohne-js-druckkarten'"/></xsl:call-template></p></noscript>
                             <p>{bb:t('druckkarten-text')}</p>
                             <fieldset class="wahl"><legend>{bb:t('karte-wort')}</legend>
                                 <label><input type="radio" name="blatt" value="staedte" checked=""/><span lang="en">German Industrial Towns</span></label>
@@ -130,7 +132,7 @@
             <xsl:call-template name="seite">
                 <xsl:with-param name="datei" select="'weitere-seiten.html'"/>
                 <xsl:with-param name="titel" select="bb:t('weitere')"/>
-                <xsl:with-param name="skripte" select="('vendor/openseadragon-bin-4.1.1/openseadragon.min.js', 'js/scan.js')"/>
+                <xsl:with-param name="skripte" select="('vendor/openseadragon-6.1.1/openseadragon.min.js', 'js/scan.js')"/>
                 <xsl:with-param name="inhalt">
                     <div class="kopfzeile">
                         <h1>{bb:t('weitere')}</h1>
@@ -166,6 +168,7 @@
                     <div class="suchraum">
                         <form id="suchform" role="search">
                             <h1>{bb:t('nav-suche')}</h1>
+                            <noscript><p class="ohne-js"><xsl:call-template name="satz"><xsl:with-param name="id" select="'ohne-js-suche'"/></xsl:call-template></p></noscript>
                             <label for="q">{bb:t('suchbegriff')}</label>
                             <input id="q" name="q" type="search" autocomplete="off" placeholder="{bb:t('suche-beispiel')}"/>
                             <p class="klein"><xsl:call-template name="satz"><xsl:with-param name="id" select="'suche-hinweis'"/></xsl:call-template></p>
@@ -182,9 +185,51 @@
                 <xsl:with-param name="datei" select="'ueber.html'"/>
                 <xsl:with-param name="titel" select="bb:t('nav-ueber')"/>
                 <xsl:with-param name="aktiv" select="'ueber'"/>
-                <xsl:with-param name="inhalt"><div class="fliesstext"><xsl:apply-templates select="doc(if ($sprache = 'de') then '../register/ueber.xml' else '../register/ueber_en.xml')//tei:body/node()" mode="html"/></div></xsl:with-param>
+                <xsl:with-param name="skripte" select="'js/zitat.js'"/>
+                <xsl:with-param name="inhalt">
+                    <div class="fliesstext">
+                        <xsl:apply-templates select="doc(if ($sprache = 'de') then '../register/ueber.xml' else '../register/ueber_en.xml')//tei:body/node()" mode="html"/>
+                        <section class="zitat" id="zitieren">
+                            <h2>{bb:t('zitieren')}</h2>
+                            <p>{bb:t('zitieren-hinweis')}</p>
+                            <p>{bb:t('zitieren-ueber')}</p>
+                            <xsl:call-template name="zitat"><xsl:with-param name="id" select="'zitat-edition'"/><xsl:with-param name="datei" select="'index.html'"/></xsl:call-template>
+                        </section>
+                    </div>
+                </xsl:with-param>
             </xsl:call-template>
         </xsl:result-document>
+
+        <!-- Einmal für beide Sprachen: Fehlerseite und Seitenübersicht für Suchmaschinen -->
+        <xsl:if test="$sprache = 'de'">
+            <xsl:result-document href="404.html">
+                <xsl:call-template name="seite">
+                    <xsl:with-param name="datei" select="'404.html'"/>
+                    <xsl:with-param name="titel" select="'Seite nicht gefunden'"/>
+                    <xsl:with-param name="fehlerseite" select="true()"/>
+                    <xsl:with-param name="inhalt">
+                        <div class="fliesstext">
+                            <h1>Seite nicht gefunden</h1>
+                            <p>Unter dieser Adresse gibt es keine Seite. Vielleicht hilft die <a href="orte.html">Ortsliste</a> oder die <a href="suche.html">Suche</a> weiter.</p>
+                            <section lang="en">
+                                <h2>Page not found</h2>
+                                <p>There is no page at this address. The <a href="en/orte.html">list of places</a> or the <a href="en/suche.html">search</a> may help.</p>
+                            </section>
+                        </div>
+                    </xsl:with-param>
+                </xsl:call-template>
+            </xsl:result-document>
+            <xsl:result-document href="sitemap.xml" method="xml" indent="yes">
+                <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+                    <xsl:for-each select="('index', 'orte', 'firmen', 'karte', 'druckkarten', 'london', 'suche', 'ueber', 'weitere-seiten', $firmen//tei:org/@xml:id, $orte//tei:place/@xml:id) ! (. || '.html')">
+                        <xsl:variable name="datei" select="."/>
+                        <xsl:for-each select="('de', 'en')">
+                            <url><loc>{bb:adresse($datei, .)}</loc></url>
+                        </xsl:for-each>
+                    </xsl:for-each>
+                </urlset>
+            </xsl:result-document>
+        </xsl:if>
     </xsl:template>
 
     <xsl:template match="tei:head" mode="html"><xsl:element name="h{if (parent::tei:body) then 1 else 2}"><xsl:apply-templates mode="html"/></xsl:element></xsl:template>

@@ -23,13 +23,26 @@
         <xsl:variable name="platz" select="key('ort', $ort/@xml:id, $orte)"/>
         <xsl:variable name="name" select="string($platz/tei:placeName)"/>
         <xsl:variable name="umbrueche" select="$ort//tei:pb"/>
+        <xsl:variable name="von" select="bb:seitenzahl($umbrueche[1]/@n)"/>
+        <xsl:variable name="bis" select="bb:seitenzahl($umbrueche[last()]/@n)"/>
         <xsl:call-template name="seite">
             <xsl:with-param name="datei" select="$ort/@xml:id || '.html'"/>
             <xsl:with-param name="titel" select="$name"/>
             <xsl:with-param name="aktiv" select="'orte'"/>
             <xsl:with-param name="klasse" select="'ort'"/>
             <xsl:with-param name="beschreibung" select="bb:t('ort-beschreibung', $name)"/>
-            <xsl:with-param name="skripte" select="('vendor/openseadragon-bin-4.1.1/openseadragon.min.js', 'js/scan.js')"/>
+            <xsl:with-param name="skripte" select="('vendor/openseadragon-6.1.1/openseadragon.min.js', 'js/scan.js', 'js/zitat.js')"/>
+            <!-- Angaben für Zotero und andere Literaturverwaltungen: Der Ort ist ein Abschnitt des Buchs von 1944 -->
+            <xsl:with-param name="meta">
+                <meta name="citation_title" content="{$name}"/>
+                <meta name="citation_inbook_title" content="The Bomber's Baedeker. Guide to the Economic Importance of German Towns and Cities"/>
+                <meta name="citation_publisher" content="Enemy Branch (Foreign Office &amp; Ministry of Economic Warfare)"/>
+                <meta name="citation_publication_date" content="1944"/>
+                <meta name="citation_firstpage" content="{$von}"/>
+                <meta name="citation_lastpage" content="{$bis}"/>
+                <meta name="citation_language" content="en"/>
+                <meta name="citation_public_url" content="{bb:adresse($ort/@xml:id || '.html')}"/>
+            </xsl:with-param>
             <xsl:with-param name="inhalt">
                 <div class="ortstitel">
                     <div>
@@ -59,6 +72,7 @@
                 <div class="werkzeuge">
                     <xsl:if test="$umbrueche[key('scan', replace(@facs, '.*/', ''), $scans)]"><button type="button" id="scans-schalter" aria-pressed="false">{bb:t('scans-aus')}</button></xsl:if>
                     <p class="legende"><span class="quelle">{bb:t('legende-schwarz')}</span><xsl:text> </xsl:text><span class="zusatz">{bb:t('legende-blau')}</span></p>
+                    <a href="#zitieren">{bb:t('zitieren')}</a>
                 </div>
                 <xsl:for-each select="$umbrueche">
                     <xsl:variable name="i" select="position()"/>
@@ -85,6 +99,15 @@
                         </div>
                     </section>
                 </xsl:for-each>
+                <section class="zitat" id="zitieren">
+                    <h2>{bb:t('zitieren')}</h2>
+                    <xsl:call-template name="zitat">
+                        <xsl:with-param name="id" select="'zitat-ort'"/>
+                        <xsl:with-param name="titel" select="bb:t('zitat-titel', $name)"/>
+                        <xsl:with-param name="seiten" select="bb:zitatseiten($von, $bis)"/>
+                        <xsl:with-param name="datei" select="$ort/@xml:id || '.html'"/>
+                    </xsl:call-template>
+                </section>
                 <nav class="weiter" aria-label="{bb:t('nachbarorte')}">
                     <xsl:variable name="v" select="$platz/preceding-sibling::tei:place[1]"/>
                     <xsl:variable name="n" select="$platz/following-sibling::tei:place[1]"/>
@@ -187,7 +210,15 @@
         <xsl:if test="bb:drin(., $von, $bis)">
             <xsl:variable name="neu" select="bb:beginnt(., $von)"/>
             <article class="eintrag{if ($neu) then '' else ' fortsetzung'}">
-                <xsl:if test="$neu"><xsl:attribute name="id" select="@xml:id"/></xsl:if>
+                <xsl:if test="$neu">
+                    <xsl:attribute name="id" select="@xml:id"/>
+                    <!-- für den Zitierhinweis, den js/zitat.js zum angewählten Eintrag zeigt -->
+                    <xsl:variable name="titel" as="xs:string"><xsl:value-of><xsl:apply-templates select="(tei:label, .)[1]" mode="lese"/></xsl:value-of></xsl:variable>
+                    <xsl:variable name="kurz" select="normalize-space($titel)"/>
+                    <xsl:variable name="ende" select="($von, .//tei:pb[. &gt;&gt; $von])[last()]"/>
+                    <xsl:attribute name="data-titel" select="if (string-length($kurz) lt 110) then $kurz else replace(substring($kurz, 1, 90), '\s\S*$', '') || ' …'"/>
+                    <xsl:attribute name="data-seiten" select="string-join(distinct-values((bb:seitenzahl($von/@n), bb:seitenzahl($ende/@n))), '–')"/>
+                </xsl:if>
                 <xsl:if test="tei:label and bb:drin(tei:label, $von, $bis)">
                     <div class="kopf{if (string-length(normalize-space(tei:label)) &gt; 110) then ' lang' else ''}">
                         <h4><xsl:apply-templates select="tei:label" mode="teil"/></h4>
@@ -197,7 +228,7 @@
                             <xsl:when test="tei:measure/tei:num/tei:supplied"><span class="prio {bb:klasse($p)}" title="{bb:t('prio-ergaenzt')}">[{$p}]</span></xsl:when>
                             <xsl:otherwise><span class="prio {bb:klasse($p)}" title="{bb:t('prioritaet')}">({$p})</span></xsl:otherwise>
                         </xsl:choose>
-                        <a class="anker" href="#{@xml:id}" aria-label="{bb:t('eintrag-link')}" title="{bb:t('eintrag-link')}">{substring-after(@xml:id, '.')}</a>
+                        <a class="anker" href="#{@xml:id}" aria-label="{bb:t('eintrag-link', substring-after(@xml:id, '.'))}" title="{bb:t('eintrag-link', substring-after(@xml:id, '.'))}">{substring-after(@xml:id, '.')}</a>
                     </div>
                     <xsl:variable name="bezug" select="key('firma-zu-eintrag', @xml:id, $firmen)"/>
                     <xsl:if test="$bezug">
@@ -213,6 +244,10 @@
             </article>
         </xsl:if>
     </xsl:template>
+
+    <!-- Lesefassung eines Namens wie in Listen und Suche: Ergänzungen in eckigen Klammern, ohne Unterführungszeichen -->
+    <xsl:template match="tei:orig | tei:sic | tei:note | tei:unit | tei:measure" mode="lese"/>
+    <xsl:template match="tei:reg | tei:corr | tei:supplied" mode="lese"><xsl:if test="normalize-space(.)">[{normalize-space(.)}]</xsl:if></xsl:template>
 
     <xsl:template match="tei:p" mode="teil">
         <xsl:param name="von" tunnel="yes"/>

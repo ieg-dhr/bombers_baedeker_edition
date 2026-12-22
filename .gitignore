@@ -1,6 +1,7 @@
 # wird beim Bauen erzeugt
 /data/
 /html/*.html
+/html/sitemap.xml
 /html/en/
 /html/daten/
 /html/karten/

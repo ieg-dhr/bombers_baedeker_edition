@@ -59,6 +59,7 @@
                     <xsl:with-param name="titel" select="$name"/>
                     <xsl:with-param name="aktiv" select="'firmen'"/>
                     <xsl:with-param name="klasse" select="'firma'"/>
+                    <xsl:with-param name="skripte" select="'js/zitat.js'"/>
                     <xsl:with-param name="beschreibung" select="bb:t('firma-beschreibung', $name)"/>
                     <xsl:with-param name="inhalt">
                         <div class="firmentitel">
@@ -101,6 +102,14 @@
                                 </section>
                             </xsl:if>
                         </xsl:for-each>
+                        <section class="zitat" id="zitieren">
+                            <h2>{bb:t('zitieren')}</h2>
+                            <xsl:call-template name="zitat">
+                                <xsl:with-param name="id" select="'zitat-firma'"/>
+                                <xsl:with-param name="titel" select="bb:t('zitat-titel', $name)"/>
+                                <xsl:with-param name="datei" select="@xml:id || '.html'"/>
+                            </xsl:call-template>
+                        </section>
                     </xsl:with-param>
                 </xsl:call-template>
             </xsl:result-document>

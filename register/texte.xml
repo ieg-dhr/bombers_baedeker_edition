@@ -8,6 +8,7 @@
   <!-- Rahmen -->
   <t id="beschreibung"><de>Online-Edition des britischen Zielhandbuchs von 1944</de><en>Digital edition of the British target handbook of 1944</en></t>
   <t id="zum-inhalt"><de>Zum Inhalt</de><en>Skip to content</en></t>
+  <t id="karte-ueberspringen"><de>Karte überspringen</de><en>Skip the map</en></t>
   <t id="hauptmenue"><de>Hauptmenü</de><en>Main menu</en></t>
   <t id="nav-orte"><de>Orte</de><en>Places</en></t>
   <t id="nav-firmen"><de>Firmen</de><en>Companies</en></t>
@@ -49,6 +50,38 @@
   <t id="prioritaet" js="suche"><de>Priorität</de><en>Priority</en></t>
   <t id="branche" js="suche"><de>Branche</de><en>Industry</en></t>
   <t id="ohne-angabe" js="karte suche"><de>ohne Angabe</de><en>not stated</en></t>
+
+  <!-- Zitierhinweise: {1} Titel, {2} Seiten, {3} Textstand, dahinter folgen Adresse und Abrufdatum -->
+  <t id="zitieren" js="zitat"><de>Zitieren</de><en>Cite</en></t>
+  <t id="zitat-ort" js="zitat">
+    <de>{1}, in: The Bomber's Baedeker. Guide to the Economic Importance of German Towns and Cities, 2. Ausgabe, London 1944, {2}. Online-Edition, hg. vom DH Lab am Leibniz-Institut für Europäische Geschichte (IEG), Mainz 2026, Textstand {3}, </de>
+    <en>{1}, in: The Bomber's Baedeker. Guide to the Economic Importance of German Towns and Cities, 2nd edition, London 1944, {2}. Digital edition, ed. by the DH Lab at the Leibniz Institute of European History (IEG), Mainz 2026, text version {3}, </en>
+  </t>
+  <t id="zitat-firma">
+    <de>{1}, Firmenseite, in: The Bomber's Baedeker. Guide to the Economic Importance of German Towns and Cities (2. Ausgabe, London 1944). Online-Edition, hg. vom DH Lab am Leibniz-Institut für Europäische Geschichte (IEG), Mainz 2026, Textstand {3}, </de>
+    <en>{1}, company page, in: The Bomber's Baedeker. Guide to the Economic Importance of German Towns and Cities (2nd edition, London 1944). Digital edition, ed. by the DH Lab at the Leibniz Institute of European History (IEG), Mainz 2026, text version {3}, </en>
+  </t>
+  <t id="zitat-edition">
+    <de>The Bomber's Baedeker. Guide to the Economic Importance of German Towns and Cities, 2. Ausgabe, London 1944. Online-Edition, hg. vom DH Lab am Leibniz-Institut für Europäische Geschichte (IEG), Mainz 2026, Textstand {3}, </de>
+    <en>The Bomber's Baedeker. Guide to the Economic Importance of German Towns and Cities, 2nd edition, London 1944. Digital edition, ed. by the DH Lab at the Leibniz Institute of European History (IEG), Mainz 2026, text version {3}, </en>
+  </t>
+  <t id="zitat-titel"><de>„{1}“</de><en>“{1}”</en></t>
+  <t id="zitat-eintrag" js="zitat"><de>„{1}“ ({2})</de><en>“{1}” ({2})</en></t>
+  <t id="zitat-seite" js="zitat"><de>S. {1}</de><en>p. {1}</en></t>
+  <t id="zitat-seiten" js="zitat"><de>S. {1}</de><en>pp. {1}</en></t>
+  <t id="abgerufen" js="zitat"><de> (abgerufen am {1})</de><en> (accessed {1})</en></t>
+  <t id="kopieren" js="zitat"><de>Kopieren</de><en>Copy</en></t>
+  <t id="kopiert" js="zitat"><de>Kopiert</de><en>Copied</en></t>
+  <t id="zitieren-ueber"><de>Die Edition als Ganzes:</de><en>The edition as a whole:</en></t>
+  <t id="zitieren-hinweis">
+    <de>Orte und Firmen haben am Ende ihrer Seite einen eigenen Zitierhinweis. Für einen einzelnen Eintrag die Nummer rechts neben seiner Überschrift anklicken. Die Adresse zeigt dann auf den Eintrag, und der Zitierhinweis erscheint darunter.</de>
+    <en>Places and companies have their own citation at the end of their page. For a single entry, click the number to the right of its heading. The address then points to the entry, and the citation appears below it.</en>
+  </t>
+
+  <!-- Ohne JavaScript -->
+  <t id="ohne-js-suche"><de>Die Suche braucht JavaScript. Ohne JavaScript führt die <a href="orte.html">Ortsliste</a> zu allen Texten.</de><en>The search needs JavaScript. Without JavaScript, the <a href="orte.html">list of places</a> leads to all texts.</en></t>
+  <t id="ohne-js-karte"><de>Die Karte braucht JavaScript. Ohne JavaScript führt die <a href="orte.html">Ortsliste</a> zu allen Orten.</de><en>The map needs JavaScript. Without JavaScript, the <a href="orte.html">list of places</a> leads to all places.</en></t>
+  <t id="ohne-js-druckkarten"><de>Zoom und Verweise brauchen JavaScript. Ohne JavaScript gibt es die Karten als Bild: <a href="weitere-seiten.html">Weitere Seiten</a>.</de><en>Zoom and links need JavaScript. Without JavaScript, the maps are available as images: <a href="weitere-seiten.html">Other pages</a>.</en></t>
 
   <!-- Startseite -->
   <t id="im-text-suchen"><de>Im Text suchen</de><en>Search the text</en></t>
@@ -113,7 +146,7 @@
   <t id="anmerkung"><de>Anmerkung des DH Lab:</de><en>Note by the DH Lab:</en></t>
   <t id="gefuehrt-als"><de>In Suche und Karte geführt als: {1}</de><en>Listed in search and map as: {1}</en></t>
   <t id="prio-ergaenzt"><de>Priorität, ergänzt vom DH Lab: Im Druck steht sie nur einmal für die ganze Gruppe</de><en>Priority, supplied by the DH Lab: the print gives it only once for the whole group</en></t>
-  <t id="eintrag-link"><de>Link zu diesem Eintrag</de><en>Link to this entry</en></t>
+  <t id="eintrag-link"><de>Eintrag {1}: verlinken und zitieren</de><en>Entry {1}: link and cite</en></t>
   <t id="bezug-standort"><de>Standort:</de><en>Site of:</en></t>
   <t id="bezug-eigentum"><de>Laut Quelle im Besitz von</de><en>According to the source owned by</en></t>
   <t id="bezug-erwaehnung"><de>Erwähnt:</de><en>Mentions:</en></t>

@@ -15,7 +15,7 @@ Die Edition entsteht aus der TEI-Datei in [ieg-dhr/bombers_baedeker](https://git
 | `register/karten/grundlage.json` | Küsten, Flüsse und Seen für die Karten |
 | `register/karten/druck.json` | Verknüpfung der beiden Karten des Drucks mit den Orten |
 | `html/scans/` | Scans und Karten des Drucks, benannt nach der Bildnummer der UB Mainz |
-| `pyscripts/` | zerlegt die TEI-Datei, berechnet Karten, baut den Suchindex, erzeugt die Scans |
+| `pyscripts/` | zerlegt die TEI-Datei, berechnet Karten, baut den Suchindex, erzeugt die Scans. `check_site.py` prüft am Ende die fertige Website und bricht bei Fehlern ab, dann wird nichts veröffentlicht |
 | `xslt/` | macht aus TEI die HTML-Seiten |
 | `html/css`, `html/js` | Gestaltung und Bedienung |
 

@@ -9,7 +9,7 @@
     lupe.showModal();
     betrachter?.destroy();
     betrachter = OpenSeadragon({
-      id: "lupe-bild", prefixUrl: `${bb.wurzel}vendor/openseadragon-bin-4.1.1/images/`, showNavigationControl: false,
+      id: "lupe-bild", showNavigationControl: false,
       maxZoomPixelRatio: 3, animationTime: 0.4, tileSources: { type: "image", url: link.dataset.scan },
     });
   });

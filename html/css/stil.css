@@ -145,8 +145,8 @@ figure.breit { margin-top: 1.5rem; max-width: 78rem; }
 .eintrag .kopf { display: flex; gap: .9rem; align-items: baseline; }
 .eintrag h4 { font: inherit; font-weight: 600; margin: 0; flex: 1; }
 .eintrag .kopf.lang h4 { font-weight: 400; }
-.anker { font-size: .82rem; text-decoration: none; min-width: 1.6rem; text-align: right; opacity: .75; }
-.anker:hover { opacity: 1; text-decoration: underline; }
+.anker { font-size: .82rem; text-decoration: none; min-width: 1.6rem; text-align: right; }
+.anker:hover { text-decoration: underline; }
 .firmenbezug { font-size: .92rem; margin: .1rem 0 .2rem; }
 .firmenbezug span { margin-right: 1rem; }
 .absatz { margin: .35rem 0 .6rem 1.6rem; }
@@ -159,6 +159,14 @@ figure.breit { margin-top: 1.5rem; max-width: 78rem; }
 #lupe::backdrop { background: rgb(20 24 20 / .7); }
 #lupe form { position: absolute; right: .8rem; top: .8rem; z-index: 2; }
 #lupe-bild { width: 100%; height: 100%; }
+
+/* Zitierhinweise */
+.zitat { border-top: 1px solid var(--linie); padding: 1.4rem 0 1.6rem; max-width: 52rem; }
+.zitat h2 { margin-bottom: .5rem; }
+.zitattext { margin-bottom: .6rem; overflow-wrap: anywhere; }
+.kopie { font-size: .92rem; padding: .15rem .7rem; }
+.eintragszitat { border-top: 1px solid var(--leinen); margin: .8rem 0 0 1.6rem; padding-top: .5rem; font-size: .92rem; line-height: 1.45; color: var(--leinen); }
+.ohne-js { border-left: 4px solid var(--leinen); padding-left: .8rem; margin: 1rem 0; }
 
 /* Register */
 .filter { display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: center; margin: 1.2rem 0; }
@@ -271,14 +279,17 @@ mark { background: #ffe58a; color: inherit; }
   .druckseite, .druckseite.leer { grid-template-columns: 1fr; gap: 1rem; }
   .scan { position: static; }
   .bild { max-height: 60vh; }
-  .register th:nth-child(5), .register td:nth-child(5) { display: none; }
+  #ortsliste th:nth-child(5), #ortsliste td:nth-child(5) { display: none; }
+  .register { font-size: .92rem; }
+  .register th, .register td { padding-right: .6rem; overflow-wrap: anywhere; hyphens: auto; }
+  .register .zahl { overflow-wrap: normal; }
   .deckel { column-gap: .8rem; }
   .marke { font-size: 1.12rem; }
   .deckel nav { font-size: .98rem; order: 2; }
   .sprache { order: 1; }
 }
 @media print {
-  .deckel nav, .sprache, .werkzeuge, .weiter, footer, .anker { display: none; }
+  .deckel nav, .sprache, .kopie, .eintragszitat, .werkzeuge, .weiter, footer, .anker { display: none; }
   .druckseite { break-before: page; }
 }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
