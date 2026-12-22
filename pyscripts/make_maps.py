@@ -99,3 +99,68 @@ def schreibe_basis():
     ziel.mkdir(parents=True, exist_ok=True)
     (ziel / "basis.svg").write_text(basis)
     (ziel / "grundlage.json").write_text(json.dumps(geo, separators=(",", ":")))
+
+
+def _potenzen(laenge, breite):
+    """Glieder eines Polynoms dritten Grades, auf die Kartenmitte bezogen."""
+    u, v = (laenge - 14) / 9, (breite - 51) / 4
+    return [u**i * v**j for i in range(4) for j in range(4 - i)]
+
+
+def gradnetz_anpassen(punkte):
+    """Kleinste Quadrate: von geografischer Lage auf Bildpunkte, gestützt auf das gedruckte Gradnetz.
+
+    punkte: [[Länge, Breite, x, y], ...]. Ergebnis: Funktion (Länge, Breite) -> (x, y)
+    """
+    zeilen = [(_potenzen(la, br), x, y) for la, br, x, y in punkte]
+    n = len(zeilen[0][0])
+    a = [[sum(z[0][i] * z[0][j] for z in zeilen) for j in range(n)] + [sum(z[0][i] * z[k] for z in zeilen) for k in (1, 2)] for i in range(n)]
+    for i in range(n):
+        p = max(range(i, n), key=lambda r: abs(a[r][i]))
+        a[i], a[p] = a[p], a[i]
+        a[i] = [w / a[i][i] for w in a[i]]
+        for r in range(n):
+            if r != i:
+                a[r] = [w - a[r][i] * q for w, q in zip(a[r], a[i])]
+    kx, ky = [z[n] for z in a], [z[n + 1] for z in a]
+
+    def lage(laenge, breite):
+        p = _potenzen(laenge, breite)
+        return sum(k * q for k, q in zip(kx, p)), sum(k * q for k, q in zip(ky, p))
+
+    return lage
+
+
+def druckkarten(orte):
+    """Verknüpft die beiden Karten des Drucks mit den Orten und schreibt html/daten/druckkarten.json.
+
+    Städtekarte: Ist der gedruckte Name bekannt (register/karten/druck.json), wird er umrahmt.
+    Sonst zeigt ein Kreis die ungefähre Lage nach den Koordinaten des Handbuchs.
+    """
+    quelle = json.loads((ROOT / "register/karten/druck.json").read_text(encoding="utf-8"))
+    rang = {"1+": 4, "1": 3, "2": 2, "3": 1, "-": 0, "": -1}
+    lage = gradnetz_anpassen(quelle["staedte"]["gradnetz"])
+    aus = {}
+    for name in ("staedte", "ruhr"):
+        aus[name] = json.loads((ROOT / f"html/scans/karten/{name}/karte.json").read_text()) | {"orte": []}
+    bekannt = {o["id"] for o in orte}
+    fremd = (set(quelle["staedte"]["namen"]) | set(quelle["ruhr"])) - bekannt
+    assert not fremd, f"register/karten/druck.json nennt unbekannte Orte: {sorted(fremd)}"
+    for o in orte:
+        prio = max((e["prio"] for e in o["eintraege"]), key=lambda p: rang.get(p, -1), default="")
+        kopf = {"id": o["id"], "name": o["name"], "n": len(o["eintraege"]), "prio": prio}
+        karten = []
+        if o["id"] in quelle["staedte"]["namen"]:
+            aus["staedte"]["orte"].append(kopf | {"rahmen": quelle["staedte"]["namen"][o["id"]]})
+            karten.append("staedte")
+        elif o["koord"]:
+            x, y = lage(o["koord"][1], o["koord"][0])
+            aus["staedte"]["orte"].append(kopf | {"punkt": [round(x), round(y)]})
+            karten.append("staedte")
+        if o["id"] in quelle["ruhr"]:
+            aus["ruhr"]["orte"].append(kopf | quelle["ruhr"][o["id"]])
+            karten.append("ruhr")
+        o["druckkarten"] = karten
+    ziel = ROOT / "html/daten"
+    ziel.mkdir(parents=True, exist_ok=True)
+    (ziel / "druckkarten.json").write_text(json.dumps(aus, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")

@@ -28,11 +28,14 @@ QUELLE = ROOT / "data/quelle/bombers_baedeker.xml"
 RANG = {"1+": 4, "1": 3, "2": 2, "3": 1, "-": 0}
 
 
-def text(node):
-    """Text ohne die Umrechnungen und Korrekturen der Edition."""
+def text(node, lese=False):
+    """Text ohne die Umrechnungen, Korrekturen und Anmerkungen der Edition.
+
+    lese=True: stattdessen die vereinheitlichte oder berichtigte Form, für Listen und Filter.
+    """
     if node is None:
         return ""
-    raus = {T + "reg", T + "corr", T + "unit"}
+    raus = {T + "unit", T + "note"} | ({T + "orig", T + "sic"} if lese else {T + "reg", T + "corr"})
     teile = []
 
     def lauf(e):
@@ -58,13 +61,13 @@ def fassung(node, art):
     if node is None:
         return ""
     ergaenzt = {T + "reg", T + "corr", T + "supplied"}
-    raus = {T + "unit"} | (ergaenzt if art == "druck" else {T + "orig", T + "sic"})
+    raus = {T + "unit", T + "note"} | (ergaenzt if art == "druck" else {T + "orig", T + "sic"})
 
     def lauf(e):
         if e.tag in raus:
             return ""
         innen = (e.text or "") + "".join((lauf(k) if isinstance(k.tag, str) else "") + (k.tail or "") for k in e)
-        return f"[{innen.strip()}]" if e.tag in ergaenzt else innen
+        return (f"[{innen.strip()}]" if innen.strip() else "") if e.tag in ergaenzt else innen
 
     return re.sub(r"\s+", " ", lauf(node)).strip()
 
@@ -112,7 +115,7 @@ def zerlege():
         ort = copy.deepcopy(e)
         ort.tail = None
         name = text(ort.find(f"{T}placeName/{T}settlement"))
-        region = text(ort.find(f"{T}placeName/{T}region"))
+        region = text(ort.find(f"{T}placeName/{T}region"), lese=True)
         kennung = e.get(XID)
         assert kennung and kennung not in ids, f"Ort ohne eindeutige xml:id: {name}"
         ids.add(kennung)
@@ -156,7 +159,7 @@ def zerlege():
             "id": kennung, "name": anzeige(name), "region": region, "koord": koord,
             "korrigiert": wahl is not None and wahl.find(T + "sic") is not None,
             "meilen": int(meilen.group()) if meilen else None,
-            "einwohner": text(ort.find(f".//{T}population")),
+            "einwohner": re.sub(r"^Population ", "", text(ort.find(f".//{T}population"))),
             "seiten": seiten,
             "einleitung": " ".join(fassung(p, "lese") for p in ort.findall(T + "p") + ort.findall(f"{T}list/{T}item/{T}p")),
             "eintraege": eintraege,
@@ -207,13 +210,37 @@ def register(orte):
         etree.SubElement(p, T + "note", type="eintraege").text = str(len(o["eintraege"]))
         etree.SubElement(p, T + "note", type="prio").text = hoechste
         etree.SubElement(p, T + "note", type="seite").text = o["seiten"][0]["n"]
-        scans = all((ROOT / "html/scans" / f"{s['bild']}.jpg").exists() for s in o["seiten"])
-        etree.SubElement(p, T + "note", type="scans").text = "ja" if scans else "nein"
+        for karte in o.get("druckkarten", ()):
+            etree.SubElement(p, T + "note", type="druckkarte").text = karte
         for art, wert in norm.get(o["id"], {}).items():
             etree.SubElement(p, T + "idno", type=art).text = wert
     etree.ElementTree(tei).write(str(ziel / "listplace.xml"), encoding="utf-8", xml_declaration=True, pretty_print=True)
-    vorhanden = sorted(p.stem for p in (ROOT / "html/scans").glob("*.jpg"))
-    (ziel / "scans.xml").write_text("<scans>" + "".join(f"<s>{v}</s>" for v in vorhanden) + "</scans>", encoding="utf-8")
+    vorhanden = {p.stem: webp_masse(p) for p in sorted((ROOT / "html/scans").glob("*.webp"))}
+    (ziel / "scans.xml").write_text("<scans>" + "".join(f'<s b="{b}" h="{h}">{v}</s>' for v, (b, h) in vorhanden.items()) + "</scans>", encoding="utf-8")
+
+
+def webp_masse(pfad):
+    """Breite und Höhe aus dem Dateikopf (verlustbehaftetes WebP, wie make_scans.py es schreibt)."""
+    with open(pfad, "rb") as f:
+        k = f.read(30)
+    assert k[12:16] == b"VP8 ", f"unerwartetes Format: {pfad}"
+    return int.from_bytes(k[26:28], "little") & 0x3FFF, int.from_bytes(k[28:30], "little") & 0x3FFF
+
+
+def weitere_seiten(orte, wurzel):
+    """Seiten ohne Ortsartikel: Titelei, Vorwort, Karten, Register und Einband."""
+    (ROOT / "data/indices").mkdir(parents=True, exist_ok=True)
+    benutzt = {s["bild"] for o in orte for s in o["seiten"]}
+    aus = etree.Element("seiten")
+    for pb in wurzel.iter(T + "pb"):
+        if bild_id(pb) in benutzt:
+            continue
+        ueber = [a.tag for a in pb.iterancestors()]
+        typen = [a.get("type") for a in pb.iterancestors()]
+        art = "Karten" if T + "figure" in ueber else "Register" if "index" in typen else "Vorwort" if "preface" in typen else "Titelei" if T + "front" in ueber else "Einband"
+        band = "2" if int(bild_id(pb)) >= 454568 else "1"
+        etree.SubElement(aus, "seite", n=pb.get("n"), bild=bild_id(pb), facs=pb.get("facs"), art=art, band=band)
+    etree.ElementTree(aus).write(str(ROOT / "data/indices/weitere.xml"), encoding="utf-8", xml_declaration=True)
 
 
 def kartendaten(orte):
@@ -265,9 +292,11 @@ def firmenbezuege(orte):
 
 
 if __name__ == "__main__":
-    orte, _ = zerlege()
+    orte, wurzel = zerlege()
     make_maps.verorte(orte)
     make_maps.schreibe_basis()
+    make_maps.druckkarten(orte)
+    weitere_seiten(orte, wurzel)
     register(orte)
     kartendaten(orte)
     firmenbezuege(orte)

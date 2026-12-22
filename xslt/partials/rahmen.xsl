@@ -52,7 +52,7 @@
                 <header class="deckel">
                     <a class="marke" href="index.html">The Bomber's Baedeker</a>
                     <nav aria-label="Hauptmenü">
-                        <xsl:for-each select="('orte|Orte', 'firmen|Firmen', 'karte|Zielkarte', 'london|Blick aus London', 'suche|Suche', 'ueber|Über die Edition')">
+                        <xsl:for-each select="('orte|Orte', 'firmen|Firmen', 'karte|Zielkarte', 'druckkarten|Karten von 1944', 'london|Blick aus London', 'suche|Suche', 'ueber|Über die Edition')">
                             <xsl:variable name="z" select="substring-before(., '|')"/>
                             <a href="{$z}.html">
                                 <xsl:if test="$z = $aktiv"><xsl:attribute name="aria-current">page</xsl:attribute></xsl:if>
@@ -64,7 +64,7 @@
                 <main id="inhalt"><xsl:sequence select="$inhalt"/></main>
                 <footer>
                     <p>Prototyp des DH Lab am Leibniz-Institut für Europäische Geschichte, Dezember 2026. Firmenzuordnungen und Normdaten sind Vorschläge und noch nicht bestätigt.</p>
-                    <p>Text: <a href="{$tei-link}">TEI-Edition, Version v3</a>, CC BY-SA 4.0. Scans: <a href="https://gutenberg-capture.ub.uni-mainz.de/histbuch/content/titleinfo/452051">Universitätsbibliothek Mainz</a>, gemeinfrei. Aufgebaut auf <a href="https://github.com/acdh-oeaw/dse-static-cookiecutter">dse-static</a>.</p>
+                    <p>Text: <a href="{$tei-link}">TEI-Edition, Version v3</a>, CC BY-SA 4.0. Maßgebliche Vorlage und Scans: <a href="https://gutenberg-capture.ub.uni-mainz.de/histbuch/content/titleinfo/452051">Universitätsbibliothek Mainz</a>, gemeinfrei. Aufgebaut auf <a href="https://github.com/acdh-oeaw/dse-static-cookiecutter">dse-static</a>.</p>
                 </footer>
                 <xsl:for-each select="$skripte"><script src="{.}" type="{if (ends-with(., '.mjs')) then 'module' else 'text/javascript'}"/></xsl:for-each>
             </body>

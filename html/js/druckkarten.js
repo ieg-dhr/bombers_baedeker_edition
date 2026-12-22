@@ -1,0 +1,109 @@
+// Karten von 1944: Kacheln aus dem Scan, darüber Verweise auf die Ortsseiten
+(async () => {
+  const daten = await fetch("daten/druckkarten.json").then((r) => r.json());
+  const KLASSE = { "1+": "p1plus", 1: "p1", 2: "p2", 3: "p3", "-": "p0" };
+  const BLAU = "#1f4680";
+  const RAHMEN = { color: BLAU, weight: 2, fillColor: BLAU, fillOpacity: 0.1 };
+  const KREIS = { color: BLAU, weight: 1.5, dashArray: "3 4", fillColor: BLAU, fillOpacity: 0.05 };
+  const AKTIV = { weight: 4, fillOpacity: 0.25 };
+  const RADIUS = 60; // Bildpunkte im Original, etwa 4 mm auf dem Papier
+
+  const karte = L.map("karte", { crs: L.CRS.Simple, zoomSnap: 0.5, attributionControl: true, maxBoundsViscosity: 0.8 });
+  karte.attributionControl.setPrefix("").addAttribution('Scan: <a href="https://gutenberg-capture.ub.uni-mainz.de/histbuch/content/titleinfo/452051">Universitätsbibliothek Mainz</a>');
+  const feld = document.getElementById("kartenort");
+  const schalter = document.getElementById("verweise");
+  let blatt, kacheln, verweise, formen;
+
+  // In der Übersicht zarte Linien, damit die Karte lesbar bleibt
+  const staerke = () => (daten[blatt].stufen - karte.getZoom() > 2 ? 0.4 : 1);
+  karte.on("zoomend", () => formen?.forEach((g) => g.ruhe()));
+
+  const inhalt = (o) => {
+    const d = document.createElement("div");
+    d.innerHTML = '<h2><a></a></h2><p></p>';
+    d.querySelector("a").href = `ort-${o.id}.html`;
+    d.querySelector("a").textContent = o.name;
+    d.querySelector("p").textContent = o.n === 1 ? "1 Eintrag" : `${o.n} Einträge`;
+    if (o.prio) d.querySelector("p").insertAdjacentHTML("beforeend", `, höchste Priorität <span class="prio ${KLASSE[o.prio]}">(${o.prio})</span>`);
+    return d;
+  };
+
+  const lade = (name) => {
+    blatt = name;
+    const b = daten[name];
+    const ort = (x, y) => karte.unproject([x, y], b.stufen);
+    kacheln?.remove();
+    verweise?.remove();
+    const grenzen = L.latLngBounds(ort(0, 0), ort(b.breite, b.hoehe));
+    karte.setMinZoom(0).setMaxZoom(b.stufen + 1).setMaxBounds(grenzen.pad(0.15));
+    kacheln = L.tileLayer(`scans/karten/${name}/{z}/{x}_{y}.webp`, { tileSize: b.kachel, maxNativeZoom: b.stufen, maxZoom: b.stufen + 1, noWrap: true, bounds: grenzen }).addTo(karte);
+    karte.fitBounds(grenzen, { animate: false });
+    karte.setMinZoom(Math.min(karte.getZoom(), b.stufen));
+
+    formen = new Map();
+    verweise = L.layerGroup();
+    for (const o of b.orte) {
+      const teile = [];
+      if (o.rahmen) {
+        const [x, y, w, h, grad] = o.rahmen;
+        const c = Math.cos((grad * Math.PI) / 180), s = Math.sin((grad * Math.PI) / 180);
+        teile.push(L.polygon([[-w, -h], [w, -h], [w, h], [-w, h]].map(([p, q]) => ort(x + (p * c - q * s) / 2, y + (p * s + q * c) / 2)), RAHMEN));
+      } else if (o.punkt) {
+        teile.push(L.circle(ort(...o.punkt), { ...KREIS, radius: RADIUS / 2 ** b.stufen }));
+      } else {
+        for (const f of o.flaechen) teile.push(L.polygon(f.map((p) => ort(...p)), RAHMEN));
+        for (const [x0, y0, x1, y1] of o.namen) teile.push(L.rectangle([ort(x0, y0), ort(x1, y1)], { ...RAHMEN, weight: 1, fillOpacity: 0.04 }));
+      }
+      const g = L.featureGroup(teile).bindTooltip(o.name, { sticky: true }).bindPopup(() => inhalt(o), { minWidth: 200 });
+      const grund = teile.map((t) => ({ ...t.options }));
+      const hervor = (an) => teile.forEach((t, i) => t.setStyle(an ? { ...AKTIV, dashArray: null } : { weight: grund[i].weight * staerke(), fillOpacity: grund[i].fillOpacity, dashArray: grund[i].dashArray ?? null }));
+      hervor(false);
+      g.ruhe = () => g.isPopupOpen() || hervor(false);
+      g.on("mouseover popupopen", () => hervor(true)).on("mouseout", () => g.isPopupOpen() || hervor(false)).on("popupclose", () => hervor(false));
+      g.addTo(verweise);
+      formen.set(o.id, g);
+    }
+    if (schalter.checked) verweise.addTo(karte);
+
+    document.querySelectorAll("[data-blatt]").forEach((d) => { d.hidden = d.dataset.blatt !== name; });
+    document.querySelector(`[name=blatt][value=${name}]`).checked = true;
+    document.getElementById("kartenorte").replaceChildren(...b.orte.map((o) => new Option(o.name)));
+    const erkannt = b.orte.filter((o) => o.rahmen).length;
+    document.getElementById("kartenzahl").textContent = name === "staedte" ? `${erkannt} gedruckte Namen verknüpft, ${b.orte.length - erkannt} Orte nur ungefähr` : `${b.orte.length} Städte`;
+    feld.value = "";
+  };
+
+  const zeige = (id) => {
+    const g = formen.get(id);
+    if (!g) return;
+    if (!schalter.checked) { schalter.checked = true; verweise.addTo(karte); }
+    karte.setView(g.getBounds().getCenter(), Math.max(karte.getZoom(), daten[blatt].stufen - 1), { animate: false });
+    g.openPopup(g.getBounds().getCenter());
+  };
+
+  const folge = () => {
+    const [name, id] = decodeURIComponent(location.hash.slice(1)).split("/");
+    const ziel = name in daten ? name : "staedte";
+    if (ziel !== blatt) lade(ziel);
+    if (id) zeige(id);
+  };
+
+  document.querySelectorAll("[name=blatt]").forEach((r) => r.addEventListener("change", () => { history.replaceState(null, "", `#${r.value}`); lade(r.value); }));
+  schalter.addEventListener("change", () => (schalter.checked ? verweise.addTo(karte) : verweise.remove()));
+  const suche = () => {
+    const wort = feld.value.trim().toLowerCase();
+    if (!wort) return;
+    const o = daten[blatt].orte.find((x) => x.name.toLowerCase() === wort);
+    if (o) { history.replaceState(null, "", `#${blatt}/${o.id}`); zeige(o.id); }
+  };
+  feld.addEventListener("input", suche);
+  document.getElementById("kartenfilter").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const wort = feld.value.trim().toLowerCase();
+    const o = wort && daten[blatt].orte.find((x) => x.name.toLowerCase().startsWith(wort));
+    if (o) { feld.value = o.name; suche(); } else if (wort) document.getElementById("kartenzahl").textContent = `„${feld.value.trim()}“ ist auf dieser Karte nicht verknüpft.`;
+  });
+  window.addEventListener("hashchange", folge);
+  folge();
+  window.druckkarte = karte;
+})();

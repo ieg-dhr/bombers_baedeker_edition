@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform" xmlns:tei="http://www.tei-c.org/ns/1.0"
     xmlns:bb="urn:bombers-baedeker" exclude-result-prefixes="#all" version="3.0" expand-text="yes">
-    <!-- Zielkarte, Blick aus London, Suche und Über die Edition -->
+    <!-- Zielkarte, Karten des Drucks, weitere Seiten, Blick aus London, Suche und Über die Edition -->
     <xsl:import href="partials/rahmen.xsl"/>
     <xsl:template match="/">
         <xsl:result-document href="karte.html">
@@ -80,6 +80,72 @@
                             </tbody>
                         </table>
                     </section>
+                </xsl:with-param>
+            </xsl:call-template>
+        </xsl:result-document>
+
+        <xsl:result-document href="druckkarten.html">
+            <xsl:call-template name="seite">
+                <xsl:with-param name="titel" select="'Karten von 1944'"/>
+                <xsl:with-param name="aktiv" select="'druckkarten'"/>
+                <xsl:with-param name="klasse" select="'karte'"/>
+                <xsl:with-param name="beschreibung" select="'Die beiden Karten des Bomber''s Baedeker, mit den Ortsseiten verknüpft'"/>
+                <xsl:with-param name="stile" select="'vendor/leaflet/leaflet.css'"/>
+                <xsl:with-param name="skripte" select="('vendor/leaflet/leaflet.js', 'js/druckkarten.js')"/>
+                <xsl:with-param name="inhalt">
+                    <div class="kartenraum">
+                        <form id="kartenfilter" aria-label="Karte wählen und Ort suchen">
+                            <h1>Karten von 1944</h1>
+                            <p>Beide Karten lagen dem Handbuch bei.</p>
+                            <fieldset class="wahl"><legend>Karte</legend>
+                                <label><input type="radio" name="blatt" value="staedte" checked=""/><span lang="en">German Industrial Towns</span></label>
+                                <label><input type="radio" name="blatt" value="ruhr"/><span lang="en">The Ruhr</span></label>
+                            </fieldset>
+                            <p class="suchzeile"><label for="kartenort">Ort auf der Karte suchen</label>
+                                <input id="kartenort" type="search" list="kartenorte" autocomplete="off" placeholder="z. B. Kassel"/><datalist id="kartenorte"/></p>
+                            <p id="kartenzahl" role="status"/>
+                            <p class="wahl"><label><input id="verweise" type="checkbox" checked=""/> <span>Verweise auf Ortsseiten zeigen</span></label></p>
+                            <div class="klein" data-blatt="staedte">
+                                <p><span class="zeichen rahmen"/> Gedruckter Name, mit der Ortsseite verknüpft. Die Karte kürzt manche Namen oder schreibt sie anders, etwa „Ilzeho“ für Itzehoe.</p>
+                                <p><span class="zeichen kreis"/> Ungefähre Lage nach den Koordinaten des Handbuchs. Sie sind auf 5 Bogenminuten gerundet, der Ort kann deshalb neben dem Kreis liegen oder auf der Karte fehlen.</p>
+                                <p>Blaue Zeichen sind Ergänzungen der Edition. Umgerechnet wurde über das gedruckte Gradnetz. <a href="https://gutenberg-capture.ub.uni-mainz.de/histbuch/content/pageview/454124">Karte bei der UB Mainz</a></p>
+                            </div>
+                            <div class="klein" data-blatt="ruhr" hidden="">
+                                <p><span class="zeichen rahmen"/> Stadtfläche oder Name mit Verweis auf die Ortsseite. Sterkrade führt zu Oberhausen, wo das Handbuch es behandelt.</p>
+                                <p>Die Karte zeigt, wie das Handbuch die Bezirke des Ruhrgebiets abgrenzt. Blaue Zeichen sind Ergänzungen der Edition. <a href="https://gutenberg-capture.ub.uni-mainz.de/histbuch/content/pageview/454127">Karte bei der UB Mainz</a></p>
+                            </div>
+                        </form>
+                        <div id="karte" class="druckkarte"/>
+                    </div>
+                </xsl:with-param>
+            </xsl:call-template>
+        </xsl:result-document>
+
+        <xsl:variable name="weitere" select="doc('../data/indices/weitere.xml')//seite"/>
+        <xsl:result-document href="weitere-seiten.html">
+            <xsl:call-template name="seite">
+                <xsl:with-param name="titel" select="'Weitere Seiten'"/>
+                <xsl:with-param name="skripte" select="('vendor/openseadragon-bin-4.1.1/openseadragon.min.js', 'js/scan.js')"/>
+                <xsl:with-param name="inhalt">
+                    <div class="kopfzeile">
+                        <h1>Weitere Seiten</h1>
+                        <p>Titelei, Vorwort, Register und Einband des Handbuchs gehören zu keinem Ort. Hier stehen sie als Scan, die Transkription enthält die <a href="{$tei-link}">TEI-Edition</a>.</p>
+                    </div>
+                    <xsl:for-each-group select="$weitere" group-by="@band || @art">
+                        <xsl:sort select="@band"/>
+                        <section class="blaetter">
+                            <h2>{if (@art = 'Karten') then 'Kartenblätter' else string(@art)}, Teil {@band}</h2>
+                            <xsl:if test="@art = 'Karten'"><p>Zum Vergrößern und mit Verweisen auf die Orte: <a href="druckkarten.html">Karten von 1944</a></p></xsl:if>
+                            <ul>
+                                <xsl:for-each select="current-group()">
+                                    <xsl:variable name="s" select="key('scan', @bild, $scans)"/>
+                                    <li><a href="scans/zoom/{@bild}.webp" data-scan="scans/zoom/{@bild}.webp"><img src="scans/{@bild}.webp" width="{$s/@b}" height="{$s/@h}" loading="lazy" alt="Scan der Seite {translate(@n, '[]', '')}"/></a>
+                                        <span>Seite {translate(@n, '[]', '')} <a href="{@facs}">bei der UB Mainz</a></span></li>
+                                </xsl:for-each>
+                            </ul>
+                        </section>
+                    </xsl:for-each-group>
+                    <dialog id="lupe" aria-label="Scan vergrößert"><form method="dialog"><button>Schließen</button></form><div id="lupe-bild"/></dialog>
                 </xsl:with-param>
             </xsl:call-template>
         </xsl:result-document>

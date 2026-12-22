@@ -43,11 +43,10 @@
                         <p><a href="ueber.html">Über die Edition und ihre Regeln</a></p>
                     </div>
                     <div>
-                        <h2>Mit Scan lesen</h2>
-                        <p>Im Prototyp stehen bei diesen Orten Scan und Transkription nebeneinander:</p>
-                        <ul class="wortliste">
-                            <xsl:for-each select="$mit[tei:note[@type = 'scans'] = 'ja']"><li><a href="{@xml:id}.html">{tei:placeName}</a></li></xsl:for-each>
-                        </ul>
+                        <h2>Karten von 1944</h2>
+                        <p>Dem Handbuch lagen zwei Karten bei. Beide lassen sich vergrößern, und ihre Orte führen zu Scan und Transkription.</p>
+                        <a class="kartenbild" href="druckkarten.html#staedte"><img src="scans/454124.webp" width="1200" height="908" loading="lazy" alt="Übersichtskarte German Industrial Towns"/><span lang="en">German Industrial Towns</span></a>
+                        <a class="kartenbild" href="druckkarten.html#ruhr"><img src="scans/454127.webp" width="1200" height="764" loading="lazy" alt="Karte des Ruhrgebiets"/><span lang="en">The Ruhr</span></a>
                     </div>
                     <div>
                         <h2>Firmen verfolgen</h2>

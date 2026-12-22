@@ -37,6 +37,14 @@
                             <xsl:with-param name="ort" select="$ort"/>
                             <xsl:with-param name="platz" select="$platz"/>
                         </xsl:call-template>
+                        <xsl:if test="$platz/tei:note[@type = 'druckkarte']">
+                            <p class="klein kartenlinks">Auf den Karten von 1944:
+                                <xsl:for-each select="$platz/tei:note[@type = 'druckkarte']">
+                                    <xsl:if test="position() gt 1">, </xsl:if>
+                                    <a href="druckkarten.html#{.}/{substring-after($ort/@xml:id, 'ort-')}">{if (. = 'ruhr') then 'The Ruhr' else 'German Industrial Towns'}</a>
+                                </xsl:for-each>
+                            </p>
+                        </xsl:if>
                     </div>
                     <xsl:if test="$platz/tei:note[@type = 'xy']">
                         <xsl:variable name="xy" select="tokenize($platz/tei:note[@type = 'xy'], ' ')"/>
@@ -59,12 +67,12 @@
                             <p class="seitenzahl">Seite {translate(@n, '[]', '')} <a href="{@facs}">bei der UB Mainz</a></p>
                             <xsl:choose>
                                 <xsl:when test="key('scan', $bild, $scans)">
-                                    <a class="bild" href="scans/{$bild}.jpg" data-scan="scans/{$bild}.jpg">
-                                        <img src="scans/{$bild}.jpg" width="1200" height="1993" loading="lazy" alt="Scan der Seite {translate(@n, '[]', '')}"/>
+                                    <a class="bild" href="scans/zoom/{$bild}.webp" data-scan="scans/zoom/{$bild}.webp">
+                                        <img src="scans/{$bild}.webp" width="{key('scan', $bild, $scans)/@b}" height="{key('scan', $bild, $scans)/@h}" loading="lazy" alt="Scan der Seite {translate(@n, '[]', '')}"/>
                                     </a>
                                 </xsl:when>
                                 <xsl:otherwise>
-                                    <p class="fehlt">Scan im Prototyp noch nicht enthalten</p>
+                                    <p class="fehlt">Scan nicht vorhanden</p>
                                 </xsl:otherwise>
                             </xsl:choose>
                         </div>
@@ -119,7 +127,7 @@
         <xsl:param name="bis" tunnel="yes"/>
         <xsl:if test=". &gt;&gt; $von and (empty($bis) or . &lt;&lt; $bis)"><xsl:value-of select="."/></xsl:if>
     </xsl:template>
-    <xsl:template match="tei:pb | tei:reg | tei:corr | tei:unit" mode="teil"/>
+    <xsl:template match="tei:pb | tei:reg | tei:corr | tei:unit | tei:note" mode="teil"/>
 
     <!-- Ergänzungen des DH Lab: Der Druck bleibt stehen, die Ergänzung folgt blau in eckigen Klammern -->
     <xsl:template match="tei:supplied" mode="teil">
@@ -135,11 +143,16 @@
         <xsl:if test="bb:drin(., $von, $bis)">
             <xsl:apply-templates select="tei:orig | tei:sic" mode="teil"/>
             <xsl:text> </xsl:text>
-            <span class="zusatz" title="{if (tei:corr) then 'Berichtigt vom DH Lab' else 'Unterführungszeichen, aufgelöst vom DH Lab'}">[{normalize-space(tei:reg | tei:corr)}]</span>
+            <xsl:choose>
+                <!-- leeres corr: im Druck versehentlich doppelt -->
+                <xsl:when test="tei:corr and not(normalize-space(tei:corr))"><span class="zusatz" title="Hinweis des DH Lab: Der Text steht im Druck auf der nächsten Seite noch einmal">[im Druck doppelt]</span></xsl:when>
+                <xsl:otherwise><span class="zusatz" title="{if (tei:corr) then 'Berichtigt vom DH Lab' else 'Unterführungszeichen, aufgelöst vom DH Lab'}">[{normalize-space(tei:reg | tei:corr)}]</span></xsl:otherwise>
+            </xsl:choose>
         </xsl:if>
     </xsl:template>
     <!-- Branchen: Überschrift wie im Druck, die einheitliche Bezeichnung nur als Hinweis -->
     <xsl:template match="tei:label[@n]/tei:choice" mode="teil" priority="2"><xsl:apply-templates select="tei:orig" mode="teil"/></xsl:template>
+    <xsl:template match="tei:region/tei:choice[tei:orig]" mode="teil" priority="2"><xsl:apply-templates select="tei:orig" mode="teil"/></xsl:template>
     <xsl:template match="tei:lb" mode="teil"><br/></xsl:template>
     <xsl:template match="*" mode="teil"><xsl:apply-templates mode="teil"/></xsl:template>
 
@@ -151,6 +164,7 @@
                 <h2><xsl:apply-templates select="tei:settlement" mode="teil"/><xsl:if test="normalize-space(tei:region)"><xsl:text> </xsl:text><span class="klammer"><xsl:apply-templates select="tei:region" mode="teil"/></span></xsl:if></h2>
                 <p><span><xsl:apply-templates select="tei:choice | tei:geo" mode="teil"/></span><xsl:text> </xsl:text><span><xsl:apply-templates select="tei:dimensions" mode="teil"/></span><xsl:text> </xsl:text><xsl:if test="normalize-space(tei:population)"><span class="klammer"><xsl:value-of select="normalize-space(tei:population)"/></span></xsl:if></p>
                 <xsl:if test="tei:choice/tei:corr"><p class="zusatz">Koordinaten berichtigt durch das DH Lab: {tei:choice/tei:corr/tei:geo}</p></xsl:if>
+                <xsl:for-each select="tei:note[@type = 'editorial']"><p class="zusatz">Anmerkung des DH Lab: <span lang="en">{normalize-space(.)}</span></p></xsl:for-each>
             </header>
         </xsl:if>
     </xsl:template>

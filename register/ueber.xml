@@ -6,7 +6,7 @@
     <p>Diese Website zeigt den Bomber’s Baedeker als Scan und als Text. Sie ist ein Prototyp, an dem Aufbau, Suche und Firmenregister erprobt werden.</p>
     <div>
       <head>Was von der Quelle stammt und was von der Edition</head>
-      <p>Maßgeblich ist der Druck, wie ihn die Scans der Universitätsbibliothek Mainz zeigen. Sein Wortlaut steht in Schwarz. Was die Edition ergänzt, steht in <hi>Blau</hi>, im laufenden Text zusätzlich in eckigen Klammern. Verantwortlich für die Ergänzungen ist das DH Lab. Im Text sind es:</p>
+      <p>Maßgeblich ist der Druck, wie ihn das <ref target="https://gutenberg-capture.ub.uni-mainz.de/histbuch/content/titleinfo/452051">Digitalisat der Universitätsbibliothek Mainz</ref> zeigt. Zu jeder Seite führt ein Link dorthin. Der Wortlaut des Drucks steht in Schwarz. Was die Edition ergänzt, steht in <hi>Blau</hi>, im laufenden Text zusätzlich in eckigen Klammern. Verantwortlich für die Ergänzungen ist das DH Lab. Im Text sind es:</p>
       <list>
         <item>Angaben, die der Druck nur einmal für eine ganze Gruppe von Betrieben macht: der Standort, etwa <hi>[Reinickendorf West Waldstr.]</hi>, und die Priorität, etwa [2] statt (2).</item>
         <item>Aufgelöste Unterführungszeichen: " " " <hi>[Focke Wulf G.m.b.H.]</hi> Hastedt.</item>
@@ -36,15 +36,16 @@
     <div>
       <head>Was der Prototyp noch nicht enthält</head>
       <list>
-        <item>Scans gibt es für 34 Seiten, darunter Kassel, Mainz, Schweinfurt und Stuttgart. Die übrigen Seiten verweisen auf die Universitätsbibliothek Mainz.</item>
-        <item>Vorwort, Register und die beiden Karten des Buchs fehlen.</item>
+        <item>Vorwort und Register gibt es nur als Scan, siehe <ref target="weitere-seiten.html">Weitere Seiten</ref>. Ihre Transkription enthält die TEI-Edition.</item>
         <item>Firmenname und Standort stehen in der TEI-Datei noch in einem Feld, etwa „Carl Zeiss Carl Zeiss Str.“</item>
         <item>Die Oberfläche gibt es nur auf Deutsch.</item>
       </list>
     </div>
     <div>
       <head>Bilder, Karten und Technik</head>
-      <p>Die Scans stammen aus <ref target="https://gutenberg-capture.ub.uni-mainz.de/histbuch/content/titleinfo/452051">Gutenberg Capture</ref> der Universitätsbibliothek Mainz und sind gemeinfrei. Küsten und Flüsse kommen von <ref target="https://www.naturalearthdata.com/">Natural Earth</ref>, ebenfalls gemeinfrei.</p>
+      <p>Die Scans hat die Universitätsbibliothek Mainz angefertigt und in <ref target="https://gutenberg-capture.ub.uni-mainz.de/histbuch/content/titleinfo/452051">Gutenberg Capture</ref> veröffentlicht. Ihr Katalog führt das Werk als gemeinfrei. Die Edition zeigt verkleinerte Fassungen: 1200 Pixel breit neben dem Text und 2400 Pixel beim Vergrößern. Das Original hat rund 3400 Pixel.</p>
+      <p>Auf der Karte „German Industrial Towns“ sind gedruckte Ortsnamen mit den Ortsseiten verknüpft, soweit sie sicher erkannt wurden. Bei den übrigen Orten zeigt ein Kreis die ungefähre Lage nach den Koordinaten des Handbuchs, umgerechnet über das Gradnetz der Karte.</p>
+      <p>Küsten und Flüsse kommen von <ref target="https://www.naturalearthdata.com/">Natural Earth</ref>, ebenfalls gemeinfrei.</p>
       <p>Die Website baut auf <ref target="https://github.com/acdh-oeaw/dse-static-cookiecutter">dse-static</ref> des ACDH auf, die Suche auf <ref target="https://pagefind.app/">Pagefind</ref>. Sie lädt nichts von fremden Servern und setzt keine Cookies.</p>
     </div>
   </body></text>

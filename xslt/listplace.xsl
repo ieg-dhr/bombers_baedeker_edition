@@ -14,7 +14,6 @@
                     <div class="filter">
                         <label for="ortsfilter">Liste eingrenzen</label>
                         <input id="ortsfilter" type="search" data-filter="#ortsliste" placeholder="Ort oder Region"/>
-                        <label class="haken"><input type="checkbox" data-nur="scans"/> nur mit Scan</label>
                         <output data-anzahl=""/>
                     </div>
                 </div>
@@ -24,8 +23,7 @@
                         <xsl:for-each select="//tei:place">
                             <xsl:variable name="n" select="tei:note"/>
                             <tr data-text="{lower-case(concat(tei:placeName, ' ', tei:region))}">
-                                <xsl:if test="$n[@type = 'scans'] = 'ja'"><xsl:attribute name="data-scans"/></xsl:if>
-                                <td><a href="{@xml:id}.html">{tei:placeName}</a><xsl:if test="$n[@type = 'scans'] = 'ja'"><span class="mitscan">mit Scan</span></xsl:if></td>
+                                <td><a href="{@xml:id}.html">{tei:placeName}</a></td>
                                 <td>{tei:region}</td>
                                 <td class="zahl">{if ($n[@type = 'eintraege'] = '0') then '' else $n[@type = 'eintraege']}</td>
                                 <td><xsl:if test="$n[@type = 'prio'] != ''"><span class="prio {bb:klasse($n[@type = 'prio'])}">({$n[@type = 'prio']})</span></xsl:if></td>

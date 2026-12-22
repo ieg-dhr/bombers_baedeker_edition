@@ -1,6 +1,6 @@
 # The Bomber's Baedeker: Online-Edition (Prototyp)
 
-Diese Website zeigt „The Bomber's Baedeker. Guide to the Economic Importance of German Towns and Cities“ (2. Ausgabe, 1944) als Scan und Transkription nebeneinander. Dazu kommen Volltextsuche, Firmenseiten und Karten.
+Diese Website zeigt „The Bomber's Baedeker. Guide to the Economic Importance of German Towns and Cities“ (2. Ausgabe, 1944) als Scan und Transkription nebeneinander. Dazu kommen Volltextsuche, Firmenseiten, Karten und die beiden Karten des Drucks.
 
 Die Edition entsteht aus der TEI-Datei in [ieg-dhr/bombers_baedeker](https://github.com/ieg-dhr/bombers_baedeker), zurzeit aus Version v3 ([10.5281/zenodo.25521563](https://doi.org/10.5281/zenodo.25521563), Tag `v3`). Der Text wird nur dort gepflegt. Hier liegen das Firmenregister, die Normdaten, die Scans und der Code der Website.
 
@@ -30,8 +30,9 @@ Danach ist die Website unter <http://localhost:8000> zu sehen. `build.sh` lädt 
 | `register/normdaten_orte.json` | GND, Wikidata und GeoNames zu Orten |
 | `register/ueber.xml` | Text der Seite „Über die Edition“ |
 | `register/karten/grundlage.json` | Küsten, Flüsse und Seen für die Karten |
-| `html/scans/` | Scans, benannt nach der Bildnummer der UB Mainz |
-| `pyscripts/` | zerlegt die TEI-Datei, berechnet Karten, baut den Suchindex |
+| `register/karten/druck.json` | Verknüpfung der beiden Karten des Drucks mit den Orten |
+| `html/scans/` | Scans und Karten des Drucks, benannt nach der Bildnummer der UB Mainz |
+| `pyscripts/` | zerlegt die TEI-Datei, berechnet Karten, baut den Suchindex, erzeugt die Scans |
 | `xslt/` | macht aus TEI die HTML-Seiten |
 | `html/css`, `html/js` | Gestaltung und Bedienung |
 
@@ -48,9 +49,34 @@ Die Ortsseiten zeigen den Wortlaut des Drucks in Schwarz. Ergänzungen und Beric
 | `supplied` | `[Reinickendorf West Waldstr.]`, Priorität `[2]` statt `(2)` |
 | `label/@n` mit `orig` und `reg` | Überschrift wie im Druck, einheitliche Bezeichnung als Tooltip |
 
-## Scans ergänzen
+## Scans
 
-Das Bild als `html/scans/<Nummer>.jpg` ablegen. Die Nummer steht in der TEI-Datei am Ende von `pb/@facs`, etwa `454521` für Seite 381. Mehr ist nicht nötig. Vorhanden sind 34 Seiten mit 1200 Pixeln Breite. Alle 842 Seiten wären in dieser Größe etwa 210 MB groß; GitHub Pages erlaubt 1 GB.
+Maßgeblich ist das Digitalisat der Universitätsbibliothek Mainz ([Gutenberg Capture](https://gutenberg-capture.ub.uni-mainz.de/histbuch/content/titleinfo/452051), im Katalog als gemeinfrei geführt). Jede Seite der Website verlinkt das zugehörige Bild dort.
+
+| Pfad | Inhalt | Größe |
+| --- | --- | --- |
+| `html/scans/<Nummer>.webp` | alle 842 Seiten, 1200 Pixel breit, für die Parallelansicht | 108 MB |
+| `html/scans/zoom/<Nummer>.webp` | alle 842 Seiten, 2400 Pixel breit, für den Zoom | 489 MB |
+| `html/scans/karten/` | die beiden Karten des Drucks als Kacheln in voller Auflösung | 15 MB |
+
+Die Nummer ist die Bildnummer der UB Mainz. Sie steht in der TEI-Datei am Ende von `pb/@facs`, etwa `454521` für Seite 381. GitHub Pages erlaubt höchstens 1 GB für die ganze Website.
+
+Erzeugt werden die Dateien aus den TIFF-Dateien der UB Mainz (400 dpi, rund 50 GB). Diese gehören nicht ins Repository. Das Skript läuft nur auf dem eigenen Rechner und überspringt, was schon da ist:
+
+```bash
+./shellscripts/fetch_data.sh
+uv run pyscripts/make_scans.py /Pfad/zu/den/TIFFs
+```
+
+Neu erzeugte Bilder vergrößern die Git-Historie dauerhaft. Deshalb nur einzelne Dateien löschen und neu erzeugen, wenn es nötig ist.
+
+## Karten von 1944
+
+`register/karten/druck.json` verknüpft die beiden Karten des Drucks mit den Orten:
+
+- `staedte/gradnetz`: Schnittpunkte des gedruckten Gradnetzes als Länge, Breite, x und y (Bildpunkte des Originals). Daraus berechnet `make_maps.py` die Lage der Orte.
+- `staedte/namen`: gedruckte Ortsnamen als Mittelpunkt (x, y), Breite, Höhe und Drehung in Grad. Fehlt ein Ort hier, zeigt die Karte einen Kreis nach den Koordinaten des Handbuchs.
+- `ruhr`: Stadtflächen und Namen auf der Ruhrkarte.
 
 ## Firmen ergänzen
 
