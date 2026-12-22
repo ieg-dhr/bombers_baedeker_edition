@@ -44,14 +44,45 @@ input[type=checkbox] { accent-color: var(--leinen); width: 1.05rem; height: 1.05
 .sprung { position: absolute; left: -99rem; }
 .sprung:focus { left: 1rem; top: 1rem; background: var(--blatt); padding: .5rem 1rem; z-index: 9; }
 
-/* Einband als Kopf */
-.deckel { background: linear-gradient(90deg, var(--leinen) 0 var(--ruecken), var(--deckel) var(--ruecken)); --ruecken: clamp(.75rem, 2vw, 1.75rem); padding: .8rem var(--rand) .8rem calc(var(--ruecken) + var(--rand)); display: flex; flex-wrap: wrap; align-items: baseline; gap: .4rem 2.2rem; }
-.marke { font: 800 1.25rem/1.2 Besley, Georgia, serif; color: #111; text-decoration: none; }
-.deckel nav { display: flex; flex-wrap: wrap; gap: .2rem 1.3rem; }
-.deckel nav a { color: #111; text-decoration: none; padding: .15rem 0; border-bottom: 2px solid transparent; }
-.deckel nav a:hover, .deckel nav a[aria-current] { border-color: #111; }
-.sprache { color: #111; margin-left: auto; padding: .15rem 0; }
-.deckel :focus-visible { outline-color: #111; }
+/* Seitenkopf: weißes Blatt am blauen Buchrücken. --kopf ist seine Höhe, die Kartenseiten rechnen damit. */
+:root { --kopf: 3.5rem; }
+.deckel { --ruecken: clamp(.75rem, 2vw, 1.75rem); background: linear-gradient(90deg, var(--leinen) 0 var(--ruecken), transparent var(--ruecken)), linear-gradient(0deg, var(--linie) 0 1px, var(--blatt) 1px); padding: 0 var(--rand) 0 calc(var(--ruecken) + var(--rand)); display: flex; flex-wrap: wrap; column-gap: 1.6rem; }
+.marke, .sprache, .menue, .deckel nav a { display: flex; align-items: center; min-height: 3.5rem; color: var(--tinte); }
+.marke { font: 800 1.25rem/1.2 Besley, Georgia, serif; text-decoration: none; }
+.deckel nav { display: flex; flex-wrap: wrap; }
+.deckel nav a { padding: 0 .8rem; font-weight: 500; text-decoration: none; }
+.deckel nav a:hover { box-shadow: inset 0 -4px var(--p3); }
+.deckel nav a[aria-current] { color: var(--leinen); font-weight: 700; box-shadow: inset 0 -4px var(--leinen); }
+.start .marke { display: none; }
+.start .deckel nav { margin-left: -.8rem; }
+.sprache { margin-left: auto; }
+.menue { display: none; }
+.deckel :focus-visible { outline-offset: -3px; }
+@media (max-width: 84rem) { .deckel { column-gap: 1.2rem; } .deckel nav, .sprache { font-size: 1rem; } .deckel nav a { padding: 0 .5rem; } .start .deckel nav { margin-left: -.5rem; } }
+@media (max-width: 79rem) { /* Menü in einer eigenen Zeile */
+  :root { --kopf: 6.25rem; }
+  .deckel nav { order: 3; width: 100%; margin-left: -.5rem; }
+  .deckel nav a { min-height: 2.75rem; }
+}
+/* Auf der Startseite steht der Titel groß darunter, deshalb passt das Menü länger in eine Zeile */
+@media (min-width: 60.01rem) and (max-width: 79rem) { .start .deckel nav { order: 0; width: auto; } .start .deckel nav a { min-height: 3.5rem; } }
+@media (min-width: 52.51rem) and (max-width: 60rem) { .start .marke { display: flex; } }
+@media (max-width: 52.5rem) { /* Telefon und schmales Tablet: Menü hinter einem Knopf, ohne JavaScript immer offen */
+  .marke, .sprache, .menue { min-height: 3.25rem; }
+  .sprache { font-size: 1.0625rem; }
+  .marke { font-size: clamp(.8rem, 4.2vw, 1.05rem); }
+  .deckel { column-gap: .9rem; }
+  .js .menue { display: flex; gap: .5rem; margin-left: auto; padding: 0 .2rem; border: 0; background: none; font-weight: 600; }
+  .menue::before { content: ""; width: 1.15rem; height: .85rem; border-block: 2px solid currentColor; background: linear-gradient(currentColor 0 0) center/100% 2px no-repeat; }
+  .deckel nav, .start .deckel nav { margin: 0; flex-direction: column; font-size: 1.0625rem; }
+  .deckel nav a { min-height: 2.9rem; padding: 0 .2rem; border-bottom: 1px solid var(--linie); }
+  .deckel nav a:hover { box-shadow: none; text-decoration: underline; }
+  .deckel nav a[aria-current] { padding-left: .8rem; box-shadow: inset 4px 0 var(--leinen); }
+  .js .deckel:not(.offen) nav { display: none; }
+  .js body:not(.start) .deckel:not(.offen) .sprache { display: none; }
+  body:not(.start) .sprache { order: 4; margin-left: 0; padding: 0 .2rem; }
+  .js .start .menue { margin-left: 0; }
+}
 main { padding: 0 var(--rand) 3rem; }
 footer { border-top: 1px solid var(--linie); padding: 1.2rem var(--rand) 2rem; font-size: .9rem; color: var(--grau); }
 footer p { max-width: 62rem; margin-bottom: .4em; }
@@ -93,8 +124,6 @@ figcaption { margin-top: .5rem; max-width: 46rem; }
 figure.breit { margin-top: 1.5rem; max-width: 78rem; }
 
 /* Startseite */
-.start .deckel { padding-bottom: .8rem; }
-.start .marke { display: none; }
 .start main { padding: 0; }
 .auftakt { display: grid; grid-template-columns: minmax(19rem, 5fr) 8fr; }
 .einband { --ruecken: clamp(.75rem, 2vw, 1.75rem); background: linear-gradient(90deg, var(--leinen) 0 var(--ruecken), var(--deckel) var(--ruecken)); padding: clamp(2rem, 7vw, 6.5rem) var(--rand) 2.5rem calc(var(--ruecken) + var(--rand)); color: #111; display: flex; flex-direction: column; }
@@ -204,7 +233,7 @@ blockquote { margin: .3rem 0 0; }
 
 /* Zielkarte */
 .karte main { padding: 0; }
-.kartenraum { display: grid; grid-template-columns: minmax(18rem, 23rem) 1fr; height: calc(100vh - 3.4rem); min-height: 34rem; }
+.kartenraum { display: grid; grid-template-columns: minmax(18rem, 23rem) 1fr; height: calc(100vh - var(--kopf)); min-height: 34rem; }
 #kartenfilter { overflow-y: auto; padding: 1.4rem 1.2rem 1.5rem var(--rand); }
 #kartenfilter h1 { font-size: 1.7rem; }
 #karte { background: var(--grund); border-left: 1px solid var(--linie); }
@@ -288,13 +317,9 @@ mark { background: #ffe58a; color: inherit; }
   .register { font-size: .92rem; }
   .register th, .register td { padding-right: .6rem; overflow-wrap: anywhere; hyphens: auto; }
   .register .zahl { overflow-wrap: normal; }
-  .deckel { column-gap: .8rem; }
-  .marke { font-size: 1.12rem; }
-  .deckel nav { font-size: .98rem; order: 2; }
-  .sprache { order: 1; }
 }
 @media print {
-  .deckel nav, .sprache, .kopie, .eintragszitat, .werkzeuge, .weiter, footer, .anker { display: none; }
+  .deckel nav, .sprache, .menue, .kopie, .eintragszitat, .werkzeuge, .weiter, footer, .anker { display: none; }
   .druckseite { break-before: page; }
 }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }

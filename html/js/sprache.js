@@ -1,4 +1,4 @@
-// Wird auf jeder Seite zuerst geladen: Texte für die Skripte und der Sprachumschalter
+// Wird auf jeder Seite zuerst geladen: Texte für die Skripte, der Sprachumschalter und das Menü auf dem Telefon
 (() => {
   const texte = JSON.parse(document.getElementById("texte").textContent);
   const sprache = document.documentElement.lang;
@@ -18,5 +18,19 @@
   document.querySelector(".sprache").addEventListener("click", (e) => {
     const link = e.currentTarget;
     link.href = link.getAttribute("href").replace(/[?#].*$/, "") + location.search + location.hash;
+  });
+
+  // Der Menüknopf ist nur auf schmalen Bildschirmen zu sehen, siehe css/stil.css
+  const kopf = document.querySelector(".deckel");
+  const knopf = kopf.querySelector(".menue");
+  const klappe = (offen) => {
+    kopf.classList.toggle("offen", offen);
+    knopf.setAttribute("aria-expanded", offen);
+  };
+  knopf.addEventListener("click", () => klappe(!kopf.classList.contains("offen")));
+  kopf.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape" || !kopf.classList.contains("offen")) return;
+    klappe(false);
+    knopf.focus();
   });
 })();

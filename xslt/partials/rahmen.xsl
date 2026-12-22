@@ -130,6 +130,8 @@
                 <meta charset="utf-8"/>
                 <meta name="viewport" content="width=device-width, initial-scale=1"/>
                 <title>{$voller-titel}</title>
+                <!-- Vor dem ersten Anzeigen, damit das Menü auf dem Telefon nicht erst aufklappt -->
+                <script>document.documentElement.classList.add("js")</script>
                 <meta name="description" content="{$beschreibung}"/>
                 <xsl:choose>
                     <!-- Die Fehlerseite erscheint unter beliebigen Adressen, deshalb gelten ihre Verweise ab der Startadresse -->
@@ -155,7 +157,8 @@
                 <xsl:if test="not($fehlerseite)"><a class="sprung" href="#inhalt">{bb:t('zum-inhalt')}</a></xsl:if>
                 <header class="deckel">
                     <a class="marke" href="index.html">The Bomber's Baedeker</a>
-                    <nav aria-label="{bb:t('hauptmenue')}">
+                    <button class="menue" type="button" aria-expanded="false" aria-controls="menue">{bb:t('menue')}</button>
+                    <nav id="menue" aria-label="{bb:t('hauptmenue')}">
                         <xsl:for-each select="('orte', 'firmen', 'karte', 'druckkarten', 'london', 'suche', 'ueber')">
                             <a href="{.}.html">
                                 <xsl:if test=". = $aktiv"><xsl:attribute name="aria-current">page</xsl:attribute></xsl:if>
