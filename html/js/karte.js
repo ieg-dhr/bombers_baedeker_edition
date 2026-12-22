@@ -1,6 +1,6 @@
 // Zielkarte: Orte nach Branche und Priorität, ohne Kacheln von fremden Servern
 (async () => {
-  const [daten, geo] = await Promise.all(["daten/orte.json", "karten/grundlage.json"].map((u) => fetch(bb.wurzel + u).then((r) => r.json())));
+  const [daten, geo] = await Promise.all(["daten/orte.json", "karten/grundlage.json"].map(bb.daten));
   const RANG = { "1+": 4, 1: 3, 2: 2, 3: 1, "-": 0, "": -1 };
   const FARBE = { 4: "#102c57", 3: "#2b5a9b", 2: "#6f94c8", 1: "#b3c7e3", 0: "#ffffff", "-1": "#ffffff" };
   const KLASSE = { "1+": "p1plus", 1: "p1", 2: "p2", 3: "p3", "-": "p0" };

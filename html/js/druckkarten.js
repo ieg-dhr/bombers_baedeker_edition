@@ -1,6 +1,6 @@
 // Karten von 1944: Kacheln aus dem Scan, darüber Verweise auf die Ortsseiten
 (async () => {
-  const daten = await fetch(`${bb.wurzel}daten/druckkarten.json`).then((r) => r.json());
+  const daten = await bb.daten("daten/druckkarten.json");
   const KLASSE = { "1+": "p1plus", 1: "p1", 2: "p2", 3: "p3", "-": "p0" };
   const BLAU = "#1f4680";
   const RAHMEN = { color: BLAU, weight: 2, fillColor: BLAU, fillOpacity: 0.1 };

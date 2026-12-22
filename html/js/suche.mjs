@@ -53,6 +53,22 @@ const zeigen = async () => {
   mehr.hidden = gezeigt >= ergebnisse.length;
 };
 
+// Findet Pagefind ein Wort nicht, kürzt es das Wort, bis etwas passt, im Extremfall auf einen Buchstaben.
+// Deshalb gilt hier: Das Wort, sein Anfang oder eine gebeugte Form muss in der Wortliste der Quelle stehen.
+const ENDUNG = /^.?(s|es|ed|d|ies|ied|ing|ings|er|ers|ity|ities|ly|al|ation|ations|ment|ments|ive|ion|ions)$/;
+const glatt = (s) => s.toLowerCase().replaceAll("ß", "ss").normalize("NFD").replace(/\p{M}/gu, "");
+let wortliste;
+const bekannt = async (eingabe) => {
+  const gesucht = glatt(eingabe).split(/[\s"]+/).filter((w) => /^\p{L}{4,}$/u.test(w));
+  if (!gesucht.length) return true;
+  wortliste ??= await bb.daten("daten/woerter.json"); // erst laden, wenn jemand sucht
+  return gesucht.every((w) => wortliste.some((v) => {
+    let n = 0;
+    while (n < w.length && w[n] === v[n]) n++;
+    return n >= w.length * 0.6 || (n >= 3 && ENDUNG.test(w.slice(n)));
+  }));
+};
+
 const suchen = async () => {
   const dieser = ++lauf;
   const wort = feld.value.trim();
@@ -64,7 +80,7 @@ const suchen = async () => {
   }
   history.replaceState(null, "", neu.size ? `?${neu}` : location.pathname);
   const leer = !wort && !Object.keys(filter).length;
-  const antwort = leer ? null : await pagefind.search(wort || null, { filters: filter });
+  const antwort = leer ? null : wort && !(await bekannt(wort)) ? { results: [], filters: {} } : await pagefind.search(wort || null, { filters: filter });
   if (dieser !== lauf) return;
   liste.replaceChildren();
   ergebnisse = antwort?.results ?? [];

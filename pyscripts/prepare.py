@@ -11,9 +11,11 @@ Seitenumbruch (rend="beginnt-auf").
 """
 
 import copy
+import hashlib
 import json
 import re
 import shutil
+import unicodedata
 from pathlib import Path
 
 from lxml import etree
@@ -291,6 +293,35 @@ def firmenbezuege(orte):
     etree.ElementTree(aus).write(str(ROOT / "data/indices/firmen.xml"), encoding="utf-8", xml_declaration=True, pretty_print=True)
 
 
+def wortliste(orte):
+    """Alle Wörter der Quelle ab drei Buchstaben, klein und ohne Akzente, für html/js/suche.mjs."""
+    namen = [n.text for n in etree.parse(str(ROOT / "register/listorg.xml")).iter(T + "orgName")]
+    for o in orte:
+        namen += [o["name"], o["region"], o["einleitung"]]
+        for e in o["eintraege"]:
+            namen += [e["name"], e["name_druck"], e["branche"].replace("_", " "), e["text"]]
+    alles = unicodedata.normalize("NFD", " ".join(filter(None, namen)).lower().replace("ß", "ss"))
+    alles = "".join(z for z in alles if not unicodedata.combining(z))
+    woerter = set()
+    for w in alles.split():
+        teile = re.findall(r"[^\W\d_]+", w)
+        woerter.update(teile, ["".join(teile)])  # "South-west" zählt als "south", "west" und "southwest"
+    (ROOT / "html/daten/woerter.json").write_text(json.dumps(sorted(w for w in woerter if len(w) > 2), ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+
+
+def stand():
+    """Kennung für Gestaltung, Skripte und Kartendaten.
+
+    Die Seiten hängen sie als ?v=... an deren Adressen. Nach einer Änderung laden Browser
+    die neuen Dateien deshalb sofort, statt alte aus dem Zwischenspeicher zu nehmen.
+    """
+    summe = hashlib.sha256()
+    for ordner in ("css", "js", "daten", "karten"):
+        for pfad in sorted((ROOT / "html" / ordner).iterdir()):
+            summe.update(pfad.name.encode() + pfad.read_bytes())
+    (ROOT / "data/indices/stand.xml").write_text(f"<stand>{summe.hexdigest()[:10]}</stand>", encoding="utf-8")
+
+
 if __name__ == "__main__":
     orte, wurzel = zerlege()
     make_maps.verorte(orte)
@@ -300,6 +331,8 @@ if __name__ == "__main__":
     register(orte)
     kartendaten(orte)
     firmenbezuege(orte)
+    wortliste(orte)
+    stand()
     (ROOT / "data/json").mkdir(parents=True, exist_ok=True)
     (ROOT / "data/json/orte.json").write_text(json.dumps(orte, ensure_ascii=False, indent=1), encoding="utf-8")
     shutil.copy(ROOT / "register/listorg.xml", ROOT / "data/indices/listorg.xml")

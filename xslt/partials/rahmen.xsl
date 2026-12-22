@@ -11,6 +11,8 @@
     <xsl:param name="sprache" as="xs:string" select="'de'"/>
     <xsl:variable name="texte" select="doc('../../register/texte.xml')"/>
     <xsl:variable name="wurzel" as="xs:string" select="if ($sprache = 'de') then '' else '../'"/>
+    <!-- Kennung des Stands für CSS, Skripte und Kartendaten, siehe stand() in prepare.py -->
+    <xsl:variable name="v" as="xs:string" select="'?v=' || doc('../../data/indices/stand.xml')/stand"/>
     <xsl:variable name="website" select="'https://ieg-dhr.github.io/bombers_baedeker_edition/'"/>
     <xsl:key name="t" match="t" use="@id"/>
     <xsl:key name="ort" match="tei:place" use="@xml:id"/>
@@ -102,8 +104,8 @@
                 <meta name="description" content="{$beschreibung}"/>
                 <xsl:for-each select="('de', 'en')"><link rel="alternate" hreflang="{.}" href="{$website}{if (. = 'de') then '' else 'en/'}{if ($datei = 'index.html') then '' else $datei}"/></xsl:for-each>
                 <link rel="icon" href="{$wurzel}images/zeichen.svg" type="image/svg+xml"/>
-                <xsl:for-each select="$stile"><link rel="stylesheet" href="{$wurzel}{.}"/></xsl:for-each>
-                <link rel="stylesheet" href="{$wurzel}css/stil.css"/>
+                <xsl:for-each select="$stile"><link rel="stylesheet" href="{$wurzel}{.}{$v}"/></xsl:for-each>
+                <link rel="stylesheet" href="{$wurzel}css/stil.css{$v}"/>
             </head>
             <body class="{$klasse}">
                 <a class="sprung" href="#inhalt">{bb:t('zum-inhalt')}</a>
@@ -127,7 +129,7 @@
                 <!-- Texte, die die Skripte dieser Seite brauchen -->
                 <xsl:variable name="namen" select="$skripte ! replace(., '^.*/|\.m?js$', '')"/>
                 <script type="application/json" id="texte">{{<xsl:value-of select="$texte//t[tokenize(@js, ' ') = $namen]/concat('&quot;', @id, '&quot;:&quot;', replace(bb:t(@id), '([&quot;\\])', '\\$1'), '&quot;')" separator=","/>}}</script>
-                <xsl:for-each select="'js/sprache.js', $skripte"><script src="{$wurzel}{.}" type="{if (ends-with(., '.mjs')) then 'module' else 'text/javascript'}"/></xsl:for-each>
+                <xsl:for-each select="'js/sprache.js', $skripte"><script src="{$wurzel}{.}{$v}" type="{if (ends-with(., '.mjs')) then 'module' else 'text/javascript'}"/></xsl:for-each>
             </body>
         </html>
     </xsl:template>
@@ -158,7 +160,7 @@
         <xsl:param name="beschriftet" select="false()"/>
         <xsl:param name="ausschnitt" select="$fenster"/>
         <svg xmlns="http://www.w3.org/2000/svg" class="{$klasse}" viewBox="{$ausschnitt}" role="img" aria-label="{$titel}">
-            <image href="{$wurzel}karten/basis.svg" x="{$fenster[1]}" y="{$fenster[2]}" width="{$fenster[3]}" height="{$fenster[4]}"/>
+            <image href="{$wurzel}karten/basis.svg{$v}" x="{$fenster[1]}" y="{$fenster[2]}" width="{$fenster[3]}" height="{$fenster[4]}"/>
             <xsl:if test="$ringe">
                 <g class="ringe">
                     <xsl:for-each select="1 to 9"><circle cx="0" cy="0" r="{. * 100}"/></xsl:for-each>

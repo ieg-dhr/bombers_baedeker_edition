@@ -63,11 +63,11 @@
   <t id="start-quelle"><de>Die Quelle</de><en>The source</en></t>
   <t id="start-quelle-1">
     <de>Im Mai 1944 stellte die Abteilung Enemy Branch des britischen Foreign Office und des Ministry of Economic Warfare zusammen, welche Betriebe, Bahnhöfe und Kraftwerke in deutschen Städten für die Kriegswirtschaft wichtig waren. Das Handbuch verzeichnet {1} Einträge an {2} Orten, geordnet nach Branche und Priorität.</de>
-    <en>In May 1944 the Enemy Branch of the British Foreign Office and the Ministry of Economic Warfare compiled which factories, railway stations and power stations in German towns mattered to the war economy. The handbook lists {1} entries in {2} places, arranged by industry and priority.</en>
+    <en>In May 1944 the Enemy Branch of the British Foreign Office and the Ministry of Economic Warfare compiled a list of the factories, railway stations and power stations in German towns that mattered to the war economy. The handbook lists {1} entries in {2} places, arranged by industry and priority.</en>
   </t>
   <t id="start-quelle-2">
-    <de>Die Quelle beschreibt Orte als Ziele. Ihre Angaben geben den Kenntnisstand und den Zweck der Verfasser wieder. Über die Menschen in den Betrieben, auch über Zwangsarbeit, sagt sie wenig.</de>
-    <en>The source describes places as targets. Its information reflects what its authors knew and what they needed it for. It says little about the people in the factories, or about forced labour.</en>
+    <de>Die Quelle beschreibt Orte als Ziele. Ihre Angaben geben den Kenntnisstand und den Zweck der Verfasser wieder.</de>
+    <en>The source describes places as targets. Its information reflects what its authors knew and what they needed it for.</en>
   </t>
   <t id="start-regeln"><de>Über die Edition und ihre Regeln</de><en>About the edition and its rules</en></t>
   <t id="start-karten"><de>Dem Handbuch lagen zwei Karten bei. Beide lassen sich vergrößern, und ihre Orte führen zu Scan und Transkription.</de><en>Two maps came with the handbook. Both can be enlarged, and their places lead to scan and transcription.</en></t>
@@ -104,7 +104,7 @@
   <t id="berechnet-klammer"><de> (berechnet: {1})</de><en> (calculated: {1})</en></t>
   <t id="branchen-hier"><de>Branchen auf dieser Seite</de><en>Industries on this page</en></t>
   <t id="ergaenzt-gruppe"><de>Ergänzt vom DH Lab: Im Druck steht die Angabe nur einmal für die ganze Gruppe</de><en>Supplied by the DH Lab: the print gives this only once for the whole group</en></t>
-  <t id="ergaenzt-fehlt"><de>Ergänzt vom DH Lab: Fehlt im Druck</de><en>Supplied by the DH Lab: missing in the print</en></t>
+  <t id="ergaenzt-fehlt"><de>Ergänzt vom DH Lab: Fehlt im Druck</de><en>Supplied by the DH Lab: missing from the print</en></t>
   <t id="doppelt-titel"><de>Hinweis des DH Lab: Der Text steht im Druck auf der nächsten Seite noch einmal</de><en>Note by the DH Lab: the print repeats this text on the next page</en></t>
   <t id="doppelt"><de>im Druck doppelt</de><en>printed twice</en></t>
   <t id="berichtigt-titel"><de>Berichtigt vom DH Lab</de><en>Corrected by the DH Lab</en></t>
@@ -120,7 +120,7 @@
 
   <!-- Firmen -->
   <t id="firmen-text"><de>Neun Firmen als Probe für ein Firmenregister. Jeder Fund wurde einzeln gelesen und einer von drei Gruppen zugeordnet.</de><en>Nine companies as a trial for a company index. Each occurrence was read individually and assigned to one of three groups.</en></t>
-  <t id="firmen-standorte"><de>{1} Einträge als Standort an {2} Orten</de><en>{1} site entries in {2} places</en></t>
+  <t id="firmen-standorte"><de>{1} Einträge als Standort an {2} Orten</de><en>{1} entries for its own sites, in {2} places</en></t>
   <t id="firmen-eigentum"><de>, {1} weitere laut Quelle im Besitz der Firma</de><en>, {1} more owned by the company according to the source</en></t>
   <t id="firmen-erwaehnung"><de>, {1} Erwähnungen in anderen Einträgen</de><en>, {1} mentions in other entries</en></t>
   <t id="firmen-erwaehnung-1"><de>, 1 Erwähnung in einem anderen Eintrag</de><en>, 1 mention in another entry</en></t>
