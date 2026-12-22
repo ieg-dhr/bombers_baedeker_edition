@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Englische Fassung: impressum_en.xml. Änderungen bitte in beiden Dateien vornehmen. -->
+<TEI xmlns="http://www.tei-c.org/ns/1.0" xml:lang="de">
+  <teiHeader><fileDesc><titleStmt><title>Impressum</title></titleStmt><publicationStmt><p>Leibniz-Institut für Europäische Geschichte (IEG)</p></publicationStmt><sourceDesc><p>born digital</p></sourceDesc></fileDesc></teiHeader>
+  <text><body>
+    <head>Impressum</head>
+    <div>
+      <head>Anbieter</head>
+      <p>Anbieter dieser Online-Edition ist das</p>
+      <p>Leibniz-Institut für Europäische Geschichte (IEG)<lb/>Alte Universitätsstraße 19<lb/>55116 Mainz<lb/>Deutschland</p>
+      <p>Rechtsform: Stiftung des öffentlichen Rechts<lb/>Vertreten durch die Direktor:innen Prof. Dr. Nicole Reinhardt und Prof. Dr. Johannes Paulmann<lb/>Telefon: +49 6131 39 39340<lb/>E-Mail: <ref target="mailto:info@ieg-mainz.de">info@ieg-mainz.de</ref></p>
+      <p>Aufsichtsbehörde: Ministerium für Wissenschaft, Weiterbildung und Gesundheit des Landes Rheinland-Pfalz, Mittlere Bleiche 61, 55116 Mainz</p>
+    </div>
+    <div>
+      <head>Verantwortlich für journalistisch-redaktionelle Inhalte gemäß § 18 Abs. 2 Medienstaatsvertrag (MStV)</head>
+      <p>Th. Wübbena<lb/>E-Mail: <ref target="mailto:digital@ieg-mainz.de">digital@ieg-mainz.de</ref><lb/>Anschrift wie oben</p>
+    </div>
+    <div>
+      <head>Konzeption und Umsetzung</head>
+      <p>Th. Wübbena, DH Lab des IEG. Fragen und Hinweise zu dieser Website bitte an <ref target="mailto:digital@ieg-mainz.de">digital@ieg-mainz.de</ref>.</p>
+    </div>
+    <div>
+      <head>Hosting</head>
+      <p>Die Website wird über GitHub Pages bereitgestellt, einen Dienst der GitHub, Inc. (USA). Was dabei mit Ihren Daten geschieht, steht in der <ref target="datenschutz.html">Datenschutzerklärung</ref>.</p>
+    </div>
+    <div>
+      <head>Links</head>
+      <p>Einige Verweise führen zu externen Websites, etwa zur Universitätsbibliothek Mainz oder zu Normdaten. Auf deren Inhalte haben wir keinen Einfluss; verantwortlich ist der jeweilige Anbieter. Werden uns Rechtsverletzungen bekannt, entfernen wir betroffene Links auf dieser Website umgehend.</p>
+    </div>
+    <div>
+      <head>Urheberrecht und Lizenzen</head>
+      <list>
+        <item>Texte und Daten der Edition: DH Lab des IEG, <ref target="https://creativecommons.org/licenses/by-sa/4.0/deed.de">CC BY-SA 4.0</ref>.</item>
+        <item>Scans: Universitätsbibliothek Mainz, <ref target="https://gutenberg-capture.ub.uni-mainz.de/histbuch/content/titleinfo/452051">Gutenberg Capture</ref>, dort als gemeinfrei geführt.</item>
+        <item>Küsten und Flüsse der Karten: <ref target="https://www.naturalearthdata.com/">Natural Earth</ref>, gemeinfrei.</item>
+        <item>Schriften: Besley (© The Besley Project Authors) und Atkinson Hyperlegible Next (© The Atkinson Hyperlegible Next Project Authors), beide unter der SIL Open Font License 1.1.</item>
+        <item>Der Quellcode liegt <ref target="https://github.com/ieg-dhr/bombers_baedeker_edition">auf GitHub</ref> und steht unter der GPL-3.0. Übernommene Bestandteile haben eigene Lizenzen, sie sind dort aufgeführt.</item>
+      </list>
+    </div>
+  </body></text>
+</TEI>

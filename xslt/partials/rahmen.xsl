@@ -167,6 +167,14 @@
                 </header>
                 <main id="inhalt"><xsl:sequence select="$inhalt"/></main>
                 <footer>
+                    <nav aria-label="{bb:t('rechtliches')}">
+                        <xsl:for-each select="('impressum', 'datenschutz')">
+                            <a href="{.}.html">
+                                <xsl:if test=". = $aktiv"><xsl:attribute name="aria-current">page</xsl:attribute></xsl:if>
+                                <xsl:value-of select="bb:t(.)"/>
+                            </a>
+                        </xsl:for-each>
+                    </nav>
                     <p>{bb:t('fuss-status')}</p>
                     <p><xsl:call-template name="satz"><xsl:with-param name="id" select="'fuss-rechte'"/><xsl:with-param name="w1"><a href="{$tei-link}">{bb:t('tei-version', $tei-version)}</a></xsl:with-param></xsl:call-template></p>
                 </footer>

@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Englische Fassung: datenschutz_en.xml. Änderungen bitte in beiden Dateien vornehmen.
+     Der Text beschreibt, was die Website tut. Er muss angepasst werden, wenn sie umzieht, etwas von
+     fremden Servern lädt, Besuche zählt oder mehr im Browser speichert (bisher nur „ohne-scans“ in html/js/scan.js). -->
+<TEI xmlns="http://www.tei-c.org/ns/1.0" xml:lang="de">
+  <teiHeader><fileDesc><titleStmt><title>Datenschutzerklärung</title></titleStmt><publicationStmt><p>Leibniz-Institut für Europäische Geschichte (IEG)</p></publicationStmt><sourceDesc><p>born digital</p></sourceDesc></fileDesc></teiHeader>
+  <text><body>
+    <head>Datenschutzerklärung</head>
+    <p>Diese Erklärung gilt für die Online-Edition „The Bomber’s Baedeker“. Für die Website des IEG unter www.ieg-mainz.de gilt deren eigene <ref target="https://www.ieg-mainz.de/datenschutzerklaerung/">Datenschutzerklärung</ref>.</p>
+    <div>
+      <head>Kurz gefasst</head>
+      <p>Die Online-Edition setzt keine Cookies, zählt keine Besuche und bindet weder Videos noch Kartendienste oder Dienste sozialer Netzwerke ein. Es gibt keine Kontaktformulare und keine Anmeldung. Ihr Browser merkt sich nur, ob Sie die Scans ausgeblendet haben. Personenbezogen ist nur, was bei jeder Verbindung im Internet anfällt: Ihre IP-Adresse, zusammen mit der aufgerufenen Adresse und, wenn Sie suchen, Ihrer Suchanfrage. Diese Angaben erhält GitHub, wo die Website liegt. Das IEG selbst speichert keine Daten über die Nutzung der Website.</p>
+    </div>
+    <div>
+      <head>Verantwortliche Stelle</head>
+      <p>Leibniz-Institut für Europäische Geschichte (IEG)<lb/>Alte Universitätsstraße 19<lb/>55116 Mainz</p>
+      <p>Das IEG ist eine Stiftung des öffentlichen Rechts nach Landesrecht Rheinland-Pfalz. Weitere Kontaktangaben stehen im <ref target="impressum.html">Impressum</ref>.</p>
+    </div>
+    <div>
+      <head>Datenschutzbeauftragter</head>
+      <p>Bei Fragen zum Datenschutz: <ref target="mailto:datenschutz@ieg-mainz.de">datenschutz@ieg-mainz.de</ref></p>
+    </div>
+    <div>
+      <head>Welche Daten wohin gehen</head>
+      <div>
+        <head>Aufruf der Website: GitHub Pages</head>
+        <p>Die Website liegt auf GitHub Pages, einem Dienst der GitHub, Inc. (USA). Beim Aufruf übermittelt Ihr Browser technisch notwendige Angaben an GitHub, darunter Ihre IP-Adresse und die aufgerufene Adresse. GitHub protokolliert die IP-Adresse nach eigenen Angaben zu Sicherheitszwecken (<ref target="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages">Angaben von GitHub</ref>). Das IEG hat auf diese Protokolle keinen Zugriff.</p>
+      </div>
+      <div>
+        <head>Suche</head>
+        <p>Die Suche läuft in Ihrem Browser. Er lädt dafür Teile des Suchindex von GitHub Pages, andere Dienste werden nicht abgefragt. Suchbegriff und Filter stehen in der Adresse der Seite, damit Sie eine Suche als Link weitergeben können. Mit dieser Adresse erreichen sie auch GitHub.</p>
+      </div>
+      <div>
+        <head>Einstellung im Browser</head>
+        <p>Wenn Sie auf einer Ortsseite die Scans ausblenden, merkt sich Ihr Browser diese Einstellung in seinem lokalen Speicher („localStorage“), damit sie auch auf den anderen Ortsseiten gilt. Sie enthält keine Angaben zu Ihrer Person und wird nicht übertragen. Sie bleibt erhalten, bis Sie die Daten dieser Website in Ihrem Browser löschen.</p>
+      </div>
+      <div>
+        <head>Karten, Schriften und Links</head>
+        <p>Scans, Karten, Schriften und Skripte liegen auf dem Server dieser Website; es wird nichts von Servern Dritter eingebunden. Ein Klick auf einen externen Link, etwa zur Universitätsbibliothek Mainz oder zur Deutschen Nationalbibliothek, öffnet die Website des jeweiligen Anbieters; dort gilt dessen Datenschutzerklärung.</p>
+      </div>
+    </div>
+    <div>
+      <head>Rechtsgrundlage</head>
+      <p>Die Verarbeitung ist erforderlich, um die Online-Edition als Angebot des IEG bereitzustellen. Rechtsgrundlage ist Art. 6 Abs. 1 Unterabs. 1 lit. e, Abs. 3 DSGVO in Verbindung mit § 3 Landesdatenschutzgesetz Rheinland-Pfalz. Das Speichern der Einstellung im Browser ist für die von Ihnen gewünschte Funktion erforderlich (§ 25 Abs. 2 Nr. 2 TDDDG).</p>
+    </div>
+    <div>
+      <head>Übermittlung in die USA</head>
+      <p>GitHub, Inc. hat ihren Sitz in den USA und ist nach dem EU-U.S. Data Privacy Framework zertifiziert. Für Übermittlungen an sie gilt damit der Angemessenheitsbeschluss der Europäischen Kommission (Art. 45 DSGVO).</p>
+    </div>
+    <div>
+      <head>Speicherdauer</head>
+      <p>Das IEG speichert keine Daten über die Nutzung der Website. Wie lange GitHub seine Protokolle aufbewahrt, legt GitHub selbst fest.</p>
+    </div>
+    <div>
+      <head>Verschlüsselung</head>
+      <p>Alle Verbindungen der Website laufen verschlüsselt über HTTPS.</p>
+    </div>
+    <div>
+      <head>Ihre Rechte</head>
+      <p>Sie haben das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16), Löschung (Art. 17) und Einschränkung der Verarbeitung (Art. 18) sowie das Recht, der Verarbeitung aus Gründen, die sich aus Ihrer besonderen Situation ergeben, zu widersprechen (Art. 21). Wenden Sie sich dafür an den Datenschutzbeauftragten des IEG.</p>
+      <p>Sie können sich außerdem bei der zuständigen Aufsichtsbehörde beschweren: Der Landesbeauftragte für den Datenschutz und die Informationsfreiheit Rheinland-Pfalz, Hintere Bleiche 34, 55116 Mainz, <ref target="https://www.datenschutz.rlp.de">www.datenschutz.rlp.de</ref>.</p>
+    </div>
+    <p>Stand: Dezember 2026</p>
+  </body></text>
+</TEI>

@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parent.parent
 HTML = ROOT / "html"
 T = "{http://www.tei-c.org/ns/1.0}"
 XID = "{http://www.w3.org/XML/1998/namespace}id"
-FEST = {"index", "orte", "firmen", "karte", "druckkarten", "london", "suche", "ueber", "weitere-seiten"}
+FEST = {"index", "orte", "firmen", "karte", "druckkarten", "london", "suche", "ueber", "weitere-seiten", "impressum", "datenschutz"}
 GRENZE = 950_000_000  # GitHub Pages erlaubt 1 GB
 fehler = []
 
@@ -71,6 +71,9 @@ def rahmen(seiten, website):
         ids = [e.get("id") for e in d.iter() if isinstance(e.tag, str) and e.get("id")]
         for doppelt in {i for i in ids if ids.count(i) > 1} if len(ids) != len(set(ids)) else ():
             melde("Kennung doppelt", f"{name}: {doppelt}")
+        for pflicht in ("impressum.html", "datenschutz.html"):
+            if not d.xpath(f"//footer//a[@href='{pflicht}']"):
+                melde("Link zu Impressum oder Datenschutz fehlt", name)
         if pfad.stem == "404":
             continue
         adresse = website + ("" if name == "index.html" else "en/" if name == "en/index.html" else name)

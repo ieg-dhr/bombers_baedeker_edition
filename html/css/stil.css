@@ -55,6 +55,8 @@ input[type=checkbox] { accent-color: var(--leinen); width: 1.05rem; height: 1.05
 main { padding: 0 var(--rand) 3rem; }
 footer { border-top: 1px solid var(--linie); padding: 1.2rem var(--rand) 2rem; font-size: .9rem; color: var(--grau); }
 footer p { max-width: 62rem; margin-bottom: .4em; }
+footer nav { display: flex; flex-wrap: wrap; gap: .2rem 1.3rem; margin-bottom: .5rem; font-size: 1rem; }
+footer nav a { padding: .15rem 0; }
 .kopfzeile { padding-top: 2rem; }
 .kopfzeile > p { max-width: 46rem; margin-top: .6rem; }
 
@@ -263,7 +265,10 @@ mark { background: #ffe58a; color: inherit; }
 .fliesstext { max-width: 44rem; padding-top: 2rem; }
 .fliesstext h1 { margin-bottom: 1.2rem; }
 .fliesstext h2 { margin: 2.2rem 0 .6rem; }
+.fliesstext h3 { font: 700 1.05rem/1.4 Atkinson, sans-serif; margin: 1.3rem 0 .3rem; }
 .fliesstext li { margin-bottom: .3rem; }
+.rechtstext { overflow-wrap: break-word; hyphens: auto; }
+.rechtstext a[href^="mailto:"] { white-space: nowrap; }
 
 @media (max-width: 60rem) {
   .auftakt, .spalten, .suchraum, .firmentitel, .kartenraum { grid-template-columns: 1fr; }

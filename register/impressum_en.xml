@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Englische Fassung von impressum.xml. Änderungen bitte in beiden Dateien vornehmen. -->
+<TEI xmlns="http://www.tei-c.org/ns/1.0" xml:lang="en">
+  <teiHeader><fileDesc><titleStmt><title>Imprint</title></titleStmt><publicationStmt><p>Leibniz Institute of European History (IEG)</p></publicationStmt><sourceDesc><p>born digital</p></sourceDesc></fileDesc></teiHeader>
+  <text><body>
+    <head>Imprint</head>
+    <p>In case of doubt, the <ref target="../impressum.html">German version</ref> applies.</p>
+    <div>
+      <head>Provider</head>
+      <p>This digital edition is provided by the</p>
+      <p>Leibniz Institute of European History (IEG)<lb/>Alte Universitätsstraße 19<lb/>55116 Mainz<lb/>Germany</p>
+      <p>Legal form: Foundation under public law<lb/>Represented by the directors Prof. Dr. Nicole Reinhardt and Prof. Dr. Johannes Paulmann<lb/>Telephone: +49 6131 39 39340<lb/>Email: <ref target="mailto:info@ieg-mainz.de">info@ieg-mainz.de</ref></p>
+      <p>Supervisory authority: Rhineland-Palatinate Ministry of Science, Continuing Education, and Health, Mittlere Bleiche 61, 55116 Mainz</p>
+    </div>
+    <div>
+      <head>Responsible for journalistic and editorial content in accordance with Section 18 (2) of the State Media Treaty (MStV)</head>
+      <p>Th. Wübbena<lb/>Email: <ref target="mailto:digital@ieg-mainz.de">digital@ieg-mainz.de</ref><lb/>Address as above</p>
+    </div>
+    <div>
+      <head>Concept and implementation</head>
+      <p>Th. Wübbena, DH Lab of the IEG. Please send questions and comments on this website to <ref target="mailto:digital@ieg-mainz.de">digital@ieg-mainz.de</ref>.</p>
+    </div>
+    <div>
+      <head>Hosting</head>
+      <p>The website is provided through GitHub Pages, a service of GitHub, Inc. (USA). The <ref target="datenschutz.html">privacy policy</ref> explains what happens to your data.</p>
+    </div>
+    <div>
+      <head>Links</head>
+      <p>Some links lead to external websites, such as Mainz University Library or authority files. We have no influence on their content; the respective provider is responsible. If we become aware of any infringements, we will remove the links concerned from this website immediately.</p>
+    </div>
+    <div>
+      <head>Copyright and licences</head>
+      <list>
+        <item>Texts and data of the edition: DH Lab of the IEG, <ref target="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</ref>.</item>
+        <item>Scans: Mainz University Library, <ref target="https://gutenberg-capture.ub.uni-mainz.de/histbuch/content/titleinfo/452051">Gutenberg Capture</ref>, listed there as being in the public domain.</item>
+        <item>Coastlines and rivers on the maps: <ref target="https://www.naturalearthdata.com/">Natural Earth</ref>, public domain.</item>
+        <item>Fonts: Besley (© The Besley Project Authors) and Atkinson Hyperlegible Next (© The Atkinson Hyperlegible Next Project Authors), both under the SIL Open Font License 1.1.</item>
+        <item>The source code is available <ref target="https://github.com/ieg-dhr/bombers_baedeker_edition">on GitHub</ref> under the GPL-3.0. Components taken from other projects have their own licences, which are listed there.</item>
+      </list>
+    </div>
+  </body></text>
+</TEI>

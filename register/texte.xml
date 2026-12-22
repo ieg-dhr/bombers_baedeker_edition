@@ -3,7 +3,8 @@
      {1}, {2} ... und <w n="1"/> sind Platzhalter für Zahlen, Namen und Links.
      js="..." nennt das Skript in html/js, das den Text braucht.
      Fehlt ein Text in einer Sprache, bricht der Bau mit einer Meldung ab.
-     Die Seite „Über die Edition“ steht in ueber.xml und ueber_en.xml. -->
+     Die Seite „Über die Edition“ steht in ueber.xml und ueber_en.xml, ebenso Impressum und Datenschutzerklärung
+     in impressum.xml und datenschutz.xml, jeweils mit einer Fassung _en. -->
 <texte>
   <!-- Rahmen -->
   <t id="beschreibung"><de>Online-Edition des britischen Zielhandbuchs von 1944</de><en>Digital edition of the British target handbook of 1944</en></t>
@@ -28,6 +29,11 @@
     <de>Text: <w n="1"/>, CC BY-SA 4.0. Maßgebliche Vorlage und Scans: <a href="https://gutenberg-capture.ub.uni-mainz.de/histbuch/content/titleinfo/452051">Universitätsbibliothek Mainz</a>, gemeinfrei. Aufgebaut auf <a href="https://github.com/acdh-oeaw/dse-static-cookiecutter">dse-static</a>.</de>
     <en>Text: <w n="1"/>, CC BY-SA 4.0. Authoritative source and scans: <a href="https://gutenberg-capture.ub.uni-mainz.de/histbuch/content/titleinfo/452051">Mainz University Library</a>, public domain. Built on <a href="https://github.com/acdh-oeaw/dse-static-cookiecutter">dse-static</a>.</en>
   </t>
+  <t id="rechtliches"><de>Rechtliches</de><en>Legal information</en></t>
+  <t id="impressum"><de>Impressum</de><en>Imprint</en></t>
+  <t id="impressum-beschreibung"><de>Anbieter und Kontakt der Online-Edition</de><en>Provider and contact details of the digital edition</en></t>
+  <t id="datenschutz"><de>Datenschutz</de><en>Privacy</en></t>
+  <t id="datenschutz-beschreibung"><de>Datenschutzerklärung der Online-Edition</de><en>Privacy policy of the digital edition</en></t>
   <t id="tei-version"><de>TEI-Edition, Version {1}</de><en>TEI edition, version {1}</en></t>
   <t id="pm20"><de>Pressemappe 20. Jahrhundert</de><en>20th Century Press Archives</en></t>
 

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform" xmlns:tei="http://www.tei-c.org/ns/1.0"
     xmlns:bb="urn:bombers-baedeker" exclude-result-prefixes="#all" version="3.0" expand-text="yes">
-    <!-- Zielkarte, Karten des Drucks, weitere Seiten, Blick aus London, Suche und Über die Edition -->
+    <!-- Zielkarte, Karten des Drucks, weitere Seiten, Blick aus London, Suche, Über die Edition, Impressum und Datenschutz -->
     <xsl:import href="partials/rahmen.xsl"/>
     <xsl:template match="/">
         <!-- Orte mit einer Anmerkung des DH Lab zu falschen Koordinaten -->
@@ -200,6 +200,23 @@
             </xsl:call-template>
         </xsl:result-document>
 
+        <xsl:for-each select="('impressum', 'datenschutz')">
+            <xsl:variable name="name" select="."/>
+            <xsl:result-document href="{$name}.html">
+                <xsl:call-template name="seite">
+                    <xsl:with-param name="datei" select="$name || '.html'"/>
+                    <xsl:with-param name="titel" select="bb:t($name)"/>
+                    <xsl:with-param name="aktiv" select="$name"/>
+                    <xsl:with-param name="beschreibung" select="bb:t($name || '-beschreibung')"/>
+                    <xsl:with-param name="inhalt">
+                        <div class="fliesstext rechtstext">
+                            <xsl:apply-templates select="doc('../register/' || $name || (if ($sprache = 'de') then '' else '_en') || '.xml')//tei:body/node()" mode="html"/>
+                        </div>
+                    </xsl:with-param>
+                </xsl:call-template>
+            </xsl:result-document>
+        </xsl:for-each>
+
         <!-- Einmal für beide Sprachen: Fehlerseite und Seitenübersicht für Suchmaschinen -->
         <xsl:if test="$sprache = 'de'">
             <xsl:result-document href="404.html">
@@ -221,7 +238,7 @@
             </xsl:result-document>
             <xsl:result-document href="sitemap.xml" method="xml" indent="yes">
                 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-                    <xsl:for-each select="('index', 'orte', 'firmen', 'karte', 'druckkarten', 'london', 'suche', 'ueber', 'weitere-seiten', $firmen//tei:org/@xml:id, $orte//tei:place/@xml:id) ! (. || '.html')">
+                    <xsl:for-each select="('index', 'orte', 'firmen', 'karte', 'druckkarten', 'london', 'suche', 'ueber', 'weitere-seiten', 'impressum', 'datenschutz', $firmen//tei:org/@xml:id, $orte//tei:place/@xml:id) ! (. || '.html')">
                         <xsl:variable name="datei" select="."/>
                         <xsl:for-each select="('de', 'en')">
                             <url><loc>{bb:adresse($datei, .)}</loc></url>
@@ -232,12 +249,13 @@
         </xsl:if>
     </xsl:template>
 
-    <xsl:template match="tei:head" mode="html"><xsl:element name="h{if (parent::tei:body) then 1 else 2}"><xsl:apply-templates mode="html"/></xsl:element></xsl:template>
+    <xsl:template match="tei:head" mode="html"><xsl:element name="h{1 + count(ancestor::tei:div)}"><xsl:apply-templates mode="html"/></xsl:element></xsl:template>
     <xsl:template match="tei:div" mode="html"><section><xsl:apply-templates mode="html"/></section></xsl:template>
     <xsl:template match="tei:p" mode="html"><p><xsl:apply-templates mode="html"/></p></xsl:template>
     <xsl:template match="tei:list" mode="html"><ul><xsl:apply-templates select="tei:item" mode="html"/></ul></xsl:template>
     <xsl:template match="tei:item" mode="html"><li><xsl:apply-templates mode="html"/></li></xsl:template>
     <xsl:template match="tei:ref" mode="html"><a href="{@target}"><xsl:apply-templates mode="html"/></a></xsl:template>
+    <xsl:template match="tei:lb" mode="html"><br/></xsl:template>
     <xsl:template match="tei:hi" mode="html"><span class="zusatz"><xsl:apply-templates mode="html"/></span></xsl:template>
     <xsl:template match="tei:code" mode="html"><code><xsl:apply-templates mode="html"/></code></xsl:template>
 </xsl:stylesheet>

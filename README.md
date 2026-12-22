@@ -12,6 +12,7 @@ Die Edition entsteht aus der TEI-Datei in [ieg-dhr/bombers_baedeker](https://git
 | `register/normdaten_orte.json` | GND, Wikidata und GeoNames zu Orten |
 | `register/texte.xml` | alle Texte der Oberfläche, deutsch und englisch |
 | `register/ueber.xml`, `register/ueber_en.xml` | Text der Seite „Über die Edition“ in beiden Sprachen |
+| `register/impressum.xml`, `register/datenschutz.xml` | Impressum und Datenschutzerklärung, englisch jeweils in der Datei mit `_en` |
 | `register/karten/grundlage.json` | Küsten, Flüsse und Seen für die Karten |
 | `register/karten/druck.json` | Verknüpfung der beiden Karten des Drucks mit den Orten |
 | `html/scans/` | Scans und Karten des Drucks, benannt nach der Bildnummer der UB Mainz |

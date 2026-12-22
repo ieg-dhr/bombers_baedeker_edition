@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Englische Fassung von datenschutz.xml. Änderungen bitte in beiden Dateien vornehmen. -->
+<TEI xmlns="http://www.tei-c.org/ns/1.0" xml:lang="en">
+  <teiHeader><fileDesc><titleStmt><title>Privacy policy</title></titleStmt><publicationStmt><p>Leibniz Institute of European History (IEG)</p></publicationStmt><sourceDesc><p>born digital</p></sourceDesc></fileDesc></teiHeader>
+  <text><body>
+    <head>Privacy policy</head>
+    <p>In case of doubt, the <ref target="../datenschutz.html">German version</ref> applies.</p>
+    <p>This policy applies to the digital edition of The Bomber’s Baedeker. The website of the IEG at www.ieg-mainz.de has its own <ref target="https://www.ieg-mainz.de/en/impressum-en-imprint-and-privacy/">privacy policy</ref>.</p>
+    <div>
+      <head>In brief</head>
+      <p>The digital edition sets no cookies, does not count visits and does not embed videos, map services or social media services. There are no contact forms and no login. Your browser only remembers whether you have hidden the scans. The only personal data involved is what every connection on the internet produces: your IP address, together with the address you request and, if you search, your search query. This information goes to GitHub, where the website is hosted. The IEG itself does not store any data on the use of the website.</p>
+    </div>
+    <div>
+      <head>Controller</head>
+      <p>Leibniz Institute of European History (IEG)<lb/>Alte Universitätsstraße 19<lb/>55116 Mainz, Germany</p>
+      <p>The IEG is a foundation under public law of the state of Rhineland-Palatinate. Further contact details can be found in the <ref target="impressum.html">imprint</ref>.</p>
+    </div>
+    <div>
+      <head>Data protection officer</head>
+      <p>For questions about data protection: <ref target="mailto:datenschutz@ieg-mainz.de">datenschutz@ieg-mainz.de</ref></p>
+    </div>
+    <div>
+      <head>Which data goes where</head>
+      <div>
+        <head>Opening the website: GitHub Pages</head>
+        <p>The website is hosted on GitHub Pages, a service of GitHub, Inc. (USA). When you open a page, your browser sends technically necessary information to GitHub, including your IP address and the address you request. GitHub states that it logs the IP address for security purposes (<ref target="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages">information from GitHub</ref>). The IEG has no access to these logs.</p>
+      </div>
+      <div>
+        <head>Search</head>
+        <p>The search runs in your browser. To do this, the browser loads parts of the search index from GitHub Pages; no other services are queried. The search term and filters are part of the address of the page, so that you can share a search as a link. With this address they also reach GitHub.</p>
+      </div>
+      <div>
+        <head>Setting in your browser</head>
+        <p>If you hide the scans on a place page, your browser remembers this setting in its local storage (“localStorage”), so that it also applies to the other place pages. It contains no information about you and is not transmitted. It is kept until you delete the data of this website in your browser.</p>
+      </div>
+      <div>
+        <head>Maps, fonts and links</head>
+        <p>Scans, maps, fonts and scripts are stored on the server of this website; nothing is embedded from third-party servers. Clicking an external link, such as those to Mainz University Library or the German National Library, opens the website of the respective provider, where its own privacy policy applies.</p>
+      </div>
+    </div>
+    <div>
+      <head>Legal basis</head>
+      <p>The processing is necessary to provide the digital edition as a service of the IEG. The legal basis is point (e) of the first subparagraph of Art. 6 (1) and Art. 6 (3) GDPR in conjunction with Section 3 of the State Data Protection Act of Rhineland-Palatinate (Landesdatenschutzgesetz). Storing the setting in the browser is necessary for the function you have requested (Section 25 (2) no. 2 TDDDG).</p>
+    </div>
+    <div>
+      <head>Transfer to the USA</head>
+      <p>GitHub, Inc. is based in the USA and certified under the EU-U.S. Data Privacy Framework. Transfers to it are therefore covered by the adequacy decision of the European Commission (Art. 45 GDPR).</p>
+    </div>
+    <div>
+      <head>Storage period</head>
+      <p>The IEG does not store any data on the use of the website. GitHub itself determines how long it keeps its logs.</p>
+    </div>
+    <div>
+      <head>Encryption</head>
+      <p>All connections of the website are encrypted via HTTPS.</p>
+    </div>
+    <div>
+      <head>Your rights</head>
+      <p>You have the right of access (Art. 15 GDPR), rectification (Art. 16), erasure (Art. 17) and restriction of processing (Art. 18), as well as the right to object to the processing on grounds relating to your particular situation (Art. 21). To exercise these rights, please contact the data protection officer of the IEG.</p>
+      <p>You can also lodge a complaint with the competent supervisory authority: Der Landesbeauftragte für den Datenschutz und die Informationsfreiheit Rheinland-Pfalz, Hintere Bleiche 34, 55116 Mainz, Germany, <ref target="https://www.datenschutz.rlp.de">www.datenschutz.rlp.de</ref>.</p>
+    </div>
+    <p>Last updated: December 2026</p>
+  </body></text>
+</TEI>
