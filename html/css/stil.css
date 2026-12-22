@@ -50,6 +50,7 @@ input[type=checkbox] { accent-color: var(--leinen); width: 1.05rem; height: 1.05
 .deckel nav { display: flex; flex-wrap: wrap; gap: .2rem 1.3rem; }
 .deckel nav a { color: #111; text-decoration: none; padding: .15rem 0; border-bottom: 2px solid transparent; }
 .deckel nav a:hover, .deckel nav a[aria-current] { border-color: #111; }
+.sprache { color: #111; margin-left: auto; padding: .15rem 0; }
 .deckel :focus-visible { outline-color: #111; }
 main { padding: 0 var(--rand) 3rem; }
 footer { border-top: 1px solid var(--linie); padding: 1.2rem var(--rand) 2rem; font-size: .9rem; color: var(--grau); }
@@ -271,10 +272,13 @@ mark { background: #ffe58a; color: inherit; }
   .scan { position: static; }
   .bild { max-height: 60vh; }
   .register th:nth-child(5), .register td:nth-child(5) { display: none; }
-  .deckel nav { font-size: .98rem; }
+  .deckel { column-gap: .8rem; }
+  .marke { font-size: 1.12rem; }
+  .deckel nav { font-size: .98rem; order: 2; }
+  .sprache { order: 1; }
 }
 @media print {
-  .deckel nav, .werkzeuge, .weiter, footer, .anker { display: none; }
+  .deckel nav, .sprache, .werkzeuge, .weiter, footer, .anker { display: none; }
   .druckseite { break-before: page; }
 }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }

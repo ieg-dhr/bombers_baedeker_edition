@@ -9,7 +9,7 @@
     lupe.showModal();
     betrachter?.destroy();
     betrachter = OpenSeadragon({
-      id: "lupe-bild", prefixUrl: "vendor/openseadragon-bin-4.1.1/images/", showNavigationControl: false,
+      id: "lupe-bild", prefixUrl: `${bb.wurzel}vendor/openseadragon-bin-4.1.1/images/`, showNavigationControl: false,
       maxZoomPixelRatio: 3, animationTime: 0.4, tileSources: { type: "image", url: link.dataset.scan },
     });
   });
@@ -17,7 +17,7 @@
   if (!schalter) return;
   const setze = (aus) => {
     document.body.classList.toggle("ohne-scans", aus);
-    schalter.textContent = aus ? "Scans einblenden" : "Scans ausblenden";
+    schalter.textContent = bb.t(aus ? "scans-ein" : "scans-aus");
     schalter.setAttribute("aria-pressed", aus);
     try { localStorage.setItem("ohne-scans", aus ? "1" : ""); } catch { /* ohne Speicher */ }
   };

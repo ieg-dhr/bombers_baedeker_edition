@@ -1,6 +1,7 @@
 # wird beim Bauen erzeugt
 /data/
 /html/*.html
+/html/en/
 /html/daten/
 /html/karten/
 /html/pagefind/

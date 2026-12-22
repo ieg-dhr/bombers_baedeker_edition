@@ -1,17 +1,19 @@
 // Zielkarte: Orte nach Branche und Priorität, ohne Kacheln von fremden Servern
 (async () => {
-  const [daten, geo] = await Promise.all(["daten/orte.json", "karten/grundlage.json"].map((u) => fetch(u).then((r) => r.json())));
+  const [daten, geo] = await Promise.all(["daten/orte.json", "karten/grundlage.json"].map((u) => fetch(bb.wurzel + u).then((r) => r.json())));
   const RANG = { "1+": 4, 1: 3, 2: 2, 3: 1, "-": 0, "": -1 };
   const FARBE = { 4: "#102c57", 3: "#2b5a9b", 2: "#6f94c8", 1: "#b3c7e3", 0: "#ffffff", "-1": "#ffffff" };
   const KLASSE = { "1+": "p1plus", 1: "p1", 2: "p2", 3: "p3", "-": "p0" };
   const lesbar = (b) => b.replaceAll("_", " ").replace("Textiles Rayon Pulp", "Textiles, Rayon, Pulp");
 
-  const karte = L.map("karte", { minZoom: 5, maxZoom: 10, zoomSnap: 0.5, preferCanvas: true, maxBounds: [[44.5, -4], [58.5, 26]] });
+  const karte = L.map("karte", { minZoom: 5, maxZoom: 10, zoomSnap: 0.5, preferCanvas: true, maxBounds: [[44.5, -4], [58.5, 26]], zoomControl: false });
+  L.control.zoom({ zoomInTitle: bb.t("groesser"), zoomOutTitle: bb.t("kleiner") }).addTo(karte);
+  karte.on("popupopen", (e) => e.popup.getElement().querySelector(".leaflet-popup-close-button")?.setAttribute("aria-label", bb.t("schliessen")));
   const flaeche = (g, stil) => L.geoJSON(g, { interactive: false, style: stil }).addTo(karte);
   flaeche(geo.land, { stroke: false, fillColor: "#dfe3d8", fillOpacity: 1 });
   flaeche(geo.fluesse, { color: "#b0bdc0", weight: 1.2 });
   flaeche(geo.seen, { stroke: false, fillColor: "#f2f4f0", fillOpacity: 1 });
-  karte.attributionControl.setPrefix("").addAttribution('Küsten und Flüsse: <a href="https://www.naturalearthdata.com/">Natural Earth</a>');
+  karte.attributionControl.setPrefix("").addAttribution(`${bb.t("natural-earth")} <a href="https://www.naturalearthdata.com/">Natural Earth</a>`);
   karte.fitBounds([[47.3, 5.6], [55.2, 22.4]]);
 
   const summe = daten.branchen.map((_, i) => daten.orte.reduce((n, o) => n + o[5].filter((e) => e[1] === i).length, 0));
@@ -19,7 +21,7 @@
   daten.branchen.map((b, i) => [b, i]).sort((a, b) => summe[b[1]] - summe[a[1]]).forEach(([b, i]) => {
     const l = document.createElement("label");
     l.innerHTML = `<input type="checkbox" value="${i}" checked> <span lang="en"></span> <span class="anzahl">${summe[i]}</span>`;
-    l.children[1].textContent = b ? lesbar(b) : "ohne Angabe";
+    l.children[1].textContent = b ? lesbar(b) : bb.t("ohne-angabe");
     if (!b) l.children[1].removeAttribute("lang");
     kasten.append(l);
   });
@@ -57,7 +59,7 @@
       m.addTo(lage);
       punkte.set(o[0], m);
     }
-    document.getElementById("kartenzahl").textContent = `${n.toLocaleString("de")} Einträge an ${sichtbar.length} Orten`;
+    document.getElementById("kartenzahl").textContent = bb.t("karte-zahl", bb.eintraege(n), sichtbar.length === 1 ? bb.t("ein-ort") : bb.t("n-orte", sichtbar.length));
   };
   document.getElementById("kartenfilter").addEventListener("change", zeichnen);
   document.getElementById("kartenfilter").addEventListener("submit", (e) => e.preventDefault());

@@ -1,7 +1,9 @@
 """Baut den Pagefind-Suchindex: ein Treffer je Eintrag und je Ortsbeschreibung.
 
 Pagefind liest HTML-Dateien. Deshalb entsteht für jeden Eintrag eine kleine
-Hilfsseite in data/suchseiten, die nur für den Index gebraucht wird.
+Hilfsseite in data/suchseiten, die nur für den Index gebraucht wird. Beide
+Sprachfassungen nutzen denselben Index: Er enthält den englischen Text der Quelle,
+die Beschriftung setzt html/js/suche.mjs aus register/texte.xml zusammen.
 """
 
 import json
@@ -48,7 +50,7 @@ def main():
         if o["einleitung"]:
             nr += 1
             schreibe(nr, f"{o['name']}. {o['einleitung']}",
-                     {"title": o["name"], "ort": f"Ortsbeschreibung, Seite {o['seiten'][0]['n'].strip('[]')}", "ziel": f"ort-{o['id']}.html"},
+                     {"title": o["name"], "seite": o["seiten"][0]["n"].strip("[]"), "ziel": f"ort-{o['id']}.html"},
                      {"Region": [o["region"]]})
         for e in o["eintraege"]:
             nr += 1
@@ -56,7 +58,7 @@ def main():
             druck = f"Im Druck: {e['name_druck'].rstrip('.')}. " if e["name_druck"] else ""
             schreibe(nr, f"{e['name'].rstrip('.')}. {druck}{e['text']}",
                      {"title": e["name"] if len(e["name"]) < 110 else e["name"][:90].rsplit(" ", 1)[0] + " …",
-                      "ort": f"{o['name']}, {branche(e['branche']) + ', ' if e['branche'] else ''}Seite {e['seite'].strip('[]')}", "prio": p, "ziel": f"ort-{o['id']}.html#{e['id']}"},
+                      "ort": o["name"], "branche": branche(e["branche"]) if e["branche"] else "", "seite": e["seite"].strip("[]"), "prio": p, "ziel": f"ort-{o['id']}.html#{e['id']}"},
                      {"Priorität": [p or "ohne Angabe"], "Branche": [branche(e["branche"])], "Region": [o["region"]], "Firma": zu_firma.get(e["id"], [])})
     subprocess.run([sys.executable, "-m", "pagefind", "--site", str(HILFE), "--output-path", str(ROOT / "html/pagefind"), "--quiet"], check=True)
     shutil.rmtree(HILFE)

@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<TEI xmlns="http://www.tei-c.org/ns/1.0">
+<!-- Englische Fassung: ueber_en.xml. Änderungen bitte in beiden Dateien vornehmen. -->
+<TEI xmlns="http://www.tei-c.org/ns/1.0" xml:lang="de">
   <teiHeader><fileDesc><titleStmt><title>Über die Edition</title></titleStmt><publicationStmt><p>DH Lab, CC BY-SA 4.0</p></publicationStmt><sourceDesc><p>born digital</p></sourceDesc></fileDesc></teiHeader>
   <text><body>
     <head>Über die Edition</head>
-    <p>Diese Website zeigt den Bomber’s Baedeker als Scan und als Text. Sie ist ein Prototyp, an dem Aufbau, Suche und Firmenregister erprobt werden.</p>
+    <p>Diese Website zeigt den Bomber’s Baedeker als Scan und als Text. Sie ist ein Prototyp, an dem Aufbau, Suche und Firmenregister erprobt werden. Die Oberfläche gibt es auf Deutsch und Englisch. Der Text der Quelle ist englisch und in beiden Fassungen derselbe.</p>
     <div>
       <head>Was von der Quelle stammt und was von der Edition</head>
       <p>Maßgeblich ist der Druck, wie ihn das <ref target="https://gutenberg-capture.ub.uni-mainz.de/histbuch/content/titleinfo/452051">Digitalisat der Universitätsbibliothek Mainz</ref> zeigt. Zu jeder Seite führt ein Link dorthin. Der Wortlaut des Drucks steht in Schwarz. Was die Edition ergänzt, steht in <hi>Blau</hi>, im laufenden Text zusätzlich in eckigen Klammern. Verantwortlich für die Ergänzungen ist das DH Lab. Im Text sind es:</p>
@@ -29,7 +30,7 @@
         <item>3: Factories of relatively small importance in the German war effort.</item>
         <item>-: Factories which are almost certainly of little importance, or on which the available information was not sufficient.</item>
       </list>
-      <p>Die Priorität sagt nichts über Schäden: Betriebe wurden bewertet, als wären sie vollständig instand gesetzt.</p>
+      <p>Die Priorität sagt wenig über Schäden. Berücksichtigt sind sie nur, wo die Leistung eines Werks dauerhaft beeinträchtigt schien. Alle anderen Betriebe wurden bewertet, als wären sie vollständig instand gesetzt.</p>
     </div>
     <div>
       <head>Firmen</head>
@@ -40,7 +41,6 @@
       <list>
         <item>Vorwort und Register gibt es nur als Scan, siehe <ref target="weitere-seiten.html">Weitere Seiten</ref>. Ihre Transkription enthält die TEI-Edition.</item>
         <item>Firmenname und Standort stehen in der TEI-Datei noch in einem Feld, etwa „Carl Zeiss Carl Zeiss Str.“</item>
-        <item>Die Oberfläche gibt es nur auf Deutsch.</item>
       </list>
     </div>
     <div>

@@ -1,6 +1,6 @@
 // Karten von 1944: Kacheln aus dem Scan, darüber Verweise auf die Ortsseiten
 (async () => {
-  const daten = await fetch("daten/druckkarten.json").then((r) => r.json());
+  const daten = await fetch(`${bb.wurzel}daten/druckkarten.json`).then((r) => r.json());
   const KLASSE = { "1+": "p1plus", 1: "p1", 2: "p2", 3: "p3", "-": "p0" };
   const BLAU = "#1f4680";
   const RAHMEN = { color: BLAU, weight: 2, fillColor: BLAU, fillOpacity: 0.1 };
@@ -8,8 +8,10 @@
   const AKTIV = { weight: 4, fillOpacity: 0.25 };
   const RADIUS = 60; // Bildpunkte im Original, etwa 4 mm auf dem Papier
 
-  const karte = L.map("karte", { crs: L.CRS.Simple, zoomSnap: 0.5, attributionControl: true, maxBoundsViscosity: 0.8 });
-  karte.attributionControl.setPrefix("").addAttribution('Scan: <a href="https://gutenberg-capture.ub.uni-mainz.de/histbuch/content/titleinfo/452051">Universitätsbibliothek Mainz</a>');
+  const karte = L.map("karte", { crs: L.CRS.Simple, zoomSnap: 0.5, attributionControl: true, maxBoundsViscosity: 0.8, zoomControl: false });
+  L.control.zoom({ zoomInTitle: bb.t("groesser"), zoomOutTitle: bb.t("kleiner") }).addTo(karte);
+  karte.on("popupopen", (e) => e.popup.getElement().querySelector(".leaflet-popup-close-button")?.setAttribute("aria-label", bb.t("schliessen")));
+  karte.attributionControl.setPrefix("").addAttribution(`Scan: <a href="https://gutenberg-capture.ub.uni-mainz.de/histbuch/content/titleinfo/452051">${bb.t("scan-quelle")}</a>`);
   const feld = document.getElementById("kartenort");
   const schalter = document.getElementById("verweise");
   let blatt, kacheln, verweise, formen;
@@ -23,8 +25,8 @@
     d.innerHTML = '<h2><a></a></h2><p></p>';
     d.querySelector("a").href = `ort-${o.id}.html`;
     d.querySelector("a").textContent = o.name;
-    d.querySelector("p").textContent = o.n === 1 ? "1 Eintrag" : `${o.n} Einträge`;
-    if (o.prio) d.querySelector("p").insertAdjacentHTML("beforeend", `, höchste Priorität <span class="prio ${KLASSE[o.prio]}">(${o.prio})</span>`);
+    d.querySelector("p").textContent = bb.eintraege(o.n);
+    if (o.prio) d.querySelector("p").insertAdjacentHTML("beforeend", `, ${bb.t("hoechste-prio-satz")} <span class="prio ${KLASSE[o.prio]}">(${o.prio})</span>`);
     return d;
   };
 
@@ -36,7 +38,7 @@
     verweise?.remove();
     const grenzen = L.latLngBounds(ort(0, 0), ort(b.breite, b.hoehe));
     karte.setMinZoom(0).setMaxZoom(b.stufen + 1).setMaxBounds(grenzen.pad(0.15));
-    kacheln = L.tileLayer(`scans/karten/${name}/{z}/{x}_{y}.webp`, { tileSize: b.kachel, maxNativeZoom: b.stufen, maxZoom: b.stufen + 1, noWrap: true, bounds: grenzen }).addTo(karte);
+    kacheln = L.tileLayer(`${bb.wurzel}scans/karten/${name}/{z}/{x}_{y}.webp`, { tileSize: b.kachel, maxNativeZoom: b.stufen, maxZoom: b.stufen + 1, noWrap: true, bounds: grenzen }).addTo(karte);
     karte.fitBounds(grenzen, { animate: false });
     karte.setMinZoom(Math.min(karte.getZoom(), b.stufen));
 
@@ -69,7 +71,7 @@
     document.querySelector(`[name=blatt][value=${name}]`).checked = true;
     document.getElementById("kartenorte").replaceChildren(...b.orte.map((o) => new Option(o.name)));
     const erkannt = b.orte.filter((o) => o.rahmen).length;
-    document.getElementById("kartenzahl").textContent = name === "staedte" ? `${erkannt} gedruckte Namen verknüpft, ${b.orte.length - erkannt} Orte nur ungefähr` : `${b.orte.length} Städte`;
+    document.getElementById("kartenzahl").textContent = name === "staedte" ? bb.t("staedte-zahl", erkannt, b.orte.length - erkannt) : bb.t("ruhr-zahl", b.orte.length);
     feld.value = "";
   };
 
@@ -101,7 +103,7 @@
     e.preventDefault();
     const wort = feld.value.trim().toLowerCase();
     const o = wort && daten[blatt].orte.find((x) => x.name.toLowerCase().startsWith(wort));
-    if (o) { feld.value = o.name; suche(); } else if (wort) document.getElementById("kartenzahl").textContent = `„${feld.value.trim()}“ ist auf dieser Karte nicht verknüpft.`;
+    if (o) { feld.value = o.name; suche(); } else if (wort) document.getElementById("kartenzahl").textContent = bb.t("nicht-verknuepft", feld.value.trim());
   });
   window.addEventListener("hashchange", folge);
   folge();

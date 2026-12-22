@@ -7,11 +7,18 @@
     <xsl:variable name="orte" select="doc('../../data/indices/listplace.xml')"/>
     <xsl:variable name="firmen" select="doc('../../data/indices/listorg.xml')"/>
     <xsl:variable name="scans" select="doc('../../data/indices/scans.xml')"/>
+    <!-- Sprache der Oberfläche: Deutsch liegt in html/, Englisch mit denselben Dateinamen in html/en/ -->
+    <xsl:param name="sprache" as="xs:string" select="'de'"/>
+    <xsl:variable name="texte" select="doc('../../register/texte.xml')"/>
+    <xsl:variable name="wurzel" as="xs:string" select="if ($sprache = 'de') then '' else '../'"/>
+    <xsl:variable name="website" select="'https://ieg-dhr.github.io/bombers_baedeker_edition/'"/>
+    <xsl:key name="t" match="t" use="@id"/>
     <xsl:key name="ort" match="tei:place" use="@xml:id"/>
     <xsl:key name="firma-zu-eintrag" match="tei:ptr" use="substring-after(@target, '#')"/>
     <xsl:key name="scan" match="s" use="string(.)"/>
-    <!-- Bei einer neuen Version der TEI-Datei: DOI hier und Versionsnummer in der Fußzeile ändern -->
+    <!-- Bei einer neuen Version der TEI-Datei: DOI und Versionsnummer hier ändern, dazu in register/ueber.xml und ueber_en.xml -->
     <xsl:variable name="tei-link" select="'https://doi.org/10.5281/zenodo.25542120'"/>
+    <xsl:variable name="tei-version" select="'v4'"/>
     <xsl:variable name="fenster" select="(-45, -400, 970, 690)"/>
 
     <!-- Rang der Prioritäten für Farbe und Sortierung -->
@@ -28,45 +35,99 @@
         <xsl:sequence select="replace(replace(string($schluessel), '_', ' '), 'Textiles Rayon Pulp', 'Textiles, Rayon, Pulp')"/>
     </xsl:function>
 
+    <!-- Texte der Oberfläche aus register/texte.xml: bb:t für reinen Text mit {1}, {2} ...,
+         das Template "satz" für Text mit Links und <w n="1"/> -->
+    <xsl:function name="bb:roh" as="element()">
+        <xsl:param name="id" as="xs:string"/>
+        <xsl:variable name="e" select="key('t', $id, $texte)/*[local-name() = $sprache]"/>
+        <xsl:if test="count($e) ne 1"><xsl:message terminate="yes">register/texte.xml: Text „{$id}“ fehlt für „{$sprache}“ oder steht doppelt da.</xsl:message></xsl:if>
+        <xsl:sequence select="$e"/>
+    </xsl:function>
+    <xsl:function name="bb:setze" as="xs:string">
+        <xsl:param name="text" as="xs:string"/>
+        <xsl:param name="werte" as="item()*"/>
+        <xsl:value-of separator="">
+            <xsl:analyze-string select="$text" regex="\{{([1-9])\}}">
+                <xsl:matching-substring><xsl:sequence select="string($werte[number(regex-group(1))])"/></xsl:matching-substring>
+                <xsl:non-matching-substring><xsl:sequence select="."/></xsl:non-matching-substring>
+            </xsl:analyze-string>
+        </xsl:value-of>
+    </xsl:function>
+    <xsl:function name="bb:t" as="xs:string">
+        <xsl:param name="id" as="xs:string"/>
+        <xsl:sequence select="string(bb:roh($id))"/>
+    </xsl:function>
+    <xsl:function name="bb:t" as="xs:string">
+        <xsl:param name="id" as="xs:string"/>
+        <xsl:param name="werte" as="item()*"/>
+        <xsl:sequence select="bb:setze(bb:t($id), $werte)"/>
+    </xsl:function>
+    <xsl:decimal-format name="de" decimal-separator="," grouping-separator="."/>
+    <xsl:function name="bb:zahl" as="xs:string">
+        <xsl:param name="n" as="xs:numeric"/>
+        <xsl:sequence select="if ($sprache = 'de') then format-number($n, '#.##0', 'de') else format-number($n, '#,##0')"/>
+    </xsl:function>
+    <xsl:function name="bb:eintraege" as="xs:string">
+        <xsl:param name="n" as="xs:string"/>
+        <xsl:sequence select="if ($n = '1') then bb:t('eintrag') else bb:t('eintraege', $n)"/>
+    </xsl:function>
+    <xsl:function name="bb:seitenzahl" as="xs:string">
+        <xsl:param name="n" as="xs:string?"/>
+        <xsl:sequence select="translate(string($n), '[]', '')"/>
+    </xsl:function>
+    <xsl:template name="satz">
+        <xsl:param name="id" as="xs:string"/>
+        <xsl:param name="w1" as="item()*"/>
+        <xsl:variable name="roh" select="bb:roh($id)"/>
+        <xsl:apply-templates select="$roh/node()" mode="satz"><xsl:with-param name="w1" select="$w1" tunnel="yes"/></xsl:apply-templates>
+    </xsl:template>
+    <xsl:template match="w" mode="satz"><xsl:param name="w1" as="item()*" tunnel="yes"/><xsl:sequence select="$w1"/></xsl:template>
+    <xsl:template match="*" mode="satz"><xsl:element name="{local-name()}"><xsl:copy-of select="@*"/><xsl:apply-templates mode="satz"/></xsl:element></xsl:template>
+
     <xsl:template name="seite">
+        <xsl:param name="datei" as="xs:string"/>
         <xsl:param name="titel" as="xs:string"/>
         <xsl:param name="aktiv" select="''"/>
         <xsl:param name="klasse" select="''"/>
-        <xsl:param name="beschreibung" select="'Online-Edition des britischen Zielhandbuchs von 1944'"/>
-        <xsl:param name="sprache" select="'de'"/>
+        <xsl:param name="beschreibung" select="bb:t('beschreibung')"/>
         <xsl:param name="skripte" select="()"/>
         <xsl:param name="stile" select="()"/>
         <xsl:param name="inhalt"/>
+        <xsl:variable name="andere" select="if ($sprache = 'de') then 'en' else 'de'"/>
         <html lang="{$sprache}">
             <head>
                 <meta charset="utf-8"/>
                 <meta name="viewport" content="width=device-width, initial-scale=1"/>
                 <title>{if ($titel = '') then '' else concat($titel, ' – ')}The Bomber's Baedeker</title>
                 <meta name="description" content="{$beschreibung}"/>
-                <link rel="icon" href="images/zeichen.svg" type="image/svg+xml"/>
-                <xsl:for-each select="$stile"><link rel="stylesheet" href="{.}"/></xsl:for-each>
-                <link rel="stylesheet" href="css/stil.css"/>
+                <xsl:for-each select="('de', 'en')"><link rel="alternate" hreflang="{.}" href="{$website}{if (. = 'de') then '' else 'en/'}{if ($datei = 'index.html') then '' else $datei}"/></xsl:for-each>
+                <link rel="icon" href="{$wurzel}images/zeichen.svg" type="image/svg+xml"/>
+                <xsl:for-each select="$stile"><link rel="stylesheet" href="{$wurzel}{.}"/></xsl:for-each>
+                <link rel="stylesheet" href="{$wurzel}css/stil.css"/>
             </head>
             <body class="{$klasse}">
-                <a class="sprung" href="#inhalt">Zum Inhalt</a>
+                <a class="sprung" href="#inhalt">{bb:t('zum-inhalt')}</a>
                 <header class="deckel">
                     <a class="marke" href="index.html">The Bomber's Baedeker</a>
-                    <nav aria-label="Hauptmenü">
-                        <xsl:for-each select="('orte|Orte', 'firmen|Firmen', 'karte|Zielkarte', 'druckkarten|Karten von 1944', 'london|Blick aus London', 'suche|Suche', 'ueber|Über die Edition')">
-                            <xsl:variable name="z" select="substring-before(., '|')"/>
-                            <a href="{$z}.html">
-                                <xsl:if test="$z = $aktiv"><xsl:attribute name="aria-current">page</xsl:attribute></xsl:if>
-                                <xsl:value-of select="substring-after(., '|')"/>
+                    <nav aria-label="{bb:t('hauptmenue')}">
+                        <xsl:for-each select="('orte', 'firmen', 'karte', 'druckkarten', 'london', 'suche', 'ueber')">
+                            <a href="{.}.html">
+                                <xsl:if test=". = $aktiv"><xsl:attribute name="aria-current">page</xsl:attribute></xsl:if>
+                                <xsl:value-of select="bb:t('nav-' || .)"/>
                             </a>
                         </xsl:for-each>
                     </nav>
+                    <a class="sprache" lang="{$andere}" hreflang="{$andere}" href="{if ($sprache = 'de') then 'en/' else '../'}{$datei}" title="{bb:t('andere-sprache-titel')}">{bb:t('andere-sprache')}</a>
                 </header>
                 <main id="inhalt"><xsl:sequence select="$inhalt"/></main>
                 <footer>
-                    <p>Prototyp des DH Lab am Leibniz-Institut für Europäische Geschichte, Dezember 2026. Firmenzuordnungen und Normdaten sind Vorschläge und noch nicht bestätigt.</p>
-                    <p>Text: <a href="{$tei-link}">TEI-Edition, Version v4</a>, CC BY-SA 4.0. Maßgebliche Vorlage und Scans: <a href="https://gutenberg-capture.ub.uni-mainz.de/histbuch/content/titleinfo/452051">Universitätsbibliothek Mainz</a>, gemeinfrei. Aufgebaut auf <a href="https://github.com/acdh-oeaw/dse-static-cookiecutter">dse-static</a>.</p>
+                    <p>{bb:t('fuss-status')}</p>
+                    <p><xsl:call-template name="satz"><xsl:with-param name="id" select="'fuss-rechte'"/><xsl:with-param name="w1"><a href="{$tei-link}">{bb:t('tei-version', $tei-version)}</a></xsl:with-param></xsl:call-template></p>
                 </footer>
-                <xsl:for-each select="$skripte"><script src="{.}" type="{if (ends-with(., '.mjs')) then 'module' else 'text/javascript'}"/></xsl:for-each>
+                <!-- Texte, die die Skripte dieser Seite brauchen -->
+                <xsl:variable name="namen" select="$skripte ! replace(., '^.*/|\.m?js$', '')"/>
+                <script type="application/json" id="texte">{{<xsl:value-of select="$texte//t[tokenize(@js, ' ') = $namen]/concat('&quot;', @id, '&quot;:&quot;', replace(bb:t(@id), '([&quot;\\])', '\\$1'), '&quot;')" separator=","/>}}</script>
+                <xsl:for-each select="'js/sprache.js', $skripte"><script src="{$wurzel}{.}" type="{if (ends-with(., '.mjs')) then 'module' else 'text/javascript'}"/></xsl:for-each>
             </body>
         </html>
     </xsl:template>
@@ -82,7 +143,7 @@
                         else if (@type = 'Wikidata') then concat('https://www.wikidata.org/wiki/', .)
                         else if (@type = 'GeoNames') then concat('https://www.geonames.org/', .)
                         else concat('https://pm20.zbw.eu/folder/', .)"/>
-                    <li><a href="{$ziel}"><xsl:value-of select="if (@type = 'PM20') then 'Pressemappe 20. Jahrhundert' else concat(@type, ' ', .)"/></a></li>
+                    <li><a href="{$ziel}"><xsl:value-of select="if (@type = 'PM20') then bb:t('pm20') else concat(@type, ' ', .)"/></a></li>
                 </xsl:for-each>
             </ul>
         </xsl:if>
@@ -97,7 +158,7 @@
         <xsl:param name="beschriftet" select="false()"/>
         <xsl:param name="ausschnitt" select="$fenster"/>
         <svg xmlns="http://www.w3.org/2000/svg" class="{$klasse}" viewBox="{$ausschnitt}" role="img" aria-label="{$titel}">
-            <image href="karten/basis.svg" x="{$fenster[1]}" y="{$fenster[2]}" width="{$fenster[3]}" height="{$fenster[4]}"/>
+            <image href="{$wurzel}karten/basis.svg" x="{$fenster[1]}" y="{$fenster[2]}" width="{$fenster[3]}" height="{$fenster[4]}"/>
             <xsl:if test="$ringe">
                 <g class="ringe">
                     <xsl:for-each select="1 to 9"><circle cx="0" cy="0" r="{. * 100}"/></xsl:for-each>

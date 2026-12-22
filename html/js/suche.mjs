@@ -3,7 +3,8 @@ const pagefind = await import("../pagefind/pagefind.js");
 await pagefind.options({ excerptLength: 34 });
 await pagefind.init();
 
-const GRUPPEN = ["Priorität", "Branche", "Firma", "Region"];
+// Namen der Filter in Index und Adresszeile, in beiden Sprachen gleich, und ihre Beschriftung
+const GRUPPEN = { Priorität: "prioritaet", Branche: "branche", Firma: "firma", Region: "filter-region" };
 const KLASSE = { "(1+)": "p1plus", "(1)": "p1", "(2)": "p2", "(3)": "p3", "(-)": "p0" };
 const RANG = ["(1+)", "(1)", "(2)", "(3)", "(-)", "ohne Angabe"];
 const feld = document.getElementById("q");
@@ -16,18 +17,18 @@ let ergebnisse = [], gezeigt = 0, lauf = 0;
 const adresse = new URLSearchParams(location.search);
 feld.value = adresse.get("q") ?? "";
 const alle = await pagefind.filters();
-for (const g of GRUPPEN) {
+for (const g of Object.keys(GRUPPEN)) {
   const werte = Object.entries(alle[g] ?? {});
   werte.sort(g === "Priorität" ? (a, b) => RANG.indexOf(a[0]) - RANG.indexOf(b[0]) : (a, b) => a[0].localeCompare(b[0], "de"));
   const d = document.createElement("details");
   const vorwahl = adresse.getAll(g);
   d.open = g === "Priorität" || g === "Branche" || vorwahl.length > 0;
-  d.innerHTML = `<summary>${g}</summary><div class="rolle"></div>`;
+  d.innerHTML = `<summary>${bb.t(GRUPPEN[g])}</summary><div class="rolle"></div>`;
   for (const [w] of werte) {
     const l = document.createElement("label");
     l.innerHTML = '<input type="checkbox"> <span></span> <span class="anzahl"></span>';
     Object.assign(l.firstChild, { name: g, value: w, checked: vorwahl.includes(w) });
-    l.children[1].textContent = w;
+    l.children[1].textContent = w === "ohne Angabe" ? bb.t("ohne-angabe") : w;
     d.lastChild.append(l);
   }
   kasten.append(d);
@@ -44,7 +45,7 @@ const zeigen = async () => {
     a.href = t.meta.ziel;
     a.textContent = t.meta.title;
     if (t.meta.prio) li.querySelector(".kopf").insertAdjacentHTML("beforeend", `<span class="prio ${KLASSE[t.meta.prio]}">${t.meta.prio}</span>`);
-    li.querySelector(".ort-zeile").textContent = t.meta.ort;
+    li.querySelector(".ort-zeile").textContent = [t.meta.ort ?? bb.t("ortsbeschreibung"), t.meta.branche, bb.t("seite-im-satz", t.meta.seite)].filter(Boolean).join(", ");
     li.querySelector(".auszug").innerHTML = t.excerpt;
     liste.append(li);
   }
@@ -72,8 +73,8 @@ const suchen = async () => {
   for (const i of kasten.querySelectorAll("input")) {
     i.parentNode.lastChild.textContent = (antwort ? antwort.filters : alle)[i.name]?.[i.value] ?? 0;
   }
-  zahl.textContent = leer ? "" : ergebnisse.length === 0 ? "Keine Treffer. Weniger Filter oder ein englischer Begriff helfen oft weiter."
-    : `${ergebnisse.length.toLocaleString("de")} Treffer`;
+  zahl.textContent = leer ? "" : ergebnisse.length === 0 ? bb.t("kein-treffer")
+    : ergebnisse.length === 1 ? bb.t("ein-treffer") : bb.t("n-treffer", bb.zahl(ergebnisse.length));
   await zeigen();
 };
 

@@ -1,6 +1,6 @@
 # The Bomber's Baedeker: Online-Edition (Prototyp)
 
-Diese Website zeigt „The Bomber's Baedeker. Guide to the Economic Importance of German Towns and Cities“ (2. Ausgabe, 1944) als Scan und Transkription nebeneinander. Dazu kommen Volltextsuche, Firmenseiten, Karten und die beiden Karten des Drucks.
+Diese Website zeigt „The Bomber's Baedeker. Guide to the Economic Importance of German Towns and Cities“ (2. Ausgabe, 1944) als Scan und Transkription nebeneinander. Dazu kommen Volltextsuche, Firmenseiten, Karten und die beiden Karten des Drucks. Die Oberfläche gibt es auf [Deutsch](https://ieg-dhr.github.io/bombers_baedeker_edition/) und [Englisch](https://ieg-dhr.github.io/bombers_baedeker_edition/en/).
 
 Die Edition entsteht aus der TEI-Datei in [ieg-dhr/bombers_baedeker](https://github.com/ieg-dhr/bombers_baedeker), zurzeit aus Version v4 ([10.5281/zenodo.25542120](https://doi.org/10.5281/zenodo.25542120), Tag `v4`). Der Text wird nur dort gepflegt. Hier liegen das Firmenregister, die Normdaten, die Scans und der Code der Website.
 
@@ -9,7 +9,7 @@ Die Edition entsteht aus der TEI-Datei in [ieg-dhr/bombers_baedeker](https://git
 1. In den Einstellungen des Repositorys unter *Pages* als Quelle *GitHub Actions* wählen.
 2. Auf `main` pushen. Der Workflow holt die TEI-Datei, baut die Seiten und veröffentlicht sie.
 
-Um einen anderen Stand der TEI-Datei zu verwenden, den Workflow von Hand starten und Tag oder Commit angeben. Dauerhaft steht der Stand in `.github/workflows/build.yml` und `shellscripts/fetch_data.sh`. DOI und Versionsnummer für die Website stehen in `xslt/partials/rahmen.xsl` und `register/ueber.xml`.
+Um einen anderen Stand der TEI-Datei zu verwenden, den Workflow von Hand starten und Tag oder Commit angeben. Dauerhaft steht der Stand in `.github/workflows/build.yml` und `shellscripts/fetch_data.sh`. DOI und Versionsnummer für die Website stehen in `xslt/partials/rahmen.xsl`, `register/ueber.xml` und `register/ueber_en.xml`.
 
 ## Auf dem eigenen Rechner bauen
 
@@ -28,7 +28,8 @@ Danach ist die Website unter <http://localhost:8000> zu sehen. `build.sh` lädt 
 | --- | --- |
 | `register/listorg.xml` | Firmenregister, von Hand gepflegt |
 | `register/normdaten_orte.json` | GND, Wikidata und GeoNames zu Orten |
-| `register/ueber.xml` | Text der Seite „Über die Edition“ |
+| `register/texte.xml` | alle Texte der Oberfläche, deutsch und englisch |
+| `register/ueber.xml`, `register/ueber_en.xml` | Text der Seite „Über die Edition“ in beiden Sprachen |
 | `register/karten/grundlage.json` | Küsten, Flüsse und Seen für die Karten |
 | `register/karten/druck.json` | Verknüpfung der beiden Karten des Drucks mit den Orten |
 | `html/scans/` | Scans und Karten des Drucks, benannt nach der Bildnummer der UB Mainz |
@@ -37,6 +38,16 @@ Danach ist die Website unter <http://localhost:8000> zu sehen. `build.sh` lädt 
 | `html/css`, `html/js` | Gestaltung und Bedienung |
 
 `data/` und die HTML-Seiten entstehen beim Bauen und gehören nicht ins Repository.
+
+## Zwei Sprachen
+
+Beim Bauen entsteht jede Seite zweimal: deutsch in `html/`, englisch unter demselben Dateinamen in `html/en/`. Aus `ort-kassel.html#kassel.10` wird also `en/ort-kassel.html#kassel.10`. Scans, Karten, Skripte und Suchindex gibt es nur einmal. Der Text der Quelle ist englisch und in beiden Fassungen derselbe.
+
+Texte ändern oder ergänzen:
+
+- `register/texte.xml`: Jeder Text hat eine Kennung und die Fassungen `de` und `en`. `{1}`, `{2}` und `<w n="1"/>` sind Platzhalter für Zahlen, Namen und Links und müssen in beiden Sprachen vorkommen. Texte, die ein Skript braucht, nennen es in `js`. Fehlt eine Fassung, bricht der Bau mit einer Meldung ab.
+- `register/ueber.xml` und `register/ueber_en.xml`: Änderungen in beiden Dateien vornehmen.
+- `register/listorg.xml`: Hinweise zu Firmen stehen als `note type="hinweis"` je einmal mit `xml:lang="de"` und `xml:lang="en"`.
 
 ## Druck und Ergänzungen
 

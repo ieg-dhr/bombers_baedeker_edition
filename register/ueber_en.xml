@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Englische Fassung von ueber.xml. Änderungen bitte in beiden Dateien vornehmen. -->
+<TEI xmlns="http://www.tei-c.org/ns/1.0" xml:lang="en">
+  <teiHeader><fileDesc><titleStmt><title>About the edition</title></titleStmt><publicationStmt><p>DH Lab, CC BY-SA 4.0</p></publicationStmt><sourceDesc><p>born digital</p></sourceDesc></fileDesc></teiHeader>
+  <text><body>
+    <head>About the edition</head>
+    <p>This website presents The Bomber’s Baedeker as scans and as text. It is a prototype for testing the structure, the search and the company index. The interface is available in German and English. The text of the source is English and is the same in both versions.</p>
+    <div>
+      <head>What comes from the source and what from the edition</head>
+      <p>The print is authoritative, as shown in the <ref target="https://gutenberg-capture.ub.uni-mainz.de/histbuch/content/titleinfo/452051">digital facsimile of Mainz University Library</ref>. Every page has a link to it. The wording of the print is in black. What the edition adds is in <hi>blue</hi>, and within the text also in square brackets. The DH Lab is responsible for the additions. In the text these are:</p>
+      <list>
+        <item>Information that the print gives only once for a whole group of firms: the location, such as <hi>[Reinickendorf West Waldstr.]</hi>, and the priority, such as [2] instead of (2).</item>
+        <item>Expanded ditto marks: " " " <hi>[Focke Wulf G.m.b.H.]</hi> Hastedt.</item>
+        <item>Individual corrected misprints: Ashaffenburg <hi>[Aschaffenburg]</hi>.</item>
+        <item>Information missing in the print: the heading <hi>[Public Utility Services]</hi> for Finkenheerd and the region for three places, such as <hi>[Rhineland]</hi> for Remscheid.</item>
+        <item>A note for Geislingen, where the print has the heading of an entry twice: <hi>[printed twice]</hi>.</item>
+      </list>
+      <p>All other errors in the print have been left as they are, such as “Glesenkirchen” or “propellor”. For Bergedorf, Hof and Teningen the printed coordinates are far from the place. A note by the DH Lab points this out.</p>
+      <p>Converted and corrected coordinates, company links and links to authority data are added above the text. Lists, map and search show names with the additions, but without the ditto marks and the corrected misprints. There, priorities are always in round brackets. The search finds both spellings.</p>
+      <p>On the place pages, the headings of the industries are worded as in the print. For the search, the map and the links to the industries they have been standardised: “Aircraft and Aero Engines” becomes “Aircraft and Aero-Engines”.</p>
+      <p>The website is based on <ref target="https://doi.org/10.5281/zenodo.25542120">version v4</ref> of the TEI edition on Zenodo. The <ref target="https://github.com/ieg-dhr/bombers_baedeker/blob/v4/tei/CHANGELOG.md">changelog</ref> lists what has changed since earlier versions, and the header of the TEI file sets out the rules of transcription. Running heads and catchwords of the print are not included in the transcription.</p>
+    </div>
+    <div>
+      <head>Priorities</head>
+      <p>The figures in brackets were assigned by the source itself. Its preface explains them as follows:</p>
+      <list>
+        <item>1+: Factories of outstanding importance in the German war effort.</item>
+        <item>1: Major plants in major industries.</item>
+        <item>2: Minor plants in major industries or major plants in minor industries.</item>
+        <item>3: Factories of relatively small importance in the German war effort.</item>
+        <item>-: Factories which are almost certainly of little importance, or on which the available information was not sufficient.</item>
+      </list>
+      <p>The priority says little about damage. Damage was taken into account only where the productivity of a factory seemed permanently affected. All others were rated as if they had been fully repaired.</p>
+    </div>
+    <div>
+      <head>Companies</head>
+      <p>For nine companies, all occurrences were read and classified: as a site, as a plant owned by the company, or as a mere mention. What counts is what the source says. Companies of the same name are kept apart. All attributions and authority data are suggestions until the DH Lab has confirmed them.</p>
+    </div>
+    <div>
+      <head>What the prototype does not include yet</head>
+      <list>
+        <item>Preface and index are available only as scans, see <ref target="weitere-seiten.html">Other pages</ref>. Their transcription is in the TEI edition.</item>
+        <item>In the TEI file, the name of a firm and its location still share one field, such as “Carl Zeiss Carl Zeiss Str.”</item>
+      </list>
+    </div>
+    <div>
+      <head>Images, maps and technology</head>
+      <p>The scans were made by Mainz University Library and published in <ref target="https://gutenberg-capture.ub.uni-mainz.de/histbuch/content/titleinfo/452051">Gutenberg Capture</ref>. Its catalogue lists the work as being in the public domain. The edition shows reduced versions: 1200 pixels wide next to the text and 2400 pixels when enlarged. The original has about 3400 pixels.</p>
+      <p>On the map “German Industrial Towns”, printed place names are linked to the place pages where they could be identified with certainty. For the other places, a circle shows the approximate location from the coordinates in the handbook, converted using the grid of the map.</p>
+      <p>Coastlines and rivers come from <ref target="https://www.naturalearthdata.com/">Natural Earth</ref>, also in the public domain.</p>
+      <p>The website builds on <ref target="https://github.com/acdh-oeaw/dse-static-cookiecutter">dse-static</ref> by the ACDH, the search on <ref target="https://pagefind.app/">Pagefind</ref>. It loads nothing from third-party servers and sets no cookies.</p>
+    </div>
+  </body></text>
+</TEI>

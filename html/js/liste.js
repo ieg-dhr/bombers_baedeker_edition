@@ -11,7 +11,7 @@
       z.hidden = !da;
       n += da;
     }
-    zahl.textContent = `${n} von ${zeilen.length}`;
+    zahl.textContent = bb.t("n-von-m", n, zeilen.length);
   };
   feld.addEventListener("input", filtern);
   filtern();

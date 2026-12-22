@@ -1,0 +1,237 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Alle Texte der Oberfläche, deutsch und englisch.
+     {1}, {2} ... und <w n="1"/> sind Platzhalter für Zahlen, Namen und Links.
+     js="..." nennt das Skript in html/js, das den Text braucht.
+     Fehlt ein Text in einer Sprache, bricht der Bau mit einer Meldung ab.
+     Die Seite „Über die Edition“ steht in ueber.xml und ueber_en.xml. -->
+<texte>
+  <!-- Rahmen -->
+  <t id="beschreibung"><de>Online-Edition des britischen Zielhandbuchs von 1944</de><en>Digital edition of the British target handbook of 1944</en></t>
+  <t id="zum-inhalt"><de>Zum Inhalt</de><en>Skip to content</en></t>
+  <t id="hauptmenue"><de>Hauptmenü</de><en>Main menu</en></t>
+  <t id="nav-orte"><de>Orte</de><en>Places</en></t>
+  <t id="nav-firmen"><de>Firmen</de><en>Companies</en></t>
+  <t id="nav-karte"><de>Zielkarte</de><en>Target map</en></t>
+  <t id="nav-druckkarten"><de>Karten von 1944</de><en>Maps from 1944</en></t>
+  <t id="nav-london"><de>Blick aus London</de><en>View from London</en></t>
+  <t id="nav-suche"><de>Suche</de><en>Search</en></t>
+  <t id="nav-ueber"><de>Über die Edition</de><en>About the edition</en></t>
+  <!-- Umschalter: steht in der jeweils anderen Sprache -->
+  <t id="andere-sprache"><de>English</de><en>Deutsch</en></t>
+  <t id="andere-sprache-titel"><de>This page in English</de><en>Diese Seite auf Deutsch</en></t>
+  <t id="fuss-status">
+    <de>Prototyp des DH Lab am Leibniz-Institut für Europäische Geschichte, Dezember 2026. Firmenzuordnungen und Normdaten sind Vorschläge und noch nicht bestätigt.</de>
+    <en>Prototype by the DH Lab at the Leibniz Institute of European History, December 2026. Company attributions and authority data are suggestions and have not been confirmed yet.</en>
+  </t>
+  <t id="fuss-rechte">
+    <de>Text: <w n="1"/>, CC BY-SA 4.0. Maßgebliche Vorlage und Scans: <a href="https://gutenberg-capture.ub.uni-mainz.de/histbuch/content/titleinfo/452051">Universitätsbibliothek Mainz</a>, gemeinfrei. Aufgebaut auf <a href="https://github.com/acdh-oeaw/dse-static-cookiecutter">dse-static</a>.</de>
+    <en>Text: <w n="1"/>, CC BY-SA 4.0. Authoritative source and scans: <a href="https://gutenberg-capture.ub.uni-mainz.de/histbuch/content/titleinfo/452051">Mainz University Library</a>, public domain. Built on <a href="https://github.com/acdh-oeaw/dse-static-cookiecutter">dse-static</a>.</en>
+  </t>
+  <t id="tei-version"><de>TEI-Edition, Version {1}</de><en>TEI edition, version {1}</en></t>
+  <t id="pm20"><de>Pressemappe 20. Jahrhundert</de><en>20th Century Press Archives</en></t>
+
+  <!-- Mehrfach gebraucht -->
+  <t id="und"><de> und </de><en> and </en></t>
+  <t id="eintrag" js="karte druckkarten"><de>1 Eintrag</de><en>1 entry</en></t>
+  <t id="eintraege" js="karte druckkarten"><de>{1} Einträge</de><en>{1} entries</en></t>
+  <t id="ort"><de>Ort</de><en>Place</en></t>
+  <t id="region"><de>Region</de><en>Region</en></t>
+  <t id="anzahl-eintraege"><de>Einträge</de><en>Entries</en></t>
+  <t id="seite"><de>Seite {1}</de><en>Page {1}</en></t>
+  <t id="seite-im-satz" js="suche"><de>Seite {1}</de><en>page {1}</en></t>
+  <t id="scan-der-seite"><de>Scan der Seite {1}</de><en>Scan of page {1}</en></t>
+  <t id="bei-der-ub"><de>bei der UB Mainz</de><en>at Mainz University Library</en></t>
+  <t id="karte-bei-der-ub"><de>Karte bei der UB Mainz</de><en>Map at Mainz University Library</en></t>
+  <t id="scan-gross"><de>Scan vergrößert</de><en>Enlarged scan</en></t>
+  <t id="schliessen" js="karte druckkarten"><de>Schließen</de><en>Close</en></t>
+  <t id="groesser" js="karte druckkarten"><de>Vergrößern</de><en>Zoom in</en></t>
+  <t id="kleiner" js="karte druckkarten"><de>Verkleinern</de><en>Zoom out</en></t>
+  <t id="prioritaet" js="suche"><de>Priorität</de><en>Priority</en></t>
+  <t id="branche" js="suche"><de>Branche</de><en>Industry</en></t>
+  <t id="ohne-angabe" js="karte suche"><de>ohne Angabe</de><en>not stated</en></t>
+
+  <!-- Startseite -->
+  <t id="im-text-suchen"><de>Im Text suchen</de><en>Search the text</en></t>
+  <t id="suchen"><de>Suchen</de><en>Search</en></t>
+  <t id="suchbeispiel"><de>z. B. ball bearings, Zeiss, Kassel</de><en>e.g. ball bearings, Zeiss, Kassel</en></t>
+  <t id="start-karte"><de>Karte aller verzeichneten Orte mit Entfernungsringen um London</de><en>Map of all listed places with distance rings around London</en></t>
+  <t id="start-punkt"><de>{1}: {2}, {3} miles</de><en>{1}: {2}, {3} miles</en></t>
+  <t id="start-legende">
+    <de>Blick aus London: Jeder Ring steht für 100 Meilen. Größere Punkte haben mehr Einträge, dunklere die höchste Priorität. <a href="london.html">Mehr zu dieser Karte</a></de>
+    <en>View from London: each ring stands for 100 miles. Larger dots have more entries, darker dots a higher priority. <a href="london.html">More about this map</a></en>
+  </t>
+  <t id="start-quelle"><de>Die Quelle</de><en>The source</en></t>
+  <t id="start-quelle-1">
+    <de>Im Mai 1944 stellte die Abteilung Enemy Branch des britischen Foreign Office und des Ministry of Economic Warfare zusammen, welche Betriebe, Bahnhöfe und Kraftwerke in deutschen Städten für die Kriegswirtschaft wichtig waren. Das Handbuch verzeichnet {1} Einträge an {2} Orten, geordnet nach Branche und Priorität.</de>
+    <en>In May 1944 the Enemy Branch of the British Foreign Office and the Ministry of Economic Warfare compiled which factories, railway stations and power stations in German towns mattered to the war economy. The handbook lists {1} entries in {2} places, arranged by industry and priority.</en>
+  </t>
+  <t id="start-quelle-2">
+    <de>Die Quelle beschreibt Orte als Ziele. Ihre Angaben geben den Kenntnisstand und den Zweck der Verfasser wieder. Über die Menschen in den Betrieben, auch über Zwangsarbeit, sagt sie wenig.</de>
+    <en>The source describes places as targets. Its information reflects what its authors knew and what they needed it for. It says little about the people in the factories, or about forced labour.</en>
+  </t>
+  <t id="start-regeln"><de>Über die Edition und ihre Regeln</de><en>About the edition and its rules</en></t>
+  <t id="start-karten"><de>Dem Handbuch lagen zwei Karten bei. Beide lassen sich vergrößern, und ihre Orte führen zu Scan und Transkription.</de><en>Two maps came with the handbook. Both can be enlarged, and their places lead to scan and transcription.</en></t>
+  <t id="start-staedte"><de>Übersichtskarte German Industrial Towns</de><en>General map German Industrial Towns</en></t>
+  <t id="start-ruhr"><de>Karte des Ruhrgebiets</de><en>Map of the Ruhr area</en></t>
+  <t id="start-firmen"><de>Firmen verfolgen</de><en>Follow a company</en></t>
+  <t id="start-firmen-1"><de>Neun Firmen sind probeweise über alle Orte hinweg erschlossen:</de><en>As a trial, nine companies have been traced across all places:</en></t>
+
+  <!-- Orte -->
+  <t id="orte-text"><de>{1} Orte in der Reihenfolge des Buchs. Ortsnamen und Regionen stehen so da wie in der Quelle.</de><en>{1} places in the order of the book. Names of places and regions are given as in the source.</en></t>
+  <t id="orte-filter"><de>Liste eingrenzen</de><en>Narrow the list</en></t>
+  <t id="orte-beispiel"><de>Ort oder Region</de><en>Place or region</en></t>
+  <t id="hoechste-prio"><de>Höchste Priorität</de><en>Highest priority</en></t>
+  <t id="meilen-ab-london"><de>Meilen ab London</de><en>Miles from London</en></t>
+  <t id="spalte-seite"><de>Seite</de><en>Page</en></t>
+  <t id="n-von-m" js="liste"><de>{1} von {2}</de><en>{1} of {2}</en></t>
+
+  <!-- Ortsseite -->
+  <t id="ort-beschreibung"><de>{1} im Bomber's Baedeker (1944): Scan und Transkription</de><en>{1} in The Bomber's Baedeker (1944): scan and transcription</en></t>
+  <t id="ort-druckkarten"><de>Auf den Karten von 1944:</de><en>On the maps from 1944:</en></t>
+  <t id="ort-lage"><de>Lage von {1}</de><en>Location of {1}</en></t>
+  <t id="scans-aus" js="scan"><de>Scans ausblenden</de><en>Hide scans</en></t>
+  <t id="scans-ein" js="scan"><de>Scans einblenden</de><en>Show scans</en></t>
+  <t id="legende-schwarz"><de>Schwarz: Text der Quelle.</de><en>Black: text of the source.</en></t>
+  <t id="legende-blau"><de>Blau: Ergänzung der Edition, im Text in [eckigen Klammern].</de><en>Blue: added by the edition, in the text in [square brackets].</en></t>
+  <t id="scan-fehlt"><de>Scan nicht vorhanden</de><en>No scan available</en></t>
+  <t id="nachbarorte"><de>Nachbarorte</de><en>Neighbouring places</en></t>
+  <t id="ort-zurueck"><de>Vorheriger Ort: {1}</de><en>Previous place: {1}</en></t>
+  <t id="ort-weiter"><de>Nächster Ort: {1}</de><en>Next place: {1}</en></t>
+  <t id="koord-druck"><de>Koordinaten im Druck</de><en>Coordinates in the print</en></t>
+  <t id="koord-berichtigt"><de>berichtigt</de><en>corrected</en></t>
+  <t id="koord-umgerechnet"><de>umgerechnet</de><en>converted</en></t>
+  <t id="entfernung"><de>Entfernung von London</de><en>Distance from London</en></t>
+  <t id="berechnet-klammer"><de> (berechnet: {1})</de><en> (calculated: {1})</en></t>
+  <t id="branchen-hier"><de>Branchen auf dieser Seite</de><en>Industries on this page</en></t>
+  <t id="ergaenzt-gruppe"><de>Ergänzt vom DH Lab: Im Druck steht die Angabe nur einmal für die ganze Gruppe</de><en>Supplied by the DH Lab: the print gives this only once for the whole group</en></t>
+  <t id="ergaenzt-fehlt"><de>Ergänzt vom DH Lab: Fehlt im Druck</de><en>Supplied by the DH Lab: missing in the print</en></t>
+  <t id="doppelt-titel"><de>Hinweis des DH Lab: Der Text steht im Druck auf der nächsten Seite noch einmal</de><en>Note by the DH Lab: the print repeats this text on the next page</en></t>
+  <t id="doppelt"><de>im Druck doppelt</de><en>printed twice</en></t>
+  <t id="berichtigt-titel"><de>Berichtigt vom DH Lab</de><en>Corrected by the DH Lab</en></t>
+  <t id="unterfuehrung"><de>Unterführungszeichen, aufgelöst vom DH Lab</de><en>Ditto marks, expanded by the DH Lab</en></t>
+  <t id="koord-berichtigung"><de>Koordinaten berichtigt durch das DH Lab: {1}</de><en>Coordinates corrected by the DH Lab: {1}</en></t>
+  <t id="anmerkung"><de>Anmerkung des DH Lab:</de><en>Note by the DH Lab:</en></t>
+  <t id="gefuehrt-als"><de>In Suche und Karte geführt als: {1}</de><en>Listed in search and map as: {1}</en></t>
+  <t id="prio-ergaenzt"><de>Priorität, ergänzt vom DH Lab: Im Druck steht sie nur einmal für die ganze Gruppe</de><en>Priority, supplied by the DH Lab: the print gives it only once for the whole group</en></t>
+  <t id="eintrag-link"><de>Link zu diesem Eintrag</de><en>Link to this entry</en></t>
+  <t id="bezug-standort"><de>Standort:</de><en>Site of:</en></t>
+  <t id="bezug-eigentum"><de>Laut Quelle im Besitz von</de><en>According to the source owned by</en></t>
+  <t id="bezug-erwaehnung"><de>Erwähnt:</de><en>Mentions:</en></t>
+
+  <!-- Firmen -->
+  <t id="firmen-text"><de>Neun Firmen als Probe für ein Firmenregister. Jeder Fund wurde einzeln gelesen und einer von drei Gruppen zugeordnet.</de><en>Nine companies as a trial for a company index. Each occurrence was read individually and assigned to one of three groups.</en></t>
+  <t id="firmen-standorte"><de>{1} Einträge als Standort an {2} Orten</de><en>{1} site entries in {2} places</en></t>
+  <t id="firmen-eigentum"><de>, {1} weitere laut Quelle im Besitz der Firma</de><en>, {1} more owned by the company according to the source</en></t>
+  <t id="firmen-erwaehnung"><de>, {1} Erwähnungen in anderen Einträgen</de><en>, {1} mentions in other entries</en></t>
+  <t id="firmen-erwaehnung-1"><de>, 1 Erwähnung in einem anderen Eintrag</de><en>, 1 mention in another entry</en></t>
+  <t id="firmen-karte"><de>Standorte von {1}</de><en>Sites of {1}</en></t>
+  <t id="firma-beschreibung"><de>Standorte und Erwähnungen von {1} im Bomber's Baedeker (1944)</de><en>Sites and mentions of {1} in The Bomber's Baedeker (1944)</en></t>
+  <t id="schreibweisen"><de>Schreibweisen in der Quelle:</de><en>Spellings in the source:</en></t>
+  <t id="firma-bestaetigt"><de>Zuordnung vom DH Lab bestätigt.</de><en>Attribution confirmed by the DH Lab.</en></t>
+  <t id="firma-vorschlag"><de>Zuordnung und Normdaten sind ein Vorschlag und noch nicht vom DH Lab bestätigt.</de><en>Attribution and authority data are a suggestion and have not been confirmed by the DH Lab yet.</en></t>
+  <t id="punkt-standort"><de>{1}: 1 Standort</de><en>{1}: 1 site</en></t>
+  <t id="punkt-standorte"><de>{1}: {2} Standorte</de><en>{1}: {2} sites</en></t>
+  <t id="punkt-eigentum"><de>{1}: {2} im Besitz</de><en>{1}: {2} owned</en></t>
+  <t id="punkt-erwaehnung"><de>{1}: {2} erwähnt</de><en>{1}: {2} mentioned</en></t>
+  <t id="gruppe-standort"><de>Standorte</de><en>Sites</en></t>
+  <t id="gruppe-eigentum"><de>Laut Quelle im Besitz der Firma</de><en>Owned by the company according to the source</en></t>
+  <t id="gruppe-erwaehnung"><de>Erwähnt in anderen Einträgen</de><en>Mentioned in other entries</en></t>
+  <t id="legende-standort"><de>Standort: eigener Eintrag des Betriebs</de><en>site: the plant has its own entry</en></t>
+  <t id="legende-eigentum"><de>laut Quelle im Besitz der Firma</de><en>owned by the company according to the source</en></t>
+  <t id="legende-erwaehnung"><de>nur erwähnt, etwa als Abnehmer</de><en>only mentioned, for example as a customer</en></t>
+
+  <!-- Zielkarte -->
+  <t id="karte-filtern"><de>Karte filtern</de><en>Filter the map</en></t>
+  <t id="stufe-1plus"><de>herausragend wichtig</de><en>of outstanding importance</en></t>
+  <t id="stufe-1"><de>großes Werk einer Hauptindustrie</de><en>major plant in a major industry</en></t>
+  <t id="stufe-2"><de>kleineres Werk einer Haupt- oder großes einer Nebenindustrie</de><en>minor plant in a major industry or major plant in a minor one</en></t>
+  <t id="stufe-3"><de>eher geringe Bedeutung</de><en>of relatively small importance</en></t>
+  <t id="stufe-0"><de>kaum Bedeutung oder zu wenig bekannt</de><en>of little importance or too little known</en></t>
+  <t id="alle"><de>alle</de><en>all</en></t>
+  <t id="keine"><de>keine</de><en>none</en></t>
+  <t id="karte-hinweis">
+    <de>Die Quelle gibt Koordinaten nur für Orte an, auf 5 Bogenminuten genau. Punkte zeigen deshalb den Ort, nicht das Werk. {1} Orte mit Einträgen haben keine Koordinaten und fehlen hier. Die Karte zeigt Küsten und Flüsse ohne Grenzen.</de>
+    <en>The source gives coordinates only for places, to the nearest 5 minutes of arc. The dots therefore show the place, not the factory. {1} places with entries have no coordinates and are missing here. The map shows coastlines and rivers without borders.</en>
+  </t>
+  <t id="karte-falsch">
+    <de> Bei <w n="1"/> liegen schon die gedruckten Koordinaten weit neben dem Ort, der Punkt also auch.</de>
+    <en> For <w n="1"/> the printed coordinates themselves are far from the place, and so is the dot.</en>
+  </t>
+  <t id="karte-zahl" js="karte"><de>{1} an {2}</de><en>{1} in {2}</en></t>
+  <t id="ein-ort" js="karte"><de>1 Ort</de><en>1 place</en></t>
+  <t id="n-orte" js="karte"><de>{1} Orten</de><en>{1} places</en></t>
+  <t id="natural-earth" js="karte"><de>Küsten und Flüsse:</de><en>Coastlines and rivers:</en></t>
+
+  <!-- Blick aus London -->
+  <t id="london-text">
+    <de>Zu jedem Ort nennt das Handbuch die Entfernung von London. Die Zahlen sind Luftlinien in englischen Meilen, und sie sind erstaunlich genau: {1} von {2} weichen höchstens fünf Meilen von der Berechnung ab.</de>
+    <en>For every place the handbook gives the distance from London. The figures are straight-line distances in miles, and they are remarkably accurate: {1} of {2} differ from the calculation by five miles at most.</en>
+  </t>
+  <t id="london-karte"><de>Orte in ihrer Entfernung von London, Abweichungen hervorgehoben</de><en>Places by distance from London, discrepancies highlighted</en></t>
+  <t id="london-punkt"><de>{1}: gedruckt {2}, berechnet {3}</de><en>{1}: printed {2}, calculated {3}</en></t>
+  <t id="london-legende">
+    <de>Mittabstandstreue Karte mit London im Mittelpunkt, jeder Ring steht für 100 Meilen. Hervorgehoben sind Orte, bei denen Druck und Berechnung um mehr als 15 Meilen auseinanderliegen.</de>
+    <en>Equidistant map centred on London, each ring stands for 100 miles. Places where print and calculation are more than 15 miles apart are highlighted.</en>
+  </t>
+  <t id="london-abweichung"><de>Wo die Angaben nicht zusammenpassen</de><en>Where the figures do not match</en></t>
+  <t id="london-abweichung-text">
+    <de>Bei diesen {1} Orten stimmen gedruckte Entfernung und gedruckte Koordinaten nicht überein. Beide Angaben sind am Scan geprüft und stehen so im Druck. Eine von beiden ist also wohl ein Versehen der Vorlage. Die Edition hat hier nichts berichtigt.</de>
+    <en>For these {1} places the printed distance and the printed coordinates do not agree. Both have been checked against the scan and appear in the print as given here. One of the two is therefore probably a slip in the source. The edition has not corrected anything here.</en>
+  </t>
+  <t id="london-belegt">
+    <de> Bei <w n="1"/> zeigt die Karte von 1944, dass die Koordinaten falsch sind. Auf den Ortsseiten steht dazu eine Anmerkung.</de>
+    <en> For <w n="1"/> the map from 1944 shows that the coordinates are wrong. The place pages have a note on this.</en>
+  </t>
+  <t id="meilen-im-druck"><de>Meilen im Druck</de><en>Miles in the print</en></t>
+  <t id="berechnet"><de>berechnet</de><en>calculated</en></t>
+  <t id="unterschied"><de>Unterschied</de><en>difference</en></t>
+
+  <!-- Karten von 1944 -->
+  <t id="druckkarten-beschreibung"><de>Die beiden Karten des Bomber's Baedeker, mit den Ortsseiten verknüpft</de><en>The two maps of The Bomber's Baedeker, linked to the place pages</en></t>
+  <t id="druckkarten-form"><de>Karte wählen und Ort suchen</de><en>Choose a map and find a place</en></t>
+  <t id="druckkarten-text"><de>Beide Karten lagen dem Handbuch bei.</de><en>Both maps came with the handbook.</en></t>
+  <t id="karte-wort"><de>Karte</de><en>Map</en></t>
+  <t id="druckkarten-suche"><de>Ort auf der Karte suchen</de><en>Find a place on the map</en></t>
+  <t id="druckkarten-beispiel"><de>z. B. Kassel</de><en>e.g. Kassel</en></t>
+  <t id="druckkarten-verweise"><de>Verweise auf Ortsseiten zeigen</de><en>Show links to place pages</en></t>
+  <t id="staedte-rahmen"><de>Gedruckter Name, mit der Ortsseite verknüpft. Die Karte kürzt manche Namen oder schreibt sie anders, etwa „Ilzeho“ für Itzehoe.</de><en>Printed name, linked to the place page. The map shortens some names or spells them differently, such as “Ilzeho” for Itzehoe.</en></t>
+  <t id="staedte-kreis"><de>Ungefähre Lage nach den Koordinaten des Handbuchs. Sie sind auf 5 Bogenminuten gerundet, der Ort kann deshalb neben dem Kreis liegen oder auf der Karte fehlen.</de><en>Approximate location from the coordinates in the handbook. They are rounded to 5 minutes of arc, so the place may lie next to the circle or be missing from the map.</en></t>
+  <t id="staedte-blau"><de>Blaue Zeichen sind Ergänzungen der Edition. Umgerechnet wurde über das gedruckte Gradnetz.</de><en>Blue marks are additions by the edition. Positions were converted using the printed grid.</en></t>
+  <t id="ruhr-rahmen"><de>Stadtfläche oder Name mit Verweis auf die Ortsseite. Sterkrade führt zu Oberhausen, wo das Handbuch es behandelt.</de><en>Town area or name with a link to the place page. Sterkrade leads to Oberhausen, where the handbook covers it.</en></t>
+  <t id="ruhr-blau"><de>Die Karte zeigt, wie das Handbuch die Bezirke des Ruhrgebiets abgrenzt. Blaue Zeichen sind Ergänzungen der Edition.</de><en>The map shows how the handbook divides the Ruhr area into districts. Blue marks are additions by the edition.</en></t>
+  <t id="scan-quelle" js="druckkarten"><de>Universitätsbibliothek Mainz</de><en>Mainz University Library</en></t>
+  <t id="hoechste-prio-satz" js="druckkarten"><de>höchste Priorität</de><en>highest priority</en></t>
+  <t id="staedte-zahl" js="druckkarten"><de>{1} gedruckte Namen verknüpft, {2} Orte nur ungefähr</de><en>{1} printed names linked, {2} places only approximate</en></t>
+  <t id="ruhr-zahl" js="druckkarten"><de>{1} Städte</de><en>{1} towns</en></t>
+  <t id="nicht-verknuepft" js="druckkarten"><de>„{1}“ ist auf dieser Karte nicht verknüpft.</de><en>“{1}” is not linked on this map.</en></t>
+
+  <!-- Weitere Seiten -->
+  <t id="weitere"><de>Weitere Seiten</de><en>Other pages</en></t>
+  <t id="weitere-text">
+    <de>Titelei, Vorwort, Register und Einband des Handbuchs gehören zu keinem Ort. Hier stehen sie als Scan, die Transkription enthält die <w n="1"/>.</de>
+    <en>Front matter, preface, index and binding of the handbook do not belong to any place. They are shown here as scans; the transcription is in the <w n="1"/>.</en>
+  </t>
+  <t id="tei-edition"><de>TEI-Edition</de><en>TEI edition</en></t>
+  <t id="teil"><de>{1}, Teil {2}</de><en>{1}, part {2}</en></t>
+  <t id="art-Karten"><de>Kartenblätter</de><en>Map sheets</en></t>
+  <t id="art-Register"><de>Register</de><en>Index</en></t>
+  <t id="art-Vorwort"><de>Vorwort</de><en>Preface</en></t>
+  <t id="art-Titelei"><de>Titelei</de><en>Front matter</en></t>
+  <t id="art-Einband"><de>Einband</de><en>Binding</en></t>
+  <t id="weitere-karten"><de>Zum Vergrößern und mit Verweisen auf die Orte:</de><en>To enlarge them and follow links to the places:</en></t>
+
+  <!-- Suche -->
+  <t id="suchbegriff"><de>Suchbegriff</de><en>Search term</en></t>
+  <t id="suche-beispiel"><de>z. B. ball bearings</de><en>e.g. ball bearings</en></t>
+  <t id="suche-hinweis">
+    <de>Der Text ist englisch. Für eine feste Wortfolge Anführungszeichen setzen: <code>"ball bearing"</code>. Ohne Suchbegriff zeigen die Filter alle passenden Einträge.</de>
+    <en>Use quotation marks for an exact phrase: <code>"ball bearing"</code>. Without a search term, the filters show all matching entries.</en>
+  </t>
+  <t id="mehr-treffer"><de>Weitere Treffer zeigen</de><en>Show more results</en></t>
+  <t id="firma" js="suche"><de>Firma</de><en>Company</en></t>
+  <t id="filter-region" js="suche"><de>Region</de><en>Region</en></t>
+  <t id="ortsbeschreibung" js="suche"><de>Ortsbeschreibung</de><en>Description of the place</en></t>
+  <t id="ein-treffer" js="suche"><de>1 Treffer</de><en>1 result</en></t>
+  <t id="n-treffer" js="suche"><de>{1} Treffer</de><en>{1} results</en></t>
+  <t id="kein-treffer" js="suche"><de>Keine Treffer. Weniger Filter oder ein englischer Begriff helfen oft weiter.</de><en>No results. Fewer filters or a different spelling often help.</en></t>
+</texte>
