@@ -10,12 +10,14 @@
       <list>
         <item>Angaben, die der Druck nur einmal für eine ganze Gruppe von Betrieben macht: der Standort, etwa <hi>[Reinickendorf West Waldstr.]</hi>, und die Priorität, etwa [2] statt (2).</item>
         <item>Aufgelöste Unterführungszeichen: " " " <hi>[Focke Wulf G.m.b.H.]</hi> Hastedt.</item>
-        <item>Berichtigte Druckfehler: Ashaffenburg <hi>[Aschaffenburg]</hi>.</item>
-        <item>Eine Überschrift, die im Druck fehlt: <hi>[Public Utility Services]</hi> bei Finkenheerd.</item>
+        <item>Einzelne berichtigte Druckfehler: Ashaffenburg <hi>[Aschaffenburg]</hi>.</item>
+        <item>Angaben, die im Druck fehlen: die Überschrift <hi>[Public Utility Services]</hi> bei Finkenheerd und die Region bei drei Orten, etwa <hi>[Rhineland]</hi> bei Remscheid.</item>
+        <item>Ein Hinweis bei Geislingen, wo der Druck einen Eintragskopf zweimal hat: <hi>[im Druck doppelt]</hi>.</item>
       </list>
-      <p>Über dem Text kommen umgerechnete und berichtigte Koordinaten, Firmenbezüge und Links zu Normdaten hinzu. Listen, Karte und Suche zeigen Namen mit der Ergänzung, aber ohne die Unterführungszeichen und Druckfehler. Prioritäten stehen dort immer in runden Klammern. Die Suche findet beide Schreibweisen.</p>
+      <p>Alle anderen Fehler des Drucks bleiben stehen, etwa „Glesenkirchen“ oder „propellor“. Bei Bergedorf, Hof und Teningen liegen die gedruckten Koordinaten weit neben dem Ort. Dort steht eine Anmerkung des DH Lab.</p>
+      <p>Über dem Text kommen umgerechnete und berichtigte Koordinaten, Firmenbezüge und Links zu Normdaten hinzu. Listen, Karte und Suche zeigen Namen mit der Ergänzung, aber ohne die Unterführungszeichen und die berichtigten Druckfehler. Prioritäten stehen dort immer in runden Klammern. Die Suche findet beide Schreibweisen.</p>
       <p>Überschriften der Branchen lauten auf den Ortsseiten wie im Druck. Für Suche, Karte und die Links zu den Branchen sind sie vereinheitlicht: Aus „Aircraft and Aero Engines“ wird „Aircraft and Aero-Engines“.</p>
-      <p>Grundlage ist die TEI-Edition in der <ref target="https://doi.org/10.5281/zenodo.25521563">Version v3</ref> auf Zenodo. Was sie gegenüber früheren Versionen ändert, steht im <ref target="https://github.com/ieg-dhr/bombers_baedeker/blob/v3/tei/CHANGELOG.md">Änderungsverzeichnis</ref>, welche Regeln für die Transkription gelten, im Header der TEI-Datei. Kolumnentitel und Kustoden des Drucks fehlen in der Transkription.</p>
+      <p>Grundlage ist die TEI-Edition in der <ref target="https://doi.org/10.5281/zenodo.25542120">Version v4</ref> auf Zenodo. Was sie gegenüber früheren Versionen ändert, steht im <ref target="https://github.com/ieg-dhr/bombers_baedeker/blob/v4/tei/CHANGELOG.md">Änderungsverzeichnis</ref>, welche Regeln für die Transkription gelten, im Header der TEI-Datei. Kolumnentitel und Kustoden des Drucks fehlen in der Transkription.</p>
     </div>
     <div>
       <head>Prioritäten</head>

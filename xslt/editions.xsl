@@ -161,7 +161,7 @@
         <xsl:param name="bis" tunnel="yes"/>
         <xsl:if test="bb:drin(., $von, $bis)">
             <header class="ortskopf">
-                <h2><xsl:apply-templates select="tei:settlement" mode="teil"/><xsl:if test="normalize-space(tei:region)"><xsl:text> </xsl:text><span class="klammer"><xsl:apply-templates select="tei:region" mode="teil"/></span></xsl:if></h2>
+                <h2><xsl:apply-templates select="tei:settlement" mode="teil"/><xsl:if test="normalize-space(tei:region)"><xsl:text> </xsl:text><span class="{if (tei:region/tei:supplied) then 'ergaenzt' else 'klammer'}"><xsl:apply-templates select="tei:region" mode="teil"/></span></xsl:if></h2>
                 <p><span><xsl:apply-templates select="tei:choice | tei:geo" mode="teil"/></span><xsl:text> </xsl:text><span><xsl:apply-templates select="tei:dimensions" mode="teil"/></span><xsl:text> </xsl:text><xsl:if test="normalize-space(tei:population)"><span class="klammer"><xsl:value-of select="normalize-space(tei:population)"/></span></xsl:if></p>
                 <xsl:if test="tei:choice/tei:corr"><p class="zusatz">Koordinaten berichtigt durch das DH Lab: {tei:choice/tei:corr/tei:geo}</p></xsl:if>
                 <xsl:for-each select="tei:note[@type = 'editorial']"><p class="zusatz">Anmerkung des DH Lab: <span lang="en">{normalize-space(.)}</span></p></xsl:for-each>

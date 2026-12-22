@@ -2,7 +2,7 @@
 
 Diese Website zeigt „The Bomber's Baedeker. Guide to the Economic Importance of German Towns and Cities“ (2. Ausgabe, 1944) als Scan und Transkription nebeneinander. Dazu kommen Volltextsuche, Firmenseiten, Karten und die beiden Karten des Drucks.
 
-Die Edition entsteht aus der TEI-Datei in [ieg-dhr/bombers_baedeker](https://github.com/ieg-dhr/bombers_baedeker), zurzeit aus Version v3 ([10.5281/zenodo.25521563](https://doi.org/10.5281/zenodo.25521563), Tag `v3`). Der Text wird nur dort gepflegt. Hier liegen das Firmenregister, die Normdaten, die Scans und der Code der Website.
+Die Edition entsteht aus der TEI-Datei in [ieg-dhr/bombers_baedeker](https://github.com/ieg-dhr/bombers_baedeker), zurzeit aus Version v4 ([10.5281/zenodo.25542120](https://doi.org/10.5281/zenodo.25542120), Tag `v4`). Der Text wird nur dort gepflegt. Hier liegen das Firmenregister, die Normdaten, die Scans und der Code der Website.
 
 ## Veröffentlichen
 
@@ -47,6 +47,9 @@ Die Ortsseiten zeigen den Wortlaut des Drucks in Schwarz. Ergänzungen und Beric
 | `choice` mit `orig` und `reg` | `" " " [Focke Wulf G.m.b.H.] Hastedt` |
 | `choice` mit `sic` und `corr` | `Ashaffenburg [Aschaffenburg]` |
 | `supplied` | `[Reinickendorf West Waldstr.]`, Priorität `[2]` statt `(2)` |
+| `choice` mit `sic` und leerem `corr` | `[im Druck doppelt]` hinter dem Text, den der Druck versehentlich zweimal hat |
+| `region` mit `orig` und `reg` | wie im Druck, in Listen und Suche einheitlich |
+| `note type="editorial"` | „Anmerkung des DH Lab“ unter dem Ortskopf |
 | `label/@n` mit `orig` und `reg` | Überschrift wie im Druck, einheitliche Bezeichnung als Tooltip |
 
 ## Scans

@@ -11,7 +11,7 @@
     <xsl:key name="firma-zu-eintrag" match="tei:ptr" use="substring-after(@target, '#')"/>
     <xsl:key name="scan" match="s" use="string(.)"/>
     <!-- Bei einer neuen Version der TEI-Datei: DOI hier und Versionsnummer in der Fußzeile ändern -->
-    <xsl:variable name="tei-link" select="'https://doi.org/10.5281/zenodo.25521563'"/>
+    <xsl:variable name="tei-link" select="'https://doi.org/10.5281/zenodo.25542120'"/>
     <xsl:variable name="fenster" select="(-45, -400, 970, 690)"/>
 
     <!-- Rang der Prioritäten für Farbe und Sortierung -->
@@ -64,7 +64,7 @@
                 <main id="inhalt"><xsl:sequence select="$inhalt"/></main>
                 <footer>
                     <p>Prototyp des DH Lab am Leibniz-Institut für Europäische Geschichte, Dezember 2026. Firmenzuordnungen und Normdaten sind Vorschläge und noch nicht bestätigt.</p>
-                    <p>Text: <a href="{$tei-link}">TEI-Edition, Version v3</a>, CC BY-SA 4.0. Maßgebliche Vorlage und Scans: <a href="https://gutenberg-capture.ub.uni-mainz.de/histbuch/content/titleinfo/452051">Universitätsbibliothek Mainz</a>, gemeinfrei. Aufgebaut auf <a href="https://github.com/acdh-oeaw/dse-static-cookiecutter">dse-static</a>.</p>
+                    <p>Text: <a href="{$tei-link}">TEI-Edition, Version v4</a>, CC BY-SA 4.0. Maßgebliche Vorlage und Scans: <a href="https://gutenberg-capture.ub.uni-mainz.de/histbuch/content/titleinfo/452051">Universitätsbibliothek Mainz</a>, gemeinfrei. Aufgebaut auf <a href="https://github.com/acdh-oeaw/dse-static-cookiecutter">dse-static</a>.</p>
                 </footer>
                 <xsl:for-each select="$skripte"><script src="{.}" type="{if (ends-with(., '.mjs')) then 'module' else 'text/javascript'}"/></xsl:for-each>
             </body>

@@ -4,6 +4,8 @@
     <!-- Zielkarte, Karten des Drucks, weitere Seiten, Blick aus London, Suche und Über die Edition -->
     <xsl:import href="partials/rahmen.xsl"/>
     <xsl:template match="/">
+        <!-- Orte mit einer Anmerkung des DH Lab zu falschen Koordinaten -->
+        <xsl:variable name="hinweis" select="$orte//tei:place[doc(concat('../data/editions/', @xml:id, '.xml'))//tei:placeName/tei:note[@type = 'editorial']]"/>
         <xsl:result-document href="karte.html">
             <xsl:call-template name="seite">
                 <xsl:with-param name="titel" select="'Zielkarte'"/>
@@ -23,7 +25,7 @@
                             </fieldset>
                             <fieldset id="f-branche"><legend>Branche</legend><p class="knoepfe"><button type="button" data-alle="1">alle</button> <button type="button" data-alle="0">keine</button></p></fieldset>
                             <p id="kartenzahl" role="status"/>
-                            <p class="klein">Die Quelle gibt Koordinaten nur für Orte an, auf 5 Bogenminuten genau. Punkte zeigen deshalb den Ort, nicht das Werk. {count($orte//tei:place[not(tei:location) and number(tei:note[@type='eintraege']) &gt; 0])} Orte mit Einträgen haben keine Koordinaten und fehlen hier. Die Karte zeigt Küsten und Flüsse ohne Grenzen.</p>
+                            <p class="klein">Die Quelle gibt Koordinaten nur für Orte an, auf 5 Bogenminuten genau. Punkte zeigen deshalb den Ort, nicht das Werk. {count($orte//tei:place[not(tei:location) and number(tei:note[@type='eintraege']) &gt; 0])} Orte mit Einträgen haben keine Koordinaten und fehlen hier. Die Karte zeigt Küsten und Flüsse ohne Grenzen.<xsl:variable name="falsch" select="$hinweis[number(tei:note[@type='eintraege']) &gt; 0]"/><xsl:if test="$falsch"> Bei <xsl:for-each select="$falsch"><xsl:if test="position() &gt; 1">{if (position() = last()) then ' und ' else ', '}</xsl:if><a href="{@xml:id}.html">{tei:placeName}</a></xsl:for-each> liegen schon die gedruckten Koordinaten weit neben dem Ort, der Punkt also auch.</xsl:if></p>
                         </form>
                         <div id="karte"/>
                     </div>
@@ -62,7 +64,7 @@
                     </figure>
                     <section class="kopfzeile">
                         <h2>Wo die Angaben nicht zusammenpassen</h2>
-                        <p>Bei diesen {count($abw)} Orten stimmen gedruckte Entfernung und gedruckte Koordinaten nicht überein. Eine der beiden Angaben ist wohl ein Versehen der Vorlage oder der Texterkennung. Die Edition hat hier nichts berichtigt.</p>
+                        <p>Bei diesen {count($abw)} Orten stimmen gedruckte Entfernung und gedruckte Koordinaten nicht überein. Beide Angaben sind am Scan geprüft und stehen so im Druck. Eine von beiden ist also wohl ein Versehen der Vorlage. Die Edition hat hier nichts berichtigt.<xsl:variable name="belegt" select="$abw[@xml:id = $hinweis/@xml:id]"/><xsl:if test="$belegt"> Bei <xsl:for-each select="$belegt"><xsl:if test="position() &gt; 1">{if (position() = last()) then ' und ' else ', '}</xsl:if>{tei:placeName}</xsl:for-each> zeigt die Karte von 1944, dass die Koordinaten falsch sind. Auf den Ortsseiten steht dazu eine Anmerkung.</xsl:if></p>
                         <table class="register">
                             <thead><tr><th>Ort</th><th>Koordinaten im Druck</th><th class="zahl">Meilen im Druck</th><th class="zahl">berechnet</th><th class="zahl">Unterschied</th></tr></thead>
                             <tbody>
