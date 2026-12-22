@@ -1,0 +1,11 @@
+[project]
+name = "bombers-baedeker-edition"
+version = "0.1.0"
+description = "Online-Edition des Bomber's Baedeker (1944) aus der TEI-Datei des DH Lab, IEG Mainz"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "lxml>=6",
+    "pagefind[bin]>=1.4",
+    "shapely>=2",
+]

@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Firmenregister. Von Hand gepflegt: neue Firmen als <org> ergänzen, Einträge über ihre ID zuordnen.
+     cert="medium" heißt: Vorschlag, noch nicht durch das DH Lab bestätigt. Bestätigte Firmen erhalten cert="high". -->
+<TEI xmlns="http://www.tei-c.org/ns/1.0">
+  <teiHeader><fileDesc><titleStmt><title>Firmen</title></titleStmt><publicationStmt><p>DH Lab, CC BY-SA 4.0</p></publicationStmt><sourceDesc><p>Zusammengestellt aus The Bomber's Baedeker (1944)</p></sourceDesc></fileDesc></teiHeader>
+  <text><body><listOrg>
+    <org xml:id="firma-carl-zeiss" resp="#DHLab" cert="medium">
+      <orgName type="main">Carl Zeiss, Jena</orgName>
+      <orgName type="quelle">Carl Zeiss</orgName>
+      <orgName type="quelle">Zeiss Works</orgName>
+      <idno type="GND">4067460-5</idno>
+      <note type="hinweis">Die GND-Nummer steht für das Jenaer Unternehmen von 1846 bis 1991. Die Zuordnung zu Wikidata und zur Pressemappe ist noch offen, weil dort Jena und Oberkochen zu unterscheiden sind.</note>
+      <note type="suchwort">Zeiss</note>
+      <linkGrp type="standort"><ptr target="#goerlitz.4"/><ptr target="#hirschberg.2"/><ptr target="#jena.4"/></linkGrp>
+      <linkGrp type="eigentum"><ptr target="#jena.3"/><ptr target="#jena.5"/><ptr target="#rathenow.3"/></linkGrp>
+      <linkGrp type="erwaehnung"><ptr target="#wetzlar.4"/></linkGrp>
+    </org>
+    <org xml:id="firma-daimler-benz" resp="#DHLab" cert="medium">
+      <orgName type="main">Daimler-Benz AG</orgName>
+      <orgName type="quelle">Daimler-Benz A.G.</orgName>
+      <orgName type="quelle">Daimler Benz A.G.</orgName>
+      <idno type="GND">2007419-0</idno>
+      <idno type="Wikidata">Q541477</idno>
+      <idno type="PM20">co/042055</idno>
+      <note type="hinweis">Mercedes Schuhfabrik (Stuttgart) und Mercedes Büromaschinen (Zella-Mehlis) sind eigenständige Firmen und hier nicht aufgenommen.</note>
+      <note type="suchwort">Daimler</note>
+      <linkGrp type="standort"><ptr target="#berlin.104"/><ptr target="#gaggenau.1"/><ptr target="#genshagen.1"/><ptr target="#mannheim.15"/><ptr target="#sindelfingen.3"/><ptr target="#sindelfingen.4"/><ptr target="#stuttgart.17"/><ptr target="#stuttgart.18"/></linkGrp>
+      <linkGrp type="erwaehnung"><ptr target="#braunschweig-brunswick.10"/><ptr target="#fallersleben.2"/><ptr target="#leipzig.28"/><ptr target="#muenchen.25"/><ptr target="#ruesselsheim.1"/><ptr target="#ruesselsheim.2"/><ptr target="#stuttgart.44"/></linkGrp>
+    </org>
+    <org xml:id="firma-krupp" resp="#DHLab" cert="medium">
+      <orgName type="main">Fried. Krupp AG</orgName>
+      <orgName type="quelle">Friedrich Krupp A.G.</orgName>
+      <orgName type="quelle">Fried. Krupp A.G.</orgName>
+      <orgName type="quelle">Fr. Krupp A.G.</orgName>
+      <orgName type="quelle">Krupp</orgName>
+      <idno type="GND">280119-X</idno>
+      <idno type="Wikidata">Q679201</idno>
+      <idno type="PM20">co/009441</idno>
+      <note type="hinweis">Die GND-Nummer bezeichnet die Aktiengesellschaft bis 1943. Ab Ende 1943 war Krupp wieder eine Einzelfirma.</note>
+      <note type="suchwort">Krupp|KRUPP</note>
+      <linkGrp type="standort"><ptr target="#essen.28"/><ptr target="#essen.32"/><ptr target="#kiel.11"/><ptr target="#kiel.17"/><ptr target="#magdeburg.16"/><ptr target="#wanne-eickel.11"/></linkGrp>
+      <linkGrp type="eigentum"><ptr target="#bochum.13"/><ptr target="#bremen.12"/><ptr target="#datteln.2"/><ptr target="#duisburg.17"/><ptr target="#duisburg.35"/><ptr target="#essen.4"/><ptr target="#essen.7"/><ptr target="#essen.8"/><ptr target="#essen.9"/><ptr target="#essen.15"/><ptr target="#essen.17"/><ptr target="#essen.20"/><ptr target="#wanne-eickel.3"/><ptr target="#wanne-eickel.4"/><ptr target="#wanne-eickel.6"/><ptr target="#wanne-eickel.8"/><ptr target="#wanne-eickel.10"/></linkGrp>
+      <linkGrp type="erwaehnung"><ptr target="#dortmund.62"/><ptr target="#essen.3"/><ptr target="#essen.11"/><ptr target="#magdeburg.20"/><ptr target="#wanne-eickel.5"/></linkGrp>
+    </org>
+    <org xml:id="firma-henschel" resp="#DHLab" cert="medium">
+      <orgName type="main">Henschel &amp; Sohn</orgName>
+      <orgName type="quelle">Henschel</orgName>
+      <orgName type="quelle">Henshel &amp; Sohn G.m.b.H.</orgName>
+      <orgName type="quelle">Henschel Flugzeugwerke A.G.</orgName>
+      <idno type="GND">19618-6</idno>
+      <idno type="Wikidata">Q163580</idno>
+      <idno type="PM20">co/022379</idno>
+      <note type="hinweis">Die Henschel Flugzeugwerke (Berlin) und der Flugzeugmotorenbau (Altenbauna) sind mit dem Stammhaus zusammengefasst.</note>
+      <note type="suchwort">Hensch?el</note>
+      <linkGrp type="standort"><ptr target="#berlin.63"/><ptr target="#berlin.77"/><ptr target="#berlin.87"/><ptr target="#kassel.10"/><ptr target="#kassel.11"/><ptr target="#kassel.12"/><ptr target="#kassel.13"/></linkGrp>
+      <linkGrp type="erwaehnung"><ptr target="#halle.6"/><ptr target="#kassel.14"/><ptr target="#kassel.21"/><ptr target="#muenchen.24"/><ptr target="#rheine.3"/></linkGrp>
+    </org>
+    <org xml:id="firma-junkers" resp="#DHLab" cert="medium">
+      <orgName type="main">Junkers Flugzeug- und Motorenwerke AG</orgName>
+      <orgName type="quelle">Junkers Flugzeug &amp; Motorenwerke A.G.</orgName>
+      <orgName type="quelle">Junkers</orgName>
+      <idno type="GND">90509-4</idno>
+      <idno type="Wikidata">Q161168</idno>
+      <idno type="PM20">co/043147</idno>
+      <note type="hinweis">Junkers &amp; Co. (Dessau) gehörte laut Quelle zu Bosch und steht dort. Das Kaloriferwerk Hugo Junkers (Dessau) und die Gesellschaft für Junkers Dieselkraft Maschinen (Chemnitz) sind nur als Erwähnung geführt.</note>
+      <note type="suchwort">Junkers|Jungers</note>
+      <linkGrp type="standort"><ptr target="#aschersleben.2"/><ptr target="#berlin.81"/><ptr target="#bernburg.2"/><ptr target="#breslau.12"/><ptr target="#dessau.4"/><ptr target="#halberstadt.4"/><ptr target="#halberstadt.5"/><ptr target="#koethen.3"/><ptr target="#leipzig.25"/><ptr target="#magdeburg.15"/><ptr target="#muenchen.21"/><ptr target="#schoenebeck.1"/><ptr target="#stassfurt.1"/></linkGrp>
+      <linkGrp type="eigentum"><ptr target="#dessau.6"/></linkGrp>
+      <linkGrp type="erwaehnung"><ptr target="#aachen.11"/><ptr target="#altdamm-nr-stettin.1"/><ptr target="#berlin.118"/><ptr target="#bremen.17"/><ptr target="#chemnitz.22"/><ptr target="#dessau.7"/><ptr target="#dessau.8"/><ptr target="#koethen.1"/><ptr target="#leipzig.15"/><ptr target="#leipzig.26"/><ptr target="#ruesselsheim.2"/><ptr target="#sigmaringen.1"/><ptr target="#solingen-and-district.7"/></linkGrp>
+    </org>
+    <org xml:id="firma-messerschmitt" resp="#DHLab" cert="medium">
+      <orgName type="main">Messerschmitt AG</orgName>
+      <orgName type="quelle">Messerschmitt A.G.</orgName>
+      <orgName type="quelle">Messerschmitt</orgName>
+      <idno type="GND">16330517-1</idno>
+      <idno type="Wikidata">Q154470</idno>
+      <idno type="PM20">co/045541</idno>
+      <note type="suchwort">Messerschmitt</note>
+      <linkGrp type="standort"><ptr target="#augsburg.5"/><ptr target="#lechfeld.1"/><ptr target="#regensburg.7"/><ptr target="#regensburg.8"/><ptr target="#ulm.7"/></linkGrp>
+      <linkGrp type="erwaehnung"><ptr target="#augsburg.8"/><ptr target="#frankfort-on-main.21"/><ptr target="#solingen-and-district.7"/><ptr target="#speyer.2"/><ptr target="#stuttgart.11"/></linkGrp>
+    </org>
+    <org xml:id="firma-robert-bosch" resp="#DHLab" cert="medium">
+      <orgName type="main">Robert Bosch GmbH</orgName>
+      <orgName type="quelle">Robert Bosch A.G.</orgName>
+      <orgName type="quelle">Robert Bosch G.m.b.H.</orgName>
+      <orgName type="quelle">Robert Bosch</orgName>
+      <idno type="GND">2019917-X</idno>
+      <idno type="Wikidata">Q234021</idno>
+      <idno type="PM20">co/003322</idno>
+      <note type="suchwort">Bosch</note>
+      <linkGrp type="standort"><ptr target="#berlin.78"/><ptr target="#goeppingen.4"/><ptr target="#stuttgart.19"/><ptr target="#stuttgart.20"/></linkGrp>
+      <linkGrp type="eigentum"><ptr target="#dessau.9"/><ptr target="#heilbronn.13"/></linkGrp>
+      <linkGrp type="erwaehnung"><ptr target="#berlin.97"/><ptr target="#sigmaringen.1"/><ptr target="#sindelfingen.1"/><ptr target="#sindelfingen.2"/><ptr target="#stuttgart.34"/><ptr target="#stuttgart.39"/></linkGrp>
+    </org>
+    <org xml:id="firma-vkf" resp="#DHLab" cert="medium">
+      <orgName type="main">Vereinigte Kugellagerfabriken AG</orgName>
+      <orgName type="quelle">V.K.F.</orgName>
+      <orgName type="quelle">Vereinigte Kugellagerfabrik A.G.</orgName>
+      <idno type="GND">1034133-X</idno>
+      <note type="hinweis">Einen Betrieb in Berlin-Neukölln (V.K.F. Neukölln) hält die Quelle selbst für fraglich.</note>
+      <note type="suchwort">V\.K.F|Vereinigte Kugellager</note>
+      <linkGrp type="standort"><ptr target="#berlin.124"/><ptr target="#berlin.125"/><ptr target="#duesseldorf.41"/><ptr target="#schweinfurt.7"/><ptr target="#schweinfurt.8"/><ptr target="#schweinfurt.9"/><ptr target="#schweinfurt.10"/></linkGrp>
+      <linkGrp type="eigentum"><ptr target="#stuttgart.39"/></linkGrp>
+      <linkGrp type="erwaehnung"><ptr target="#schweinfurt.1"/><ptr target="#schweinfurt.12"/></linkGrp>
+    </org>
+    <org xml:id="firma-zeiss-ikon" resp="#DHLab" cert="medium">
+      <orgName type="main">Zeiss Ikon AG</orgName>
+      <orgName type="quelle">Zeiss Ikon A.G.</orgName>
+      <orgName type="quelle">Zeiss-Ikon A.G.</orgName>
+      <idno type="GND">55009-7</idno>
+      <idno type="Wikidata">Q184994</idno>
+      <idno type="PM20">co/011666</idno>
+      <note type="suchwort">Zeiss.?Ikon|Goerz</note>
+      <linkGrp type="standort"><ptr target="#berlin.163"/><ptr target="#berlin.175"/><ptr target="#dresden.24"/><ptr target="#dresden.25"/><ptr target="#dresden.26"/><ptr target="#stuttgart.21"/></linkGrp>
+    </org>
+  </listOrg></body></text>
+</TEI>

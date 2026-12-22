@@ -1,0 +1,13 @@
+# wird beim Bauen erzeugt
+/data/
+/html/*.html
+/html/daten/
+/html/karten/
+/html/pagefind/
+
+# nur nötig, wenn register/karten/grundlage.json neu berechnet wird
+/natural-earth/
+
+__pycache__/
+.venv/
+.DS_Store

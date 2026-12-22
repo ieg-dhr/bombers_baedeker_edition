@@ -1,0 +1,48 @@
+{
+ "aachen": {
+  "GND": "4000003-5",
+  "Wikidata": "Q1017",
+  "GeoNames": "3247449"
+ },
+ "kassel": {
+  "GND": "4029869-3",
+  "Wikidata": "Q2865",
+  "GeoNames": "2892518"
+ },
+ "mainz": {
+  "GND": "4037124-4",
+  "Wikidata": "Q1720",
+  "GeoNames": "2874225"
+ },
+ "oppeln": {
+  "GND": "4075671-3",
+  "Wikidata": "Q92212",
+  "GeoNames": "3090048"
+ },
+ "schweinfurt": {
+  "GND": "4053863-1",
+  "Wikidata": "Q4126",
+  "GeoNames": "2834498"
+ },
+ "sindelfingen": {
+  "GND": "4055083-7",
+  "Wikidata": "Q4019"
+ },
+ "stuttgart": {
+  "GND": "4058282-6",
+  "Wikidata": "Q1022"
+ },
+ "suhl": {
+  "GND": "4058526-8",
+  "Wikidata": "Q14891",
+  "GeoNames": "2824945"
+ },
+ "gaggenau": {
+  "GND": "4019077-8",
+  "Wikidata": "Q504451"
+ },
+ "bous-saar": {
+  "GND": "4088166-0",
+  "Wikidata": "Q630080"
+ }
+}

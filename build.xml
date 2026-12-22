@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project basedir="." name="bombers_baedeker_edition" default="html">
+    <!-- Erzeugt die HTML-Seiten. Vorher: shellscripts/fetch_data.sh und pyscripts/prepare.py -->
+    <property name="target" value="./html"/>
+    <macrodef name="seite">
+        <attribute name="in"/><attribute name="out"/><attribute name="style"/>
+        <sequential>
+            <xslt in="@{in}" out="${target}/@{out}" style="./xslt/@{style}" force="true">
+                <factory name="net.sf.saxon.TransformerFactoryImpl"/>
+                <classpath location="${basedir}/saxon/saxon9he.jar"/>
+            </xslt>
+        </sequential>
+    </macrodef>
+    <target name="html">
+        <delete><fileset dir="${target}" includes="*.html"/></delete>
+        <xslt style="./xslt/editions.xsl" basedir="./data/editions" destdir="${target}" includes="*.xml" extension=".html" force="true">
+            <factory name="net.sf.saxon.TransformerFactoryImpl"/>
+            <classpath location="${basedir}/saxon/saxon9he.jar"/>
+        </xslt>
+        <seite in="./data/indices/listplace.xml" out="orte.html" style="listplace.xsl"/>
+        <seite in="./data/indices/listplace.xml" out="index.html" style="index.xsl"/>
+        <seite in="./data/indices/listorg.xml" out="firmen.html" style="listorg.xsl"/>
+        <seite in="./data/indices/listplace.xml" out="ohne.tmp" style="seiten.xsl"/>
+        <delete file="${target}/ohne.tmp" failonerror="false"/>
+    </target>
+</project>

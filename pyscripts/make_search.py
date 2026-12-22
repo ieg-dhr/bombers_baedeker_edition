@@ -1,0 +1,66 @@
+"""Baut den Pagefind-Suchindex: ein Treffer je Eintrag und je Ortsbeschreibung.
+
+Pagefind liest HTML-Dateien. Deshalb entsteht für jeden Eintrag eine kleine
+Hilfsseite in data/suchseiten, die nur für den Index gebraucht wird.
+"""
+
+import json
+import shutil
+import subprocess
+import sys
+from html import escape
+from pathlib import Path
+
+from lxml import etree
+
+ROOT = Path(__file__).resolve().parent.parent
+T = "{http://www.tei-c.org/ns/1.0}"
+HILFE = ROOT / "data/suchseiten"
+
+
+def branche(b):
+    return b.replace("_", " ").replace("Textiles Rayon", "Textiles, Rayon")
+
+
+def firmen():
+    namen = {o.get("{http://www.w3.org/XML/1998/namespace}id"): o.findtext(f"{T}orgName[@type='main']")
+             for o in etree.parse(str(ROOT / "register/listorg.xml")).iter(T + "org")}
+    aus = {}
+    for f in etree.parse(str(ROOT / "data/indices/firmen.xml")).getroot():
+        for b in f:
+            aus.setdefault(b.get("eintrag"), []).append(namen[f.get("id")])
+    return aus
+
+
+def schreibe(nr, inhalt, meta, filter_):
+    felder = "".join(f'<i data-pagefind-meta="{k}[data-w]" data-w="{escape(w)}"></i>' for k, w in meta.items() if w)
+    felder += "".join(f'<i data-pagefind-filter="{k}[data-w]" data-w="{escape(w)}"></i>' for k, werte in filter_.items() for w in werte if w)
+    (HILFE / f"{nr}.html").write_text(f'<!doctype html><html lang="en"><body data-pagefind-body>{felder}<p>{escape(inhalt)}</p></body></html>', encoding="utf-8")
+
+
+def main():
+    orte = json.loads((ROOT / "data/json/orte.json").read_text(encoding="utf-8"))
+    zu_firma = firmen()
+    shutil.rmtree(HILFE, ignore_errors=True)
+    HILFE.mkdir(parents=True)
+    nr = 0
+    for o in orte:
+        if o["einleitung"]:
+            nr += 1
+            schreibe(nr, f"{o['name']}. {o['einleitung']}",
+                     {"title": o["name"], "ort": f"Ortsbeschreibung, Seite {o['seiten'][0]['n'].strip('[]')}", "ziel": f"ort-{o['id']}.html"},
+                     {"Region": [o["region"]]})
+        for e in o["eintraege"]:
+            nr += 1
+            p = f"({e['prio']})" if e["prio"] else ""
+            schreibe(nr, f"{e['name'].rstrip('.')}. {e['text']}",
+                     {"title": e["name"] if len(e["name"]) < 110 else e["name"][:90].rsplit(" ", 1)[0] + " …",
+                      "ort": f"{o['name']}, {branche(e['branche'])}, Seite {e['seite'].strip('[]')}", "prio": p, "ziel": f"ort-{o['id']}.html#{e['id']}"},
+                     {"Priorität": [p or "ohne Angabe"], "Branche": [branche(e["branche"])], "Region": [o["region"]], "Firma": zu_firma.get(e["id"], [])})
+    subprocess.run([sys.executable, "-m", "pagefind", "--site", str(HILFE), "--output-path", str(ROOT / "html/pagefind"), "--quiet"], check=True)
+    shutil.rmtree(HILFE)
+    print("Suchindex:", nr, "Datensätze")
+
+
+if __name__ == "__main__":
+    main()

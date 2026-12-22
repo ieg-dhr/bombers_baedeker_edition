@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0">
+  <teiHeader><fileDesc><titleStmt><title>Über die Edition</title></titleStmt><publicationStmt><p>DH Lab, CC BY-SA 4.0</p></publicationStmt><sourceDesc><p>born digital</p></sourceDesc></fileDesc></teiHeader>
+  <text><body>
+    <head>Über die Edition</head>
+    <p>Diese Website zeigt den Bomber’s Baedeker als Scan und als Text. Sie ist ein Prototyp, an dem Aufbau, Suche und Firmenregister erprobt werden.</p>
+    <div>
+      <head>Was von der Quelle stammt und was von der Edition</head>
+      <p>Der Text der Quelle steht in Schwarz. Was die Edition ergänzt, steht in <hi>Blau</hi>: umgerechnete Koordinaten, Berichtigungen, Firmenbezüge und Links zu Normdaten. Verantwortlich ist das DH Lab.</p>
+      <p>Grundlage ist die <ref target="https://doi.org/10.5281/zenodo.25518486">TEI-Edition, Version v2</ref>. Welche Schreibweisen dort vereinheitlicht wurden, steht im Header der TEI-Datei. Kolumnentitel und Kustoden des Drucks fehlen in der Transkription.</p>
+    </div>
+    <div>
+      <head>Prioritäten</head>
+      <p>Die Zahlen in Klammern vergibt die Quelle selbst. Ihr Vorwort erklärt sie so:</p>
+      <list>
+        <item>1+: Factories of outstanding importance in the German war effort.</item>
+        <item>1: Major plants in major industries.</item>
+        <item>2: Minor plants in major industries or major plants in minor industries.</item>
+        <item>3: Factories of relatively small importance in the German war effort.</item>
+        <item>-: Factories which are almost certainly of little importance, or on which the available information was not sufficient.</item>
+      </list>
+      <p>Die Priorität sagt nichts über Schäden: Betriebe wurden bewertet, als wären sie vollständig instand gesetzt.</p>
+    </div>
+    <div>
+      <head>Firmen</head>
+      <p>Für neun Firmen wurden alle Fundstellen gelesen und zugeordnet: als Standort, als Betrieb im Besitz der Firma oder als bloße Erwähnung. Maßgeblich ist, was die Quelle sagt. Gleichnamige Firmen sind getrennt gehalten. Alle Zuordnungen und Normdaten sind Vorschläge, bis das DH Lab sie bestätigt hat.</p>
+    </div>
+    <div>
+      <head>Was der Prototyp noch nicht enthält</head>
+      <list>
+        <item>Scans gibt es für 34 Seiten, darunter Kassel, Mainz, Schweinfurt und Stuttgart. Die übrigen Seiten verweisen auf die Universitätsbibliothek Mainz.</item>
+        <item>Vorwort, Register und die beiden Karten des Buchs fehlen.</item>
+        <item>Firmenname und Standort stehen in der TEI-Datei noch in einem Feld, etwa „Carl Zeiss Carl Zeiss Str.“</item>
+        <item>Einwohnerzahlen haben in der TEI-Datei einen Punkt, wo der Druck ein Komma setzt: 8.000 statt 8,000.</item>
+        <item>Die Oberfläche gibt es nur auf Deutsch.</item>
+      </list>
+    </div>
+    <div>
+      <head>Bilder, Karten und Technik</head>
+      <p>Die Scans stammen aus <ref target="https://gutenberg-capture.ub.uni-mainz.de/histbuch/content/titleinfo/452051">Gutenberg Capture</ref> der Universitätsbibliothek Mainz und sind gemeinfrei. Küsten und Flüsse kommen von <ref target="https://www.naturalearthdata.com/">Natural Earth</ref>, ebenfalls gemeinfrei.</p>
+      <p>Die Website baut auf <ref target="https://github.com/acdh-oeaw/dse-static-cookiecutter">dse-static</ref> des ACDH auf, die Suche auf <ref target="https://pagefind.app/">Pagefind</ref>. Sie lädt nichts von fremden Servern und setzt keine Cookies.</p>
+    </div>
+  </body></text>
+</TEI>

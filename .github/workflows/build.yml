@@ -1,0 +1,48 @@
+name: Edition bauen und veröffentlichen
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      tei_stand:
+        description: Tag, Branch oder Commit aus ieg-dhr/bombers_baedeker
+        default: v2
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      TEI_STAND: ${{ inputs.tei_stand || 'v2' }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.0
+      - name: Ant bereitstellen
+        run: command -v ant || (sudo apt-get update && sudo apt-get install -y ant)
+      - name: TEI-Datei holen
+        run: ./shellscripts/fetch_data.sh
+      - name: Website bauen
+        run: uv run --locked ./shellscripts/build.sh
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: html
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

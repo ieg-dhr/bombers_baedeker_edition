@@ -1,0 +1,86 @@
+// Volltextsuche mit Pagefind; jeder Eintrag des Handbuchs ist ein eigener Treffer
+const pagefind = await import("../pagefind/pagefind.js");
+await pagefind.options({ excerptLength: 34 });
+await pagefind.init();
+
+const GRUPPEN = ["Priorität", "Branche", "Firma", "Region"];
+const KLASSE = { "(1+)": "p1plus", "(1)": "p1", "(2)": "p2", "(3)": "p3", "(-)": "p0" };
+const RANG = ["(1+)", "(1)", "(2)", "(3)", "(-)", "ohne Angabe"];
+const feld = document.getElementById("q");
+const kasten = document.getElementById("filter");
+const liste = document.getElementById("treffer");
+const zahl = document.getElementById("trefferzahl");
+const mehr = document.getElementById("mehr");
+let ergebnisse = [], gezeigt = 0, lauf = 0;
+
+const adresse = new URLSearchParams(location.search);
+feld.value = adresse.get("q") ?? "";
+const alle = await pagefind.filters();
+for (const g of GRUPPEN) {
+  const werte = Object.entries(alle[g] ?? {});
+  werte.sort(g === "Priorität" ? (a, b) => RANG.indexOf(a[0]) - RANG.indexOf(b[0]) : (a, b) => a[0].localeCompare(b[0], "de"));
+  const d = document.createElement("details");
+  const vorwahl = adresse.getAll(g);
+  d.open = g === "Priorität" || g === "Branche" || vorwahl.length > 0;
+  d.innerHTML = `<summary>${g}</summary><div class="rolle"></div>`;
+  for (const [w] of werte) {
+    const l = document.createElement("label");
+    l.innerHTML = '<input type="checkbox"> <span></span> <span class="anzahl"></span>';
+    Object.assign(l.firstChild, { name: g, value: w, checked: vorwahl.includes(w) });
+    l.children[1].textContent = w;
+    d.lastChild.append(l);
+  }
+  kasten.append(d);
+}
+
+const zeigen = async () => {
+  const dieser = lauf;
+  const teil = await Promise.all(ergebnisse.slice(gezeigt, gezeigt + 20).map((r) => r.data()));
+  if (dieser !== lauf) return;
+  for (const t of teil) {
+    const li = document.createElement("li");
+    li.innerHTML = '<p class="kopf"><a lang="en"></a></p><p class="ort-zeile"></p><p class="auszug" lang="en"></p>';
+    const a = li.querySelector("a");
+    a.href = t.meta.ziel;
+    a.textContent = t.meta.title;
+    if (t.meta.prio) li.querySelector(".kopf").insertAdjacentHTML("beforeend", `<span class="prio ${KLASSE[t.meta.prio]}">${t.meta.prio}</span>`);
+    li.querySelector(".ort-zeile").textContent = t.meta.ort;
+    li.querySelector(".auszug").innerHTML = t.excerpt;
+    liste.append(li);
+  }
+  gezeigt += teil.length;
+  mehr.hidden = gezeigt >= ergebnisse.length;
+};
+
+const suchen = async () => {
+  const dieser = ++lauf;
+  const wort = feld.value.trim();
+  const filter = {}, neu = new URLSearchParams();
+  if (wort) neu.set("q", wort);
+  for (const i of kasten.querySelectorAll("input:checked")) {
+    ((filter[i.name] ??= { any: [] }).any).push(i.value);
+    neu.append(i.name, i.value);
+  }
+  history.replaceState(null, "", neu.size ? `?${neu}` : location.pathname);
+  const leer = !wort && !Object.keys(filter).length;
+  const antwort = leer ? null : await pagefind.search(wort || null, { filters: filter });
+  if (dieser !== lauf) return;
+  liste.replaceChildren();
+  ergebnisse = antwort?.results ?? [];
+  gezeigt = 0;
+  mehr.hidden = true;
+  for (const i of kasten.querySelectorAll("input")) {
+    i.parentNode.lastChild.textContent = (antwort ? antwort.filters : alle)[i.name]?.[i.value] ?? 0;
+  }
+  zahl.textContent = leer ? "" : ergebnisse.length === 0 ? "Keine Treffer. Weniger Filter oder ein englischer Begriff helfen oft weiter."
+    : `${ergebnisse.length.toLocaleString("de")} Treffer`;
+  await zeigen();
+};
+
+let pause;
+feld.addEventListener("input", () => { clearTimeout(pause); pause = setTimeout(suchen, 220); });
+kasten.addEventListener("change", suchen);
+document.getElementById("suchform").addEventListener("submit", (e) => { e.preventDefault(); suchen(); });
+mehr.addEventListener("click", zeigen);
+await suchen();
+document.body.dataset.bereit = "";
