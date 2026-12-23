@@ -23,8 +23,8 @@
   <t id="andere-sprache"><de>English</de><en>Deutsch</en></t>
   <t id="andere-sprache-titel"><de>This page in English</de><en>Diese Seite auf Deutsch</en></t>
   <t id="fuss-status">
-    <de>Prototyp des DH Lab am Leibniz-Institut für Europäische Geschichte, Dezember 2026. Firmenzuordnungen und Normdaten sind Vorschläge und noch nicht bestätigt.</de>
-    <en>Prototype by the DH Lab at the Leibniz Institute of European History, December 2026. Company attributions and authority data are suggestions and have not been confirmed yet.</en>
+    <de>Prototyp des DH Lab am <a href="https://www.ieg-mainz.de/">Leibniz-Institut für Europäische Geschichte</a>, Dezember 2026. Firmenzuordnungen und Normdaten sind Vorschläge und noch nicht bestätigt.</de>
+    <en>Prototype by the DH Lab at the <a href="https://www.ieg-mainz.de/en/">Leibniz Institute of European History</a>, December 2026. Company attributions and authority data are suggestions and have not been confirmed yet.</en>
   </t>
   <t id="fuss-rechte">
     <de>Text: <w n="1"/>, CC BY-SA 4.0. Maßgebliche Vorlage und Scans: <a href="https://gutenberg-capture.ub.uni-mainz.de/histbuch/content/titleinfo/452051">Universitätsbibliothek Mainz</a>, gemeinfrei. Aufgebaut auf <a href="https://github.com/acdh-oeaw/dse-static-cookiecutter">dse-static</a>.</de>
