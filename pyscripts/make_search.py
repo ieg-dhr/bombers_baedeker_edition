@@ -1,9 +1,11 @@
-"""Baut den Pagefind-Suchindex: ein Treffer je Eintrag und je Ortsbeschreibung.
+"""Baut den Pagefind-Suchindex: ein Treffer je Eintrag, je Ortsbeschreibung und je Absatz des Vorworts.
 
 Pagefind liest HTML-Dateien. Deshalb entsteht für jeden Eintrag eine kleine
 Hilfsseite in data/suchseiten, die nur für den Index gebraucht wird. Beide
 Sprachfassungen nutzen denselben Index: Er enthält den englischen Text der Quelle,
-die Beschriftung setzt html/js/suche.mjs aus register/texte.xml zusammen.
+die Beschriftung setzt html/js/suche.mjs aus register/texte.xml zusammen. Die heutigen
+Ortsnamen stehen nicht im Index, weil sie nicht zur Quelle gehören: suche.mjs schlägt sie
+in html/daten/heute.json nach und zeigt sie getrennt von den Treffern.
 """
 
 import json
@@ -60,6 +62,15 @@ def main():
                      {"title": e["name"] if len(e["name"]) < 110 else e["name"][:90].rsplit(" ", 1)[0] + " …",
                       "ort": o["name"], "branche": branche(e["branche"]) if e["branche"] else "", "seite": e["seite"].strip("[]"), "prio": p, "ziel": f"ort-{o['id']}.html#{e['id']}"},
                      {"Priorität": [p or "ohne Angabe"], "Branche": [branche(e["branche"])], "Region": [o["region"]], "Firma": zu_firma.get(e["id"], [])})
+    seite = ""
+    for d in etree.parse(str(ROOT / "data/anhang/vorwort.xml")).iter(f"{T}pb", f"{T}div"):
+        if d.tag == f"{T}pb":
+            seite = d.get("n").strip("[]")
+        elif (kennung := d.get("{http://www.w3.org/XML/1998/namespace}id")):
+            pb = d.find(f".//{T}pb")  # der erste Absatz beginnt mit dem Seitenumbruch
+            nr += 1
+            schreibe(nr, " ".join("".join(d.itertext()).split()),
+                     {"title": "Preface", "art": "vorwort", "seite": pb.get("n").strip("[]") if pb is not None and not seite.startswith("i") else seite, "ziel": f"vorwort.html#{kennung}"}, {})
     subprocess.run([sys.executable, "-m", "pagefind", "--site", str(HILFE), "--output-path", str(ROOT / "html/pagefind"), "--quiet"], check=True)
     shutil.rmtree(HILFE)
     print("Suchindex:", nr, "Datensätze")

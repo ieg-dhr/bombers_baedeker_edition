@@ -1,0 +1,12 @@
+# Leaflet, OpenSeadragon (html/vendor) und Saxon (saxon) liegen als Dateien im Repository.
+# Dependabot sieht sie nicht, sie müssen von Hand geprüft werden, siehe README.
+version: 2
+updates:
+  - package-ecosystem: uv
+    directory: /
+    schedule:
+      interval: monthly
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly

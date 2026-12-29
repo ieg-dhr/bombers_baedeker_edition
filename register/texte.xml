@@ -8,6 +8,7 @@
 <texte>
   <!-- Rahmen -->
   <t id="beschreibung"><de>Online-Edition des britischen Zielhandbuchs von 1944</de><en>Digital edition of the British target handbook of 1944</en></t>
+  <t id="tei-beschreibung"><de>Vollständiger Text des Handbuchs in TEI-XML, am Digitalisat der Universitätsbibliothek Mainz geprüft</de><en>Complete text of the handbook in TEI XML, checked against the digital facsimile of Mainz University Library</en></t>
   <t id="zum-inhalt"><de>Zum Inhalt</de><en>Skip to content</en></t>
   <t id="karte-ueberspringen"><de>Karte überspringen</de><en>Skip the map</en></t>
   <t id="hauptmenue"><de>Hauptmenü</de><en>Main menu</en></t>
@@ -51,6 +52,7 @@
   <t id="bei-der-ub"><de>bei der UB Mainz</de><en>at Mainz University Library</en></t>
   <t id="karte-bei-der-ub"><de>Karte bei der UB Mainz</de><en>Map at Mainz University Library</en></t>
   <t id="scan-gross"><de>Scan vergrößert</de><en>Enlarged scan</en></t>
+  <t id="scan-bedienung"><de>Scan. Verschieben mit den Pfeiltasten, vergrößern und verkleinern mit Plus und Minus</de><en>Scan. Move with the arrow keys, zoom with plus and minus</en></t>
   <t id="schliessen" js="karte druckkarten"><de>Schließen</de><en>Close</en></t>
   <t id="groesser" js="karte druckkarten"><de>Vergrößern</de><en>Zoom in</en></t>
   <t id="kleiner" js="karte druckkarten"><de>Verkleinern</de><en>Zoom out</en></t>
@@ -58,19 +60,19 @@
   <t id="branche" js="suche"><de>Branche</de><en>Industry</en></t>
   <t id="ohne-angabe" js="karte suche"><de>ohne Angabe</de><en>not stated</en></t>
 
-  <!-- Zitierhinweise: {1} Titel, {2} Seiten, {3} Textstand, dahinter folgen Adresse und Abrufdatum -->
+  <!-- Zitierhinweise: {1} Titel, {2} Seiten, {3} Textstand, dahinter folgen DOI der TEI-Edition, Adresse und Abrufdatum -->
   <t id="zitieren" js="zitat"><de>Zitieren</de><en>Cite</en></t>
   <t id="zitat-ort" js="zitat">
-    <de>{1}, in: The Bomber's Baedeker. Guide to the Economic Importance of German Towns and Cities, 2. Ausgabe, London 1944, {2}. Online-Edition, hg. vom DH Lab am Leibniz-Institut für Europäische Geschichte (IEG), Mainz 2026, Textstand {3}, </de>
-    <en>{1}, in: The Bomber's Baedeker. Guide to the Economic Importance of German Towns and Cities, 2nd edition, London 1944, {2}. Digital edition, ed. by the DH Lab at the Leibniz Institute of European History (IEG), Mainz 2026, text version {3}, </en>
+    <de>{1}, in: The Bomber's Baedeker. Guide to the Economic Importance of German Towns and Cities, 2. Ausgabe, London 1944, {2}. Online-Edition, hg. vom DH Lab am Leibniz-Institut für Europäische Geschichte (IEG), Mainz 2026, Textstand {3}: </de>
+    <en>{1}, in: The Bomber's Baedeker. Guide to the Economic Importance of German Towns and Cities, 2nd edition, London 1944, {2}. Digital edition, ed. by the DH Lab at the Leibniz Institute of European History (IEG), Mainz 2026, text version {3}: </en>
   </t>
   <t id="zitat-firma">
-    <de>{1}, Firmenseite, in: The Bomber's Baedeker. Guide to the Economic Importance of German Towns and Cities (2. Ausgabe, London 1944). Online-Edition, hg. vom DH Lab am Leibniz-Institut für Europäische Geschichte (IEG), Mainz 2026, Textstand {3}, </de>
-    <en>{1}, company page, in: The Bomber's Baedeker. Guide to the Economic Importance of German Towns and Cities (2nd edition, London 1944). Digital edition, ed. by the DH Lab at the Leibniz Institute of European History (IEG), Mainz 2026, text version {3}, </en>
+    <de>{1}, Firmenseite, in: The Bomber's Baedeker. Guide to the Economic Importance of German Towns and Cities (2. Ausgabe, London 1944). Online-Edition, hg. vom DH Lab am Leibniz-Institut für Europäische Geschichte (IEG), Mainz 2026, Textstand {3}: </de>
+    <en>{1}, company page, in: The Bomber's Baedeker. Guide to the Economic Importance of German Towns and Cities (2nd edition, London 1944). Digital edition, ed. by the DH Lab at the Leibniz Institute of European History (IEG), Mainz 2026, text version {3}: </en>
   </t>
   <t id="zitat-edition">
-    <de>The Bomber's Baedeker. Guide to the Economic Importance of German Towns and Cities, 2. Ausgabe, London 1944. Online-Edition, hg. vom DH Lab am Leibniz-Institut für Europäische Geschichte (IEG), Mainz 2026, Textstand {3}, </de>
-    <en>The Bomber's Baedeker. Guide to the Economic Importance of German Towns and Cities, 2nd edition, London 1944. Digital edition, ed. by the DH Lab at the Leibniz Institute of European History (IEG), Mainz 2026, text version {3}, </en>
+    <de>The Bomber's Baedeker. Guide to the Economic Importance of German Towns and Cities, 2. Ausgabe, London 1944. Online-Edition, hg. vom DH Lab am Leibniz-Institut für Europäische Geschichte (IEG), Mainz 2026, Textstand {3}: </de>
+    <en>The Bomber's Baedeker. Guide to the Economic Importance of German Towns and Cities, 2nd edition, London 1944. Digital edition, ed. by the DH Lab at the Leibniz Institute of European History (IEG), Mainz 2026, text version {3}: </en>
   </t>
   <t id="zitat-titel"><de>„{1}“</de><en>“{1}”</en></t>
   <t id="zitat-eintrag" js="zitat"><de>„{1}“ ({2})</de><en>“{1}” ({2})</en></t>
@@ -95,6 +97,7 @@
   <t id="suchen"><de>Suchen</de><en>Search</en></t>
   <t id="suchbeispiel"><de>z. B. ball bearings, Zeiss, Kassel</de><en>e.g. ball bearings, Zeiss, Kassel</en></t>
   <t id="start-karte"><de>Karte aller verzeichneten Orte mit Entfernungsringen um London</de><en>Map of all listed places with distance rings around London</en></t>
+  <t id="zielkarte-oeffnen"><de>Zielkarte öffnen</de><en>Open the target map</en></t>
   <t id="start-punkt"><de>{1}: {2}, {3} miles</de><en>{1}: {2}, {3} miles</en></t>
   <t id="start-legende">
     <de>Blick aus London: Jeder Ring steht für 100 Meilen. Größere Punkte haben mehr Einträge, dunklere die höchste Priorität. <a href="london.html">Mehr zu dieser Karte</a></de>
@@ -118,6 +121,10 @@
 
   <!-- Orte -->
   <t id="orte-text"><de>{1} Orte in der Reihenfolge des Buchs. Ortsnamen und Regionen stehen so da wie in der Quelle.</de><en>{1} places in the order of the book. Names of places and regions are given as in the source.</en></t>
+  <t id="orte-heute"><de>Heißt ein Ort heute anders oder wird er anders geschrieben, steht der heutige Name als Ergänzung der Edition <span class="zusatz">[blau in eckigen Klammern]</span> dahinter. Der Filter findet beide Namen.</de><en>Where a place has a different name or spelling today, the present-day name follows as an addition by the edition <span class="zusatz">[in blue and square brackets]</span>. The filter finds both names.</en></t>
+  <t id="orte-beschreibung"><de>Alle {1} Orte des Bomber's Baedeker (1944) mit Region, Zahl der Einträge und höchster Priorität, auch nach heutigen Namen zu finden</de><en>All {1} places in The Bomber's Baedeker (1944) with region, number of entries and highest priority; present-day names can be searched as well</en></t>
+  <t id="heutiger-name"><de>Heutiger Name</de><en>Present-day name</en></t>
+  <t id="heutiger-name-titel"><de>Heutiger Name, ergänzt vom DH Lab</de><en>Present-day name, supplied by the DH Lab</en></t>
   <t id="orte-filter"><de>Liste eingrenzen</de><en>Narrow the list</en></t>
   <t id="orte-beispiel"><de>Ort oder Region</de><en>Place or region</en></t>
   <t id="hoechste-prio"><de>Höchste Priorität</de><en>Highest priority</en></t>
@@ -129,6 +136,8 @@
   <t id="ort-beschreibung"><de>{1} im Bomber's Baedeker (1944): Scan und Transkription</de><en>{1} in The Bomber's Baedeker (1944): scan and transcription</en></t>
   <t id="ort-druckkarten"><de>Auf den Karten von 1944:</de><en>On the maps from 1944:</en></t>
   <t id="ort-lage"><de>Lage von {1}</de><en>Location of {1}</en></t>
+  <t id="tei-ort"><de>TEI dieses Ortes</de><en>TEI of this place</en></t>
+  <t id="tei-seite"><de>TEI dieser Seite</de><en>TEI of this page</en></t>
   <t id="scans-aus" js="scan"><de>Scans ausblenden</de><en>Hide scans</en></t>
   <t id="scans-ein" js="scan"><de>Scans einblenden</de><en>Show scans</en></t>
   <t id="legende-schwarz"><de>Schwarz: Text der Quelle.</de><en>Black: text of the source.</en></t>
@@ -160,6 +169,7 @@
 
   <!-- Firmen -->
   <t id="firmen-text"><de>Neun Firmen als Probe für ein Firmenregister. Jeder Fund wurde einzeln gelesen und einer von drei Gruppen zugeordnet.</de><en>Nine companies as a trial for a company index. Each occurrence was read individually and assigned to one of three groups.</en></t>
+  <t id="firmen-beschreibung"><de>Neun Firmen quer durch alle Orte des Bomber's Baedeker (1944): Standorte, Besitz und Erwähnungen auf Karten</de><en>Nine companies across all places in The Bomber's Baedeker (1944): sites, ownership and mentions on maps</en></t>
   <t id="firmen-standorte"><de>{1} Einträge als Standort an {2} Orten</de><en>{1} entries for its own sites, in {2} places</en></t>
   <t id="firmen-eigentum"><de>, {1} weitere laut Quelle im Besitz der Firma</de><en>, {1} more owned by the company according to the source</en></t>
   <t id="firmen-erwaehnung"><de>, {1} Erwähnungen in anderen Einträgen</de><en>, {1} mentions in other entries</en></t>
@@ -182,6 +192,9 @@
 
   <!-- Zielkarte -->
   <t id="karte-filtern"><de>Karte filtern</de><en>Filter the map</en></t>
+  <t id="karte-beschreibung"><de>Interaktive Karte der Ziele im Bomber's Baedeker (1944), nach Priorität und Branche zu filtern</de><en>Interactive map of the targets in The Bomber's Baedeker (1944), filtered by priority and industry</en></t>
+  <t id="karte-bereich"><de>Karte der Orte. Dieselben Orte stehen als Liste unter den Filtern.</de><en>Map of the places. The same places are listed below the filters.</en></t>
+  <t id="karte-liste"><de>Orte dieser Auswahl als Liste</de><en>Places in this selection as a list</en></t>
   <t id="stufe-1plus"><de>herausragend wichtig</de><en>of outstanding importance</en></t>
   <t id="stufe-1"><de>großes Werk einer Hauptindustrie</de><en>major plant in a major industry</en></t>
   <t id="stufe-2"><de>kleineres Werk einer Haupt- oder großes einer Nebenindustrie</de><en>minor plant in a major industry or major plant in a minor one</en></t>
@@ -208,6 +221,7 @@
     <en>For every place the handbook gives the distance from London. The figures are straight-line distances in miles, and they are remarkably accurate: {1} of {2} differ from the calculation by five miles at most.</en>
   </t>
   <t id="london-karte"><de>Orte in ihrer Entfernung von London, Abweichungen hervorgehoben</de><en>Places by distance from London, discrepancies highlighted</en></t>
+  <t id="london-beschreibung"><de>Wie genau sind die Entfernungen von London im Bomber's Baedeker (1944)? Gedruckte und berechnete Meilen im Vergleich</de><en>How accurate are the distances from London in The Bomber's Baedeker (1944)? Printed and calculated miles compared</en></t>
   <t id="london-punkt"><de>{1}: gedruckt {2}, berechnet {3}</de><en>{1}: printed {2}, calculated {3}</en></t>
   <t id="london-legende">
     <de>Mittabstandstreue Karte mit London im Mittelpunkt, jeder Ring steht für 100 Meilen. Hervorgehoben sind Orte, bei denen Druck und Berechnung um mehr als 15 Meilen auseinanderliegen.</de>
@@ -229,6 +243,7 @@
   <!-- Karten von 1944 -->
   <t id="druckkarten-beschreibung"><de>Die beiden Karten des Bomber's Baedeker, mit den Ortsseiten verknüpft</de><en>The two maps of The Bomber's Baedeker, linked to the place pages</en></t>
   <t id="druckkarten-form"><de>Karte wählen und Ort suchen</de><en>Choose a map and find a place</en></t>
+  <t id="druckkarten-bereich"><de>Karte von 1944. Einzelne Orte lassen sich über das Suchfeld ansteuern.</de><en>Map from 1944. Individual places can be reached with the search field.</en></t>
   <t id="druckkarten-text"><de>Beide Karten lagen dem Handbuch bei.</de><en>Both maps came with the handbook.</en></t>
   <t id="karte-wort"><de>Karte</de><en>Map</en></t>
   <t id="druckkarten-suche"><de>Ort auf der Karte suchen</de><en>Find a place on the map</en></t>
@@ -248,8 +263,8 @@
   <!-- Weitere Seiten -->
   <t id="weitere"><de>Weitere Seiten</de><en>Other pages</en></t>
   <t id="weitere-text">
-    <de>Titelei, Vorwort, Register und Einband des Handbuchs gehören zu keinem Ort. Hier stehen sie als Scan, die Transkription enthält die <w n="1"/>.</de>
-    <en>Front matter, preface, index and binding of the handbook do not belong to any place. They are shown here as scans; the transcription is in the <w n="1"/>.</en>
+    <de>Titelei, Vorwort, Register und Einband des Handbuchs gehören zu keinem Ort. Hier stehen sie als Scan. Vorwort und Register gibt es auch als Text, die vollständige Transkription enthält die <w n="1"/>.</de>
+    <en>Front matter, preface, index and binding of the handbook do not belong to any place. They are shown here as scans. Preface and index are also available as text; the complete transcription is in the <w n="1"/>.</en>
   </t>
   <t id="tei-edition"><de>TEI-Edition</de><en>TEI edition</en></t>
   <t id="teil"><de>{1}, Teil {2}</de><en>{1}, part {2}</en></t>
@@ -259,6 +274,14 @@
   <t id="art-Titelei"><de>Titelei</de><en>Front matter</en></t>
   <t id="art-Einband"><de>Einband</de><en>Binding</en></t>
   <t id="weitere-karten"><de>Zum Vergrößern und mit Verweisen auf die Orte:</de><en>To enlarge them and follow links to the places:</en></t>
+  <t id="weitere-als-text"><de>Mit Transkription:</de><en>With transcription:</en></t>
+  <t id="weitere-beschreibung"><de>Titelei, Vorwort, Kartenblätter, Register und Einband des Bomber's Baedeker (1944) als Scan</de><en>Front matter, preface, map sheets, index and binding of The Bomber's Baedeker (1944) as scans</en></t>
+  <t id="vorwort-titel"><de>Vorwort</de><en>Preface</en></t>
+  <t id="vorwort-beschreibung"><de>Titelblätter und Vorwort des Bomber's Baedeker (1944): Scan und Transkription</de><en>Title pages and preface of The Bomber's Baedeker (1944): scan and transcription</en></t>
+  <t id="vorwort-text"><de>Die Titelblätter beider Teile und das Vorwort, in dem die Verfasser Aufbau und Prioritäten erklären. [xxx] steht für Text, der verloren ist, weil eine Ecke des Blattes fehlt.</de><en>The title pages of both parts and the preface, in which the authors explain structure and priorities. [xxx] marks text that is lost because a corner of the leaf is missing.</en></t>
+  <t id="register-titel"><de>Register</de><en>Index</en></t>
+  <t id="register-beschreibung"><de>Die beiden Register des Bomber's Baedeker (1944): Städte, Vororte und kleinere Orte, mit den Ortsseiten verknüpft</de><en>The two indexes of The Bomber's Baedeker (1944): towns, suburbs and smaller localities, linked to the place pages</en></t>
+  <t id="register-text"><de>Index A verzeichnet die Städte, Index B Vororte und kleinere Orte. Die Seitenzahlen sind mit den Ortsseiten verknüpft, die Links sind Zutat der Edition. Ohne Link bleiben Zahlen, bei denen nicht eindeutig ist, zu welchem Ort der Seite sie gehören.</de><en>Index A lists the towns, Index B suburbs and smaller localities. The page numbers are linked to the place pages; the links are an addition by the edition. Numbers have no link where it is unclear which place on the page they belong to.</en></t>
 
   <!-- Suche -->
   <t id="suchbegriff"><de>Suchbegriff</de><en>Search term</en></t>
@@ -268,6 +291,14 @@
     <en>Use quotation marks for an exact phrase: <code>"ball bearing"</code>. Without a search term, the filters show all matching entries.</en>
   </t>
   <t id="mehr-treffer"><de>Weitere Treffer zeigen</de><en>Show more results</en></t>
+  <t id="trefferliste"><de>Treffer</de><en>Results</en></t>
+  <t id="filter-hilfe"><de>Filter und Suchhilfe</de><en>Filters and search tips</en></t>
+  <t id="suche-beschreibung"><de>Volltextsuche in allen Einträgen und Ortsbeschreibungen des Bomber's Baedeker (1944)</de><en>Full-text search in all entries and place descriptions of The Bomber's Baedeker (1944)</en></t>
+  <t id="ueber-beschreibung"><de>Was im Bomber's Baedeker online von der Quelle stammt und was die Edition ergänzt</de><en>What comes from the source and what the edition adds in The Bomber's Baedeker online</en></t>
+  <t id="heute-treffer" js="suche"><de>Heutiger Name, Ergänzung der Edition:</de><en>Present-day name, added by the edition:</en></t>
+  <t id="heute-quelle" js="suche"><de>In der Quelle:</de><en>In the source:</en></t>
+  <t id="heute-suchen" js="suche"><de>Im Text nach „{1}“ suchen</de><en>Search the text for “{1}”</en></t>
+  <t id="vorwort-treffer" js="suche"><de>Vorwort</de><en>Preface</en></t>
   <t id="firma" js="suche"><de>Firma</de><en>Company</en></t>
   <t id="filter-region" js="suche"><de>Region</de><en>Region</en></t>
   <t id="ortsbeschreibung" js="suche"><de>Ortsbeschreibung</de><en>Description of the place</en></t>

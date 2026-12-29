@@ -1,37 +1,25 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform" xmlns:tei="http://www.tei-c.org/ns/1.0"
-    xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:bb="urn:bombers-baedeker" exclude-result-prefixes="#all" version="3.0" expand-text="yes">
-    <!-- Ortsseite: je Druckseite eine Zeile aus Scan und Transkription.
-         Der Baum wird dafür an jedem tei:pb geteilt (Modus "teil"): Ausgegeben wird nur,
-         was Text zwischen $von und $bis enthält. Schwarz ist die Quelle, blau die Edition. -->
-    <xsl:import href="partials/rahmen.xsl"/>
-
-    <xsl:function name="bb:drin" as="xs:boolean">
-        <xsl:param name="k" as="node()"/>
-        <xsl:param name="von" as="node()"/>
-        <xsl:param name="bis" as="node()?"/>
-        <xsl:sequence select="exists($k/descendant-or-self::text()[normalize-space()][. &gt;&gt; $von and (empty($bis) or . &lt;&lt; $bis)])"/>
-    </xsl:function>
-    <xsl:function name="bb:beginnt" as="xs:boolean">
-        <xsl:param name="k" as="node()"/>
-        <xsl:param name="von" as="node()"/>
-        <xsl:sequence select="empty($k/descendant::text()[normalize-space()][. &lt;&lt; $von])"/>
-    </xsl:function>
+    xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:map="http://www.w3.org/2005/xpath-functions/map" xmlns:bb="urn:bombers-baedeker" exclude-result-prefixes="#all" version="3.0" expand-text="yes">
+    <!-- Ortsseite. Die Teilung in Druckseiten steht in partials/druckseite.xsl -->
+    <xsl:import href="partials/druckseite.xsl"/>
 
     <xsl:template match="/">
         <xsl:variable name="ort" select="//tei:body/tei:list/tei:item"/>
         <xsl:variable name="platz" select="key('ort', $ort/@xml:id, $orte)"/>
         <xsl:variable name="name" select="string($platz/tei:placeName)"/>
+        <xsl:variable name="wikidata" select="($platz/tei:note[@type = 'heute-wikidata'], $platz/tei:idno[@type = 'Wikidata'])[1]/string()"/>
+        <xsl:variable name="tei" select="$wurzel || 'tei/' || $ort/@xml:id || '.xml'"/>
         <xsl:variable name="umbrueche" select="$ort//tei:pb"/>
         <xsl:variable name="von" select="bb:seitenzahl($umbrueche[1]/@n)"/>
         <xsl:variable name="bis" select="bb:seitenzahl($umbrueche[last()]/@n)"/>
         <xsl:call-template name="seite">
             <xsl:with-param name="datei" select="$ort/@xml:id || '.html'"/>
-            <xsl:with-param name="titel" select="$name"/>
+            <xsl:with-param name="titel" select="bb:name($platz)"/>
             <xsl:with-param name="aktiv" select="'orte'"/>
             <xsl:with-param name="klasse" select="'ort'"/>
-            <xsl:with-param name="beschreibung" select="bb:t('ort-beschreibung', $name)"/>
-            <xsl:with-param name="skripte" select="('vendor/openseadragon-6.1.1/openseadragon.min.js', 'js/scan.js', 'js/zitat.js')"/>
+            <xsl:with-param name="beschreibung" select="bb:t('ort-beschreibung', bb:name($platz))"/>
+            <xsl:with-param name="skripte" select="('js/scan.js', 'js/zitat.js')"/>
             <!-- Angaben für Zotero und andere Literaturverwaltungen: Der Ort ist ein Abschnitt des Buchs von 1944 -->
             <xsl:with-param name="meta">
                 <meta name="citation_title" content="{$name}"/>
@@ -42,7 +30,22 @@
                 <meta name="citation_lastpage" content="{$bis}"/>
                 <meta name="citation_language" content="en"/>
                 <meta name="citation_public_url" content="{bb:adresse($ort/@xml:id || '.html')}"/>
+                <link rel="alternate" type="application/tei+xml" href="{$tei}"/>
             </xsl:with-param>
+            <xsl:with-param name="daten" select="map{
+                '@context': 'https://schema.org', '@type': 'Chapter', '@id': bb:adresse($ort/@xml:id || '.html'), 'url': bb:adresse($ort/@xml:id || '.html'),
+                'name': $name, 'inLanguage': 'en', 'pagination': if ($von = $bis) then $von else $von || '–' || $bis,
+                'isPartOf': map{'@type': 'Book', '@id': $website || '#buch', 'name': $buchtitel, 'datePublished': '1944'},
+                'isBasedOn': $tei-link, 'license': $lizenz, 'publisher': $ieg,
+                'encoding': map{'@type': 'MediaObject', 'encodingFormat': 'application/tei+xml', 'contentUrl': $website || 'tei/' || $ort/@xml:id || '.xml'},
+                'about': map:merge((
+                    map{'@type': 'Place', 'name': $name},
+                    if (bb:heute($platz)) then map{'alternateName': bb:heute($platz)} else (),
+                    if ($wikidata) then map{'sameAs': 'https://www.wikidata.org/entity/' || $wikidata} else (),
+                    (: Bei falschen Koordinaten im Druck keine Lage angeben :)
+                    if ($platz/tei:location and not($ort/tei:placeName/tei:note[@type = 'editorial'])) then map{'geo': map{'@type': 'GeoCoordinates',
+                        'latitude': number(tokenize($platz/tei:location/tei:geo, ' ')[1]), 'longitude': number(tokenize($platz/tei:location/tei:geo, ' ')[2])}} else ()))
+                }"/>
             <xsl:with-param name="inhalt">
                 <div class="ortstitel">
                     <div>
@@ -70,35 +73,12 @@
                     </xsl:if>
                 </div>
                 <div class="werkzeuge">
-                    <xsl:if test="$umbrueche[key('scan', replace(@facs, '.*/', ''), $scans)]"><button type="button" id="scans-schalter" aria-pressed="false">{bb:t('scans-aus')}</button></xsl:if>
+                    <xsl:if test="$umbrueche[key('scan', replace(@facs, '.*/', ''), $scans)]"><button type="button" id="scans-schalter">{bb:t('scans-aus')}</button></xsl:if>
                     <p class="legende"><span class="quelle">{bb:t('legende-schwarz')}</span><xsl:text> </xsl:text><span class="zusatz">{bb:t('legende-blau')}</span></p>
                     <a href="#zitieren">{bb:t('zitieren')}</a>
+                    <a href="{$tei}" type="application/tei+xml">{bb:t('tei-ort')}</a>
                 </div>
-                <xsl:for-each select="$umbrueche">
-                    <xsl:variable name="i" select="position()"/>
-                    <xsl:variable name="bild" select="replace(@facs, '.*/', '')"/>
-                    <section class="druckseite{if (key('scan', $bild, $scans)) then '' else ' leer'}" id="s-{replace(@n, '[^0-9A-Za-z]', '')}">
-                        <div class="scan">
-                            <p class="seitenzahl">{bb:t('seite', bb:seitenzahl(@n))} <a href="{@facs}">{bb:t('bei-der-ub')}</a></p>
-                            <xsl:choose>
-                                <xsl:when test="key('scan', $bild, $scans)">
-                                    <a class="bild" href="{$wurzel}scans/zoom/{$bild}.webp" data-scan="{$wurzel}scans/zoom/{$bild}.webp">
-                                        <img src="{$wurzel}scans/{$bild}.webp" width="{key('scan', $bild, $scans)/@b}" height="{key('scan', $bild, $scans)/@h}" loading="lazy" alt="{bb:t('scan-der-seite', bb:seitenzahl(@n))}"/>
-                                    </a>
-                                </xsl:when>
-                                <xsl:otherwise>
-                                    <p class="fehlt">{bb:t('scan-fehlt')}</p>
-                                </xsl:otherwise>
-                            </xsl:choose>
-                        </div>
-                        <div class="text" lang="en">
-                            <xsl:apply-templates select="$ort" mode="teil">
-                                <xsl:with-param name="von" select="." tunnel="yes"/>
-                                <xsl:with-param name="bis" select="$umbrueche[$i + 1]" tunnel="yes"/>
-                            </xsl:apply-templates>
-                        </div>
-                    </section>
-                </xsl:for-each>
+                <xsl:call-template name="druckseiten"><xsl:with-param name="umbrueche" select="$umbrueche"/><xsl:with-param name="inhalt" select="$ort"/></xsl:call-template>
                 <section class="zitat" id="zitieren">
                     <h2>{bb:t('zitieren')}</h2>
                     <xsl:call-template name="zitat">
@@ -114,7 +94,7 @@
                     <xsl:if test="$v"><a rel="prev" href="{$v/@xml:id}.html">{bb:t('ort-zurueck', $v/tei:placeName)}</a></xsl:if>
                     <xsl:if test="$n"><a rel="next" href="{$n/@xml:id}.html">{bb:t('ort-weiter', $n/tei:placeName)}</a></xsl:if>
                 </nav>
-                <dialog id="lupe" aria-label="{bb:t('scan-gross')}"><form method="dialog"><button>{bb:t('schliessen')}</button></form><div id="lupe-bild"/></dialog>
+                <xsl:call-template name="lupe"/>
             </xsl:with-param>
         </xsl:call-template>
     </xsl:template>
@@ -125,6 +105,10 @@
         <xsl:variable name="k" select="$ort/tei:placeName/tei:choice"/>
         <xsl:variable name="n" select="$platz/tei:note"/>
         <dl class="steckbrief">
+            <xsl:if test="bb:heute($platz)">
+                <xsl:variable name="q" select="$platz/tei:note[@type = 'heute-wikidata']"/>
+                <div class="zusatz"><dt>{bb:t('heutiger-name')}</dt><dd>[{bb:heute($platz)}]<xsl:if test="$q"><xsl:text> </xsl:text><a class="beleg" href="https://www.wikidata.org/wiki/{$q}">Wikidata</a></xsl:if></dd></div>
+            </xsl:if>
             <xsl:if test="$platz/tei:region"><div><dt>{bb:t('region')}</dt><dd>{$platz/tei:region}</dd></div></xsl:if>
             <xsl:if test="$k">
                 <div><dt>{bb:t('koord-druck')}</dt><dd>{$k/(tei:orig | tei:sic)/tei:geo}</dd></div>
@@ -145,41 +129,9 @@
         </xsl:if>
     </xsl:template>
 
-    <!-- Teilung an den Seitenumbrüchen -->
-    <xsl:template match="text()" mode="teil">
-        <xsl:param name="von" tunnel="yes"/>
-        <xsl:param name="bis" tunnel="yes"/>
-        <xsl:if test=". &gt;&gt; $von and (empty($bis) or . &lt;&lt; $bis)"><xsl:value-of select="."/></xsl:if>
-    </xsl:template>
-    <xsl:template match="tei:pb | tei:reg | tei:corr | tei:unit | tei:note" mode="teil"/>
-
-    <!-- Ergänzungen des DH Lab: Der Druck bleibt stehen, die Ergänzung folgt blau in eckigen Klammern -->
-    <xsl:template match="tei:supplied" mode="teil">
-        <xsl:param name="von" tunnel="yes"/>
-        <xsl:param name="bis" tunnel="yes"/>
-        <xsl:if test="bb:drin(., $von, $bis)">
-            <span class="zusatz" title="{bb:t(if (@reason = 'repeated-from-group') then 'ergaenzt-gruppe' else 'ergaenzt-fehlt')}">[{normalize-space(.)}]</span>
-        </xsl:if>
-    </xsl:template>
-    <xsl:template match="tei:choice[not(.//tei:geo)]" mode="teil">
-        <xsl:param name="von" tunnel="yes"/>
-        <xsl:param name="bis" tunnel="yes"/>
-        <xsl:if test="bb:drin(., $von, $bis)">
-            <xsl:apply-templates select="tei:orig | tei:sic" mode="teil"/>
-            <xsl:text> </xsl:text>
-            <xsl:choose>
-                <!-- leeres corr: im Druck versehentlich doppelt -->
-                <xsl:when test="tei:corr and not(normalize-space(tei:corr))"><span class="zusatz" title="{bb:t('doppelt-titel')}">[{bb:t('doppelt')}]</span></xsl:when>
-                <xsl:otherwise><span class="zusatz" title="{bb:t(if (tei:corr) then 'berichtigt-titel' else 'unterfuehrung')}">[{normalize-space(tei:reg | tei:corr)}]</span></xsl:otherwise>
-            </xsl:choose>
-        </xsl:if>
-    </xsl:template>
     <!-- Branchen: Überschrift wie im Druck, die einheitliche Bezeichnung nur als Hinweis -->
     <xsl:template match="tei:label[@n]/tei:choice" mode="teil" priority="2"><xsl:apply-templates select="tei:orig" mode="teil"/></xsl:template>
     <xsl:template match="tei:region/tei:choice[tei:orig]" mode="teil" priority="2"><xsl:apply-templates select="tei:orig" mode="teil"/></xsl:template>
-    <xsl:template match="tei:lb" mode="teil"><br/></xsl:template>
-    <xsl:template match="*" mode="teil"><xsl:apply-templates mode="teil"/></xsl:template>
-
     <xsl:template match="tei:placeName" mode="teil">
         <xsl:param name="von" tunnel="yes"/>
         <xsl:param name="bis" tunnel="yes"/>
@@ -221,7 +173,9 @@
                 </xsl:if>
                 <xsl:if test="tei:label and bb:drin(tei:label, $von, $bis)">
                     <div class="kopf{if (string-length(normalize-space(tei:label)) &gt; 110) then ' lang' else ''}">
-                        <h4><xsl:apply-templates select="tei:label" mode="teil"/></h4>
+                        <!-- Steht am Anfang eines Ortes keine Branchenüberschrift (h3), rücken die Einträge eine Ebene höher -->
+                        <xsl:variable name="platz" select="ancestor::tei:list[@type = 'places']"/>
+                        <xsl:element name="{if ($platz//tei:label[@n][. &lt;&lt; current()]) then 'h4' else 'h3'}"><xsl:attribute name="class">name</xsl:attribute><xsl:apply-templates select="tei:label" mode="teil"/></xsl:element>
                         <xsl:variable name="p" select="bb:prio(.)"/>
                         <xsl:choose>
                             <xsl:when test="$p = ''"/>
@@ -249,20 +203,4 @@
     <xsl:template match="tei:orig | tei:sic | tei:note | tei:unit | tei:measure" mode="lese"/>
     <xsl:template match="tei:reg | tei:corr | tei:supplied" mode="lese"><xsl:if test="normalize-space(.)">[{normalize-space(.)}]</xsl:if></xsl:template>
 
-    <xsl:template match="tei:p" mode="teil">
-        <xsl:param name="von" tunnel="yes"/>
-        <xsl:param name="bis" tunnel="yes"/>
-        <xsl:if test="bb:drin(., $von, $bis)"><div class="absatz"><xsl:apply-templates mode="teil"/></div></xsl:if>
-    </xsl:template>
-    <xsl:template match="tei:list[not(@type)]" mode="teil">
-        <xsl:param name="von" tunnel="yes"/>
-        <xsl:param name="bis" tunnel="yes"/>
-        <xsl:if test="bb:drin(., $von, $bis)"><ul class="liste"><xsl:apply-templates mode="teil"/></ul></xsl:if>
-    </xsl:template>
-    <xsl:template match="tei:list[not(@type)]/tei:item" mode="teil">
-        <xsl:param name="von" tunnel="yes"/>
-        <xsl:param name="bis" tunnel="yes"/>
-        <xsl:if test="bb:drin(., $von, $bis)"><li><xsl:apply-templates mode="teil"/></li></xsl:if>
-    </xsl:template>
-    <xsl:template match="tei:ref" mode="teil"><xsl:apply-templates mode="teil"/></xsl:template>
 </xsl:stylesheet>

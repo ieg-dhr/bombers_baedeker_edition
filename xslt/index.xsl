@@ -9,6 +9,15 @@
             <xsl:with-param name="datei" select="'index.html'"/>
             <xsl:with-param name="titel" select="''"/>
             <xsl:with-param name="klasse" select="'start'"/>
+            <xsl:with-param name="daten" select="map{'@context': 'https://schema.org', '@graph': [
+                map{'@type': 'WebSite', '@id': $website || '#website', 'url': bb:adresse('index.html'), 'name': 'The Bomber''s Baedeker', 'description': bb:t('beschreibung'),
+                    'inLanguage': ['de', 'en'], 'about': map{'@id': $website || '#buch'}, 'isBasedOn': map{'@id': $tei-link}, 'publisher': $ieg,
+                    'creator': map{'@type': 'Person', 'name': 'Thorsten Wübbena', 'sameAs': 'https://orcid.org/0000-0001-8172-6097', 'affiliation': $ieg}},
+                map{'@type': 'Book', '@id': $website || '#buch', 'name': $buchtitel, 'bookEdition': '2nd (1944) Edition', 'datePublished': '1944', 'inLanguage': 'en',
+                    'publisher': map{'@type': 'Organization', 'name': 'Enemy Branch (Foreign Office &amp; Ministry of Economic Warfare)'},
+                    'sameAs': 'https://gutenberg-capture.ub.uni-mainz.de/histbuch/content/titleinfo/452051'},
+                map{'@type': 'Dataset', '@id': $tei-link, 'url': $tei-link, 'identifier': $tei-link, 'name': 'The Bomber''s Baedeker, TEI-Edition', 'description': bb:t('tei-beschreibung'),
+                    'version': $tei-version, 'license': $lizenz, 'about': map{'@id': $website || '#buch'}, 'publisher': $ieg}]}"/>
             <xsl:with-param name="inhalt">
                 <section class="auftakt">
                     <div class="einband">
@@ -20,7 +29,7 @@
                             <div class="feld"><input id="q" name="q" type="search" placeholder="{bb:t('suchbeispiel')}"/><button>{bb:t('suchen')}</button></div>
                         </form>
                     </div>
-                    <figure>
+                    <figure class="startkarte">
                         <xsl:call-template name="punktkarte">
                             <xsl:with-param name="titel" select="bb:t('start-karte')"/>
                             <xsl:with-param name="beschriftet" select="true()"/>
@@ -29,10 +38,12 @@
                                     <xsl:sort select="number(tei:note[@type = 'eintraege'])" order="descending"/>
                                     <xsl:variable name="xy" select="tokenize(tei:note[@type = 'xy'], ' ')"/>
                                     <punkt x="{$xy[1]}" y="{$xy[2]}" r="{round(1.6 + 1.0 * math:sqrt(number(tei:note[@type = 'eintraege'])), 1)}" xmlns:math="http://www.w3.org/2005/xpath-functions/math"
-                                        klasse="{bb:klasse(tei:note[@type = 'prio'])}" href="{@xml:id}.html" titel="{bb:t('start-punkt', (tei:placeName, bb:eintraege(tei:note[@type = 'eintraege']), string(tei:note[@type = 'meilen'])))}"/>
+                                        klasse="{bb:klasse(tei:note[@type = 'prio'])}" href="{@xml:id}.html" titel="{bb:t('start-punkt', (bb:name(.), bb:eintraege(tei:note[@type = 'eintraege']), string(tei:note[@type = 'meilen'])))}"/>
                                 </xsl:for-each>
                             </xsl:with-param>
                         </xsl:call-template>
+                        <!-- Auf dem Telefon sind die Punkte zu klein zum Antippen, dort führt die ganze Karte zur Zielkarte -->
+                        <a class="ganzekarte" href="karte.html"><span>{bb:t('zielkarte-oeffnen')}</span></a>
                         <figcaption><xsl:call-template name="satz"><xsl:with-param name="id" select="'start-legende'"/></xsl:call-template></figcaption>
                     </figure>
                 </section>
@@ -42,6 +53,7 @@
                         <p>{bb:t('start-quelle-1', (bb:zahl($alle), count($mit)))}</p>
                         <p>{bb:t('start-quelle-2')}</p>
                         <p><a href="ueber.html">{bb:t('start-regeln')}</a></p>
+                        <p><a href="vorwort.html">{bb:t('vorwort-titel')}</a>, <a href="register.html">{bb:t('register-titel')}</a>, <a href="weitere-seiten.html">{bb:t('weitere')}</a></p>
                     </div>
                     <div>
                         <h2>{bb:t('nav-druckkarten')}</h2>

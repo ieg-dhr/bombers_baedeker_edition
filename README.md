@@ -10,6 +10,7 @@ Die Edition entsteht aus der TEI-Datei in [ieg-dhr/bombers_baedeker](https://git
 | --- | --- |
 | `register/listorg.xml` | Firmenregister, von Hand gepflegt |
 | `register/normdaten_orte.json` | GND, Wikidata und GeoNames zu Orten |
+| `register/heutige_namen.json` | heutige Namen der Orte, wo sie vom Druck abweichen |
 | `register/texte.xml` | alle Texte der Oberfläche, deutsch und englisch |
 | `register/ueber.xml`, `register/ueber_en.xml` | Text der Seite „Über die Edition“ in beiden Sprachen |
 | `register/impressum.xml`, `register/datenschutz.xml` | Impressum und Datenschutzerklärung, englisch jeweils in der Datei mit `_en` |
@@ -20,7 +21,7 @@ Die Edition entsteht aus der TEI-Datei in [ieg-dhr/bombers_baedeker](https://git
 | `xslt/` | macht aus TEI die HTML-Seiten |
 | `html/css`, `html/js` | Gestaltung und Bedienung |
 
-`data/` und die HTML-Seiten entstehen beim Bauen und gehören nicht ins Repository.
+`data/`, `html/tei/` und die HTML-Seiten entstehen beim Bauen und gehören nicht ins Repository.
 
 ## Druck und Ergänzungen
 
@@ -35,6 +36,22 @@ Die Ortsseiten zeigen den Wortlaut des Drucks in Schwarz. Ergänzungen und Beric
 | `region` mit `orig` und `reg` | wie im Druck, in Listen und Suche einheitlich |
 | `note type="editorial"` | „Anmerkung des DH Lab“ unter dem Ortskopf |
 | `label/@n` mit `orig` und `reg` | Überschrift wie im Druck, einheitliche Bezeichnung als Tooltip |
+
+### Heutige Ortsnamen
+
+Der Name des Drucks bleibt überall stehen. Der heutige Name ist Zutat der Edition und erscheint nur zusätzlich, blau und in eckigen Klammern: `Breslau [Wrocław]`. `check_site.py` prüft das auf jeder Ortsseite und in der Ortsliste.
+
+`register/heutige_namen.json` enthält je Ort eine Zeile, Schlüssel ist die ID aus der TEI-Datei:
+
+```json
+"insterburg": {"name": "Tschernjachowsk", "en": "Chernyakhovsk", "wikidata": "Q5655"}
+```
+
+`en` steht nur da, wenn der Name auf Englisch anders lautet. Aufgenommen sind Orte, die heute anders heißen oder anders geschrieben werden. Bei Stadtteilen steht die Stadt in runden Klammern. Orte, die nur eingemeindet wurden und ihren Namen behalten haben, fehlen. Die Zuordnungen sind mit Wikidata abgeglichen (Name und Lage) und vom DH Lab bestätigt.
+
+### TEI-Auszüge
+
+`prepare.py` schreibt für jeden Ort, das Vorwort und das Register eine Datei nach `html/tei/`. Sie enthält den vollständigen Header der Quelle, einen Hinweis auf den Auszug und den unveränderten Text. Ergänzungen der Website, etwa heutige Namen, stehen nicht darin.
 
 ## Scans
 
@@ -74,6 +91,18 @@ Jede Firma ist ein `<org>` in `register/listorg.xml`. Die Verweise zeigen auf Ei
 - `erwaehnung`: Die Firma kommt nur im Text vor, etwa als Abnehmerin.
 
 `cert="medium"` kennzeichnet Vorschläge, die noch niemand bestätigt hat. Die Website weist darauf hin. Nach der Prüfung auf `cert="high"` setzen.
+
+## Neue Version der TEI-Datei
+
+1. In `shellscripts/tei.sha256` eine Zeile mit SHA-256-Prüfsumme und Tag ergänzen (`shasum -a 256 bombers_baedeker.xml`). Ohne passende Prüfsumme bricht `fetch_data.sh` ab. Für einen Test mit einem anderen Stand auf dem eigenen Rechner: `TEI_UNGEPRUEFT=1 TEI_STAND=main ./shellscripts/fetch_data.sh`.
+2. Den Tag in `shellscripts/fetch_data.sh` und `.github/workflows/build.yml` ändern.
+3. DOI und Version in `xslt/partials/rahmen.xsl`, `register/ueber.xml`, `register/ueber_en.xml` und oben in dieser Datei ändern.
+
+## Fremde Bibliotheken
+
+Dependabot meldet neue Versionen der Python-Pakete und der GitHub Actions. Leaflet, OpenSeadragon (`html/vendor/`) und Saxon (`saxon/`) liegen als Dateien im Repository und werden nicht überwacht. Einmal im Jahr von Hand prüfen, ob es neue Versionen oder Sicherheitsmeldungen gibt, zum Beispiel auf [osv.dev](https://osv.dev/).
+
+Eine Content Security Policy in `xslt/partials/rahmen.xsl` erlaubt nur Dateien von der eigenen Adresse. Wer etwas von einem fremden Server einbinden will, muss sie anpassen, ebenso die Datenschutzerklärung.
 
 ## IDs der Einträge
 

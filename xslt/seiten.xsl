@@ -2,7 +2,7 @@
 <xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform" xmlns:tei="http://www.tei-c.org/ns/1.0"
     xmlns:bb="urn:bombers-baedeker" exclude-result-prefixes="#all" version="3.0" expand-text="yes">
     <!-- Zielkarte, Karten des Drucks, weitere Seiten, Blick aus London, Suche, Über die Edition, Impressum und Datenschutz -->
-    <xsl:import href="partials/rahmen.xsl"/>
+    <xsl:import href="partials/druckseite.xsl"/>
     <xsl:template match="/">
         <!-- Orte mit einer Anmerkung des DH Lab zu falschen Koordinaten -->
         <xsl:variable name="hinweis" select="$orte//tei:place[doc(concat('../data/editions/', @xml:id, '.xml'))//tei:placeName/tei:note[@type = 'editorial']]"/>
@@ -11,13 +11,14 @@
                 <xsl:with-param name="datei" select="'karte.html'"/>
                 <xsl:with-param name="titel" select="bb:t('nav-karte')"/>
                 <xsl:with-param name="aktiv" select="'karte'"/>
+                <xsl:with-param name="beschreibung" select="bb:t('karte-beschreibung')"/>
                 <xsl:with-param name="klasse" select="'karte'"/>
                 <xsl:with-param name="stile" select="'vendor/leaflet/leaflet.css'"/>
                 <xsl:with-param name="skripte" select="('vendor/leaflet/leaflet.js', 'js/karte.js')"/>
                 <xsl:with-param name="inhalt">
                     <div class="kartenraum">
+                        <h1>{bb:t('nav-karte')}</h1>
                         <form id="kartenfilter" aria-label="{bb:t('karte-filtern')}">
-                            <h1>{bb:t('nav-karte')}</h1>
                             <noscript><p class="ohne-js"><xsl:call-template name="satz"><xsl:with-param name="id" select="'ohne-js-karte'"/></xsl:call-template></p></noscript>
                             <fieldset id="f-prio"><legend>{bb:t('prioritaet')}</legend>
                                 <xsl:for-each select="('1+', '1', '2', '3', '-')">
@@ -26,9 +27,10 @@
                             </fieldset>
                             <fieldset id="f-branche"><legend>{bb:t('branche')}</legend><p class="knoepfe"><button type="button" data-alle="1">{bb:t('alle')}</button> <button type="button" data-alle="0">{bb:t('keine')}</button></p></fieldset>
                             <p id="kartenzahl" role="status"/>
+                            <details id="ortswahl"><summary>{bb:t('karte-liste')}</summary><ul/></details>
                             <p class="klein">{bb:t('karte-hinweis', count($orte//tei:place[not(tei:location) and number(tei:note[@type='eintraege']) &gt; 0]))}<xsl:variable name="falsch" select="$hinweis[number(tei:note[@type='eintraege']) &gt; 0]"/><xsl:if test="$falsch"><xsl:call-template name="satz"><xsl:with-param name="id" select="'karte-falsch'"/><xsl:with-param name="w1"><xsl:for-each select="$falsch"><xsl:if test="position() &gt; 1">{if (position() = last()) then bb:t('und') else ', '}</xsl:if><a href="{@xml:id}.html">{tei:placeName}</a></xsl:for-each></xsl:with-param></xsl:call-template></xsl:if></p>
                         </form>
-                        <div id="karte"/>
+                        <div id="karte" role="region" aria-label="{bb:t('karte-bereich')}"/>
                     </div>
                 </xsl:with-param>
             </xsl:call-template>
@@ -42,6 +44,7 @@
                 <xsl:with-param name="datei" select="'london.html'"/>
                 <xsl:with-param name="titel" select="bb:t('nav-london')"/>
                 <xsl:with-param name="aktiv" select="'london'"/>
+                <xsl:with-param name="beschreibung" select="bb:t('london-beschreibung')"/>
                 <xsl:with-param name="klasse" select="'london'"/>
                 <xsl:with-param name="inhalt">
                     <div class="kopfzeile">
@@ -99,8 +102,8 @@
                 <xsl:with-param name="skripte" select="('vendor/leaflet/leaflet.js', 'js/druckkarten.js')"/>
                 <xsl:with-param name="inhalt">
                     <div class="kartenraum">
+                        <h1>{bb:t('nav-druckkarten')}</h1>
                         <form id="kartenfilter" aria-label="{bb:t('druckkarten-form')}">
-                            <h1>{bb:t('nav-druckkarten')}</h1>
                             <noscript><p class="ohne-js"><xsl:call-template name="satz"><xsl:with-param name="id" select="'ohne-js-druckkarten'"/></xsl:call-template></p></noscript>
                             <p>{bb:t('druckkarten-text')}</p>
                             <fieldset class="wahl"><legend>{bb:t('karte-wort')}</legend>
@@ -121,7 +124,7 @@
                                 <p>{bb:t('ruhr-blau')} <a href="https://gutenberg-capture.ub.uni-mainz.de/histbuch/content/pageview/454127">{bb:t('karte-bei-der-ub')}</a></p>
                             </div>
                         </form>
-                        <div id="karte" class="druckkarte"/>
+                        <div id="karte" class="druckkarte" role="region" aria-label="{bb:t('druckkarten-bereich')}"/>
                     </div>
                 </xsl:with-param>
             </xsl:call-template>
@@ -132,7 +135,8 @@
             <xsl:call-template name="seite">
                 <xsl:with-param name="datei" select="'weitere-seiten.html'"/>
                 <xsl:with-param name="titel" select="bb:t('weitere')"/>
-                <xsl:with-param name="skripte" select="('vendor/openseadragon-6.1.1/openseadragon.min.js', 'js/scan.js')"/>
+                <xsl:with-param name="beschreibung" select="bb:t('weitere-beschreibung')"/>
+                <xsl:with-param name="skripte" select="'js/scan.js'"/>
                 <xsl:with-param name="inhalt">
                     <div class="kopfzeile">
                         <h1>{bb:t('weitere')}</h1>
@@ -143,6 +147,7 @@
                         <section class="blaetter">
                             <h2>{bb:t('teil', (bb:t('art-' || @art), @band))}</h2>
                             <xsl:if test="@art = 'Karten'"><p>{bb:t('weitere-karten')} <a href="druckkarten.html">{bb:t('nav-druckkarten')}</a></p></xsl:if>
+                            <xsl:if test="@art = ('Vorwort', 'Register')"><p>{bb:t('weitere-als-text')} <a href="{lower-case(@art)}.html">{bb:t(lower-case(@art) || '-titel')}</a></p></xsl:if>
                             <ul>
                                 <xsl:for-each select="current-group()">
                                     <xsl:variable name="s" select="key('scan', @bild, $scans)"/>
@@ -152,7 +157,7 @@
                             </ul>
                         </section>
                     </xsl:for-each-group>
-                    <dialog id="lupe" aria-label="{bb:t('scan-gross')}"><form method="dialog"><button>{bb:t('schliessen')}</button></form><div id="lupe-bild"/></dialog>
+                    <xsl:call-template name="lupe"/>
                 </xsl:with-param>
             </xsl:call-template>
         </xsl:result-document>
@@ -162,6 +167,7 @@
                 <xsl:with-param name="datei" select="'suche.html'"/>
                 <xsl:with-param name="titel" select="bb:t('nav-suche')"/>
                 <xsl:with-param name="aktiv" select="'suche'"/>
+                <xsl:with-param name="beschreibung" select="bb:t('suche-beschreibung')"/>
                 <xsl:with-param name="klasse" select="'suche'"/>
                 <xsl:with-param name="skripte" select="'js/suche.mjs'"/>
                 <xsl:with-param name="inhalt">
@@ -171,10 +177,14 @@
                             <noscript><p class="ohne-js"><xsl:call-template name="satz"><xsl:with-param name="id" select="'ohne-js-suche'"/></xsl:call-template></p></noscript>
                             <label for="q">{bb:t('suchbegriff')}</label>
                             <input id="q" name="q" type="search" autocomplete="off" placeholder="{bb:t('suche-beispiel')}"/>
-                            <p class="klein"><xsl:call-template name="satz"><xsl:with-param name="id" select="'suche-hinweis'"/></xsl:call-template></p>
-                            <div id="filter"/>
+                            <!-- Auf schmalen Bildschirmen zugeklappt, damit die Treffer gleich zu sehen sind, siehe suche.mjs -->
+                            <details id="filterkasten" open="">
+                                <summary>{bb:t('filter-hilfe')}</summary>
+                                <p class="klein"><xsl:call-template name="satz"><xsl:with-param name="id" select="'suche-hinweis'"/></xsl:call-template></p>
+                                <div id="filter"/>
+                            </details>
                         </form>
-                        <section aria-live="polite"><p id="trefferzahl"/><ol id="treffer"/><button id="mehr" type="button" hidden="">{bb:t('mehr-treffer')}</button></section>
+                        <section aria-label="{bb:t('trefferliste')}"><p id="trefferzahl" role="status"/><div id="heutiger-name"/><ol id="treffer"/><button id="mehr" type="button" hidden="">{bb:t('mehr-treffer')}</button></section>
                     </div>
                 </xsl:with-param>
             </xsl:call-template>
@@ -185,6 +195,7 @@
                 <xsl:with-param name="datei" select="'ueber.html'"/>
                 <xsl:with-param name="titel" select="bb:t('nav-ueber')"/>
                 <xsl:with-param name="aktiv" select="'ueber'"/>
+                <xsl:with-param name="beschreibung" select="bb:t('ueber-beschreibung')"/>
                 <xsl:with-param name="skripte" select="'js/zitat.js'"/>
                 <xsl:with-param name="inhalt">
                     <div class="fliesstext">
@@ -238,7 +249,7 @@
             </xsl:result-document>
             <xsl:result-document href="sitemap.xml" method="xml" indent="yes">
                 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-                    <xsl:for-each select="('index', 'orte', 'firmen', 'karte', 'druckkarten', 'london', 'suche', 'ueber', 'weitere-seiten', 'impressum', 'datenschutz', $firmen//tei:org/@xml:id, $orte//tei:place/@xml:id) ! (. || '.html')">
+                    <xsl:for-each select="('index', 'orte', 'firmen', 'karte', 'druckkarten', 'london', 'suche', 'ueber', 'vorwort', 'register', 'weitere-seiten', 'impressum', 'datenschutz', $firmen//tei:org/@xml:id, $orte//tei:place/@xml:id) ! (. || '.html')">
                         <xsl:variable name="datei" select="."/>
                         <xsl:for-each select="('de', 'en')">
                             <url><loc>{bb:adresse($datei, .)}</loc></url>

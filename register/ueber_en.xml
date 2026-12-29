@@ -17,8 +17,10 @@
       </list>
       <p>All other errors in the print have been left as they are, such as “Glesenkirchen” or “propellor”. For Bergedorf, Hof and Teningen the printed coordinates are far from the place. A note by the DH Lab points this out.</p>
       <p>Converted and corrected coordinates, company links and links to authority data are added above the text. Lists, map and search show names with the additions, but without the ditto marks and the corrected misprints. There, priorities are always in round brackets. The search finds both spellings.</p>
+      <p>Place names always appear as in the print. Where a place has a different name or spelling today, the edition also gives the present-day name, always marked as an addition: Breslau <hi>[Wrocław]</hi>, Frankfort on Main <hi>[Frankfurt am Main]</hi>. It appears in the list of places, above the text of the place pages, on the maps and as a note above the search results, but not in the text of the source and not in the TEI files. Places that were merely incorporated into another town and kept their name have no addition. The present-day names have been compared with Wikidata and confirmed by the DH Lab.</p>
       <p>On the place pages, the headings of the industries are worded as in the print. For the search, the map and the links to the industries they have been standardised: “Aircraft and Aero Engines” becomes “Aircraft and Aero-Engines”.</p>
       <p>The website is based on <ref target="https://doi.org/10.5281/zenodo.25542120">version v4</ref> of the TEI edition on Zenodo. The <ref target="https://github.com/ieg-dhr/bombers_baedeker/blob/v4/tei/CHANGELOG.md">changelog</ref> lists what has changed since earlier versions, and the header of the TEI file sets out the rules of transcription. Running heads and catchwords of the print are not included in the transcription.</p>
+      <p>Every place page offers its section as a TEI file, and so do the <ref target="vorwort.html">preface</ref> and the <ref target="register.html">index</ref>. These extracts are generated automatically; their text is unchanged. Please cite the complete file on Zenodo. Front matter, map sheets and binding are available as scans under <ref target="weitere-seiten.html">Other pages</ref>.</p>
     </div>
     <div>
       <head>Priorities</head>
@@ -39,7 +41,6 @@
     <div>
       <head>What the prototype does not include yet</head>
       <list>
-        <item>Preface and index are available only as scans, see <ref target="weitere-seiten.html">Other pages</ref>. Their transcription is in the TEI edition.</item>
         <item>In the TEI file, the name of a firm and its location still share one field, such as “Carl Zeiss Carl Zeiss Str.”</item>
       </list>
     </div>

@@ -2,7 +2,7 @@
 <xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform" xmlns:tei="http://www.tei-c.org/ns/1.0"
     xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:bb="urn:bombers-baedeker" exclude-result-prefixes="#all" version="3.0" expand-text="yes">
     <!-- Gemeinsamer Seitenrahmen, Register und kleine Hilfsfunktionen -->
-    <xsl:output method="html" html-version="5.0" encoding="UTF-8" indent="no"/>
+    <xsl:output method="html" html-version="5.0" encoding="UTF-8" indent="no" include-content-type="no"/>
 
     <xsl:variable name="orte" select="doc('../../data/indices/listplace.xml')"/>
     <xsl:variable name="firmen" select="doc('../../data/indices/listorg.xml')"/>
@@ -21,7 +21,29 @@
     <!-- Bei einer neuen Version der TEI-Datei: DOI und Versionsnummer hier ändern, dazu in register/ueber.xml und ueber_en.xml -->
     <xsl:variable name="tei-link" select="'https://doi.org/10.5281/zenodo.25542120'"/>
     <xsl:variable name="tei-version" select="'v4'"/>
+    <!-- Für die maschinenlesbaren Angaben (JSON-LD) im Kopf der Seiten -->
+    <xsl:variable name="buchtitel" select="'The Bomber''s Baedeker. Guide to the Economic Importance of German Towns and Cities'"/>
+    <xsl:variable name="lizenz" select="'https://creativecommons.org/licenses/by-sa/4.0/'"/>
+    <xsl:variable name="ieg" select="map{'@type': 'Organization', 'name': 'DH Lab, Leibniz-Institut für Europäische Geschichte (IEG)', 'url': 'https://www.ieg-mainz.de/'}"/>
+    <!-- Was die Seiten laden und ausführen dürfen. Erlaubt ist nur die eigene Adresse. Das eine Skript direkt im
+         Kopf ist über seine Prüfsumme freigegeben: Wer es ändert, muss sie neu berechnen, check_site.py prüft das. -->
+    <xsl:variable name="kopfskript" select="'document.documentElement.classList.add(&quot;js&quot;)'"/>
+    <xsl:variable name="csp" select="string-join((
+        'default-src ''self''', 'script-src ''self'' ''wasm-unsafe-eval'' ''sha256-qOhFsq0QMV2REqNwk5hGH5bZE9SkX6gt6yeyKdYPv+U=''',
+        (: OpenSeadragon 6.1.1 fügt einen kleinen Stilblock ein. Seine Prüfsumme gilt nur für diese Fassung. :)
+        'style-src ''self'' ''sha256-9xTiqzfwFaL2SGb1rmr8gysEwVVjIvqWAgmZgqFqpEE=''', 'img-src ''self'' data:', 'object-src ''none''', 'base-uri ''self''', 'form-action ''self'''), '; ')"/>
     <xsl:variable name="fenster" select="(-45, -400, 970, 690)"/>
+
+    <!-- Heutiger Name eines Ortes aus register/heutige_namen.json, leer, wenn er nicht vom Druck abweicht.
+         Er ist Zutat der Edition und steht deshalb immer in eckigen Klammern: Breslau [Wrocław] -->
+    <xsl:function name="bb:heute" as="xs:string">
+        <xsl:param name="platz" as="element(tei:place)?"/>
+        <xsl:sequence select="string($platz/tei:note[@type = 'heute'][@xml:lang = $sprache])"/>
+    </xsl:function>
+    <xsl:function name="bb:name" as="xs:string">
+        <xsl:param name="platz" as="element(tei:place)"/>
+        <xsl:sequence select="$platz/tei:placeName || (if (bb:heute($platz)) then ' [' || bb:heute($platz) || ']' else '')"/>
+    </xsl:function>
 
     <!-- Rang der Prioritäten für Farbe und Sortierung -->
     <xsl:function name="bb:klasse" as="xs:string">
@@ -108,7 +130,7 @@
         <xsl:param name="titel" select="''"/>
         <xsl:param name="seiten" select="''"/>
         <xsl:param name="datei" as="xs:string"/>
-        <p class="zitattext">{bb:t($id, ($titel, $seiten, $tei-version))}<a href="{bb:adresse($datei)}">{bb:adresse($datei)}</a><span class="abruf"/>.</p>
+        <p class="zitattext">{bb:t($id, ($titel, $seiten, $tei-version))}<a href="{$tei-link}">{$tei-link}</a>, <a href="{bb:adresse($datei)}">{bb:adresse($datei)}</a><span class="abruf"/>.</p>
     </xsl:template>
 
     <xsl:template name="seite">
@@ -120,6 +142,7 @@
         <xsl:param name="skripte" select="()"/>
         <xsl:param name="stile" select="()"/>
         <xsl:param name="meta" as="node()*"/>
+        <xsl:param name="daten" as="map(*)?"/>
         <xsl:param name="fehlerseite" select="false()"/>
         <xsl:param name="inhalt"/>
         <xsl:variable name="adresse" select="bb:adresse($datei)"/>
@@ -128,10 +151,11 @@
         <html lang="{$sprache}">
             <head>
                 <meta charset="utf-8"/>
+                <meta http-equiv="Content-Security-Policy" content="{$csp}"/>
                 <meta name="viewport" content="width=device-width, initial-scale=1"/>
                 <title>{$voller-titel}</title>
                 <!-- Vor dem ersten Anzeigen, damit das Menü auf dem Telefon nicht erst aufklappt -->
-                <script>document.documentElement.classList.add("js")</script>
+                <script><xsl:value-of select="$kopfskript"/></script>
                 <meta name="description" content="{$beschreibung}"/>
                 <xsl:choose>
                     <!-- Die Fehlerseite erscheint unter beliebigen Adressen, deshalb gelten ihre Verweise ab der Startadresse -->
@@ -147,13 +171,14 @@
                         <meta property="og:image" content="{$website}images/vorschau.png"/>
                         <meta property="og:locale" content="{if ($sprache = 'de') then 'de_DE' else 'en_GB'}"/>
                         <xsl:sequence select="$meta"/>
+                        <xsl:if test="exists($daten)"><script type="application/ld+json"><xsl:value-of select="serialize($daten, map{'method': 'json'})"/></script></xsl:if>
                     </xsl:otherwise>
                 </xsl:choose>
                 <link rel="icon" href="{$wurzel}images/zeichen.svg" type="image/svg+xml"/>
                 <xsl:for-each select="$stile"><link rel="stylesheet" href="{$wurzel}{.}{$v}"/></xsl:for-each>
                 <link rel="stylesheet" href="{$wurzel}css/stil.css{$v}"/>
             </head>
-            <body class="{$klasse}" data-stand="{$tei-version}">
+            <body class="{$klasse}" data-stand="{$tei-version}" data-doi="{$tei-link}">
                 <xsl:if test="not($fehlerseite)"><a class="sprung" href="#inhalt">{bb:t('zum-inhalt')}</a></xsl:if>
                 <header class="deckel">
                     <a class="marke" href="index.html">The Bomber's Baedeker</a>

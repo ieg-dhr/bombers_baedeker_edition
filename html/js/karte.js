@@ -3,10 +3,11 @@
   const [daten, geo] = await Promise.all(["daten/orte.json", "karten/grundlage.json"].map(bb.daten));
   const RANG = { "1+": 4, 1: 3, 2: 2, 3: 1, "-": 0, "": -1 };
   const FARBE = { 4: "#102c57", 3: "#2b5a9b", 2: "#6f94c8", 1: "#b3c7e3", 0: "#ffffff", "-1": "#ffffff" };
+  const RAND = { 2: "#46699b", 1: "#565c55", 0: "#565c55", "-1": "#565c55" }; // helle Punkte brauchen einen dunklen Rand
   const KLASSE = { "1+": "p1plus", 1: "p1", 2: "p2", 3: "p3", "-": "p0" };
   const lesbar = (b) => b.replaceAll("_", " ").replace("Textiles Rayon Pulp", "Textiles, Rayon, Pulp");
 
-  const karte = L.map("karte", { minZoom: 5, maxZoom: 10, zoomSnap: 0.5, preferCanvas: true, maxBounds: [[44.5, -4], [58.5, 26]], zoomControl: false });
+  const karte = L.map("karte", { minZoom: 4, maxZoom: 10, zoomSnap: 0.5, preferCanvas: true, maxBounds: [[44.5, -4], [58.5, 26]], zoomControl: false });
   L.control.zoom({ zoomInTitle: bb.t("groesser"), zoomOutTitle: bb.t("kleiner") }).addTo(karte);
   karte.on("popupopen", (e) => e.popup.getElement().querySelector(".leaflet-popup-close-button")?.setAttribute("aria-label", bb.t("schliessen")));
   const flaeche = (g, stil) => L.geoJSON(g, { interactive: false, style: stil }).addTo(karte);
@@ -29,10 +30,12 @@
   const lage = L.layerGroup().addTo(karte);
   const gewaehlt = (id) => new Set([...document.querySelectorAll(`#${id} input:checked`)].map((i) => i.value));
   const punkte = new Map();
+  const heutiger = (o) => Object.assign(document.createElement("span"), { className: "zusatz", textContent: bb.heute(o[6]) });
   const inhalt = (o, treffer) => {
     const d = document.createElement("div");
     d.innerHTML = `<h2><a href="ort-${o[0]}.html"></a></h2><ul lang="en"></ul>`;
     d.querySelector("a").textContent = o[1];
+    if (o[6]) d.querySelector("h2").append(" ", heutiger(o));
     for (const [e, nr] of treffer) {
       const li = document.createElement("li");
       const a = document.createElement("a");
@@ -54,11 +57,19 @@
     for (const [o, treffer] of sichtbar) {
       n += treffer.length;
       const rang = Math.max(...treffer.map(([e]) => RANG[e[2]]));
-      const m = L.circleMarker([o[3], o[4]], { radius: 2.6 + 1.7 * Math.sqrt(treffer.length), color: rang >= 2 ? "#ffffff" : "#565c55", weight: 1, fillColor: FARBE[rang], fillOpacity: 0.94 });
-      m.bindTooltip(`${o[1]}: ${treffer.length}`).bindPopup(() => inhalt(o, treffer), { minWidth: 270, maxWidth: 340 });
+      const m = L.circleMarker([o[3], o[4]], { radius: 2.6 + 1.7 * Math.sqrt(treffer.length), color: RAND[rang] ?? "#ffffff", weight: 1, fillColor: FARBE[rang], fillOpacity: 0.94 });
+      m.bindTooltip(`${[o[1], bb.heute(o[6])].filter(Boolean).join(" ")}: ${treffer.length}`).bindPopup(() => inhalt(o, treffer), { minWidth: 270, maxWidth: 340 });
       m.addTo(lage);
       punkte.set(o[0], m);
     }
+    // Dieselben Orte als Liste, für die Bedienung ohne Maus
+    document.querySelector("#ortswahl ul").replaceChildren(...sichtbar.map(([o, treffer]) => {
+      const li = document.createElement("li");
+      li.append(Object.assign(document.createElement("a"), { href: `ort-${o[0]}.html`, textContent: o[1] }), " ");
+      if (o[6]) li.append(heutiger(o), " ");
+      li.append(Object.assign(document.createElement("span"), { className: "anzahl", textContent: bb.eintraege(treffer.length) }));
+      return [o[1], li];
+    }).sort((x, y) => x[0].localeCompare(y[0], "de")).map(([, li]) => li));
     document.getElementById("kartenzahl").textContent = bb.t("karte-zahl", bb.eintraege(n), sichtbar.length === 1 ? bb.t("ein-ort") : bb.t("n-orte", sichtbar.length));
   };
   document.getElementById("kartenfilter").addEventListener("change", zeichnen);
@@ -68,7 +79,7 @@
     zeichnen();
   }));
   zeichnen();
-  const ziel = punkte.get(decodeURIComponent(location.hash.slice(1)));
+  const ziel = punkte.get(bb.marke());
   if (ziel) { karte.setView(ziel.getLatLng(), 8); ziel.openPopup(); }
   window.zielkarte = karte;
 })();

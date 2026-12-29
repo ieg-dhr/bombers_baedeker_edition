@@ -6,6 +6,7 @@
 /html/daten/
 /html/karten/
 /html/pagefind/
+/html/tei/
 
 # nur nötig, wenn register/karten/grundlage.json neu berechnet wird
 /natural-earth/

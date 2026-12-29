@@ -12,6 +12,14 @@ const kasten = document.getElementById("filter");
 const liste = document.getElementById("treffer");
 const zahl = document.getElementById("trefferzahl");
 const mehr = document.getElementById("mehr");
+const heutiger = document.getElementById("heutiger-name");
+
+// Auf schmalen Bildschirmen sind die Filter zugeklappt, sonst stünden die Treffer weit unten
+const filterkasten = document.getElementById("filterkasten");
+const schmal = matchMedia("(max-width: 60rem)");
+const klappe = () => { filterkasten.open = !schmal.matches; };
+schmal.addEventListener("change", klappe);
+klappe();
 let ergebnisse = [], gezeigt = 0, lauf = 0;
 
 const adresse = new URLSearchParams(location.search);
@@ -45,7 +53,7 @@ const zeigen = async () => {
     a.href = t.meta.ziel;
     a.textContent = t.meta.title;
     if (t.meta.prio) li.querySelector(".kopf").insertAdjacentHTML("beforeend", `<span class="prio ${KLASSE[t.meta.prio]}">${t.meta.prio}</span>`);
-    li.querySelector(".ort-zeile").textContent = [t.meta.ort ?? bb.t("ortsbeschreibung"), t.meta.branche, bb.t("seite-im-satz", t.meta.seite)].filter(Boolean).join(", ");
+    li.querySelector(".ort-zeile").textContent = [t.meta.ort ?? bb.t(t.meta.art === "vorwort" ? "vorwort-treffer" : "ortsbeschreibung"), t.meta.branche, bb.t("seite-im-satz", t.meta.seite)].filter(Boolean).join(", ");
     li.querySelector(".auszug").innerHTML = t.excerpt;
     liste.append(li);
   }
@@ -69,6 +77,27 @@ const bekannt = async (eingabe) => {
   }));
 };
 
+// Der Suchindex enthält nur den Text der Quelle. Sucht jemand einen heutigen Namen, steht über den Treffern,
+// wie der Ort in der Quelle heißt.
+let namen;
+const zeigeHeutige = async (wort, dieser) => {
+  const q = bb.glatt(wort);
+  let passend = [];
+  if (q.length > 2) {
+    namen ??= await bb.daten("daten/heute.json");
+    if (dieser !== lauf) return;
+    passend = namen.filter(([, , , formen]) => formen.split(" | ").some((f) => f === q || (q.length > 3 && (f.startsWith(q) || q.split(" ").includes(f)))));
+  }
+  heutiger.replaceChildren(...passend.slice(0, 5).map(([id, name, heute]) => {
+    const p = Object.assign(document.createElement("p"), { className: "zusatz" });
+    const kurz = name.replace(/\s*[(/].*$/, "");
+    const ort = Object.assign(document.createElement("a"), { href: `ort-${id}.html`, textContent: name });
+    const im_text = Object.assign(document.createElement("a"), { href: `?q=${encodeURIComponent(kurz)}`, textContent: bb.t("heute-suchen", kurz) });
+    p.append(`${bb.t("heute-treffer")} ${bb.heute(heute)}. ${bb.t("heute-quelle")} `, ort, ". ", im_text);
+    return p;
+  }));
+};
+
 const suchen = async () => {
   const dieser = ++lauf;
   const wort = feld.value.trim();
@@ -80,6 +109,7 @@ const suchen = async () => {
   }
   history.replaceState(null, "", neu.size ? `?${neu}` : location.pathname);
   const leer = !wort && !Object.keys(filter).length;
+  zeigeHeutige(wort, dieser);
   const antwort = leer ? null : wort && !(await bekannt(wort)) ? { results: [], filters: {} } : await pagefind.search(wort || null, { filters: filter });
   if (dieser !== lauf) return;
   liste.replaceChildren();

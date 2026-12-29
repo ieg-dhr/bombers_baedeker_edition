@@ -4,10 +4,15 @@ Eingabe:  data/quelle/bombers_baedeker.xml (von shellscripts/fetch_data.sh gehol
 Ausgabe:  data/editions/ort-*.xml          je Ort eine TEI-Datei
           data/indices/listplace.xml       Ortsregister
           data/json/orte.json              Orte und Einträge für Karten und Suche
+          data/anhang/*.xml                Vorwort und Register als TEI
+          html/tei/*.xml                   dieselben Auszüge zum Herunterladen, mit vollem Header
 
 Die IDs stammen aus der TEI-Datei (ab Version v3). Am Text wird nichts geändert.
 Ergänzt wird nur, wenn ein Ort mitten auf einer Seite beginnt, ein vorangestellter
 Seitenumbruch (rend="beginnt-auf").
+
+Die heutigen Ortsnamen aus register/heutige_namen.json sind Zutat der Edition. Sie stehen
+nur in den Registern und Daten der Website, nie in den TEI-Auszügen.
 """
 
 import copy
@@ -85,6 +90,24 @@ def anzeige(name):
     return re.sub(r"[^\W\d_]+\.?", wort, name)
 
 
+def suchform(*namen):
+    """Vergleichsform für Filter und Kartensuche, passend zu bb.glatt in html/js/sprache.js.
+
+    Umlaute stehen in beiden Schreibweisen darin: "Köln" ist als "koln" und als "koeln" zu finden.
+    """
+    formen = []
+    for name in filter(None, namen):
+        for ersatz in ({}, {"ä": "ae", "ö": "oe", "ü": "ue"}):
+            s = unicodedata.normalize("NFC", name).lower().replace("ß", "ss").replace("ł", "l")
+            for a, b in ersatz.items():
+                s = s.replace(a, b)
+            s = "".join(z for z in unicodedata.normalize("NFD", s) if not unicodedata.combining(z))
+            s = " ".join(re.findall(r"[^\W_]+", s))
+            if s and s not in formen:
+                formen.append(s)
+    return " | ".join(formen)
+
+
 def bild_id(pb):
     return re.search(r"\d+$", pb.get("facs")).group()
 
@@ -106,6 +129,7 @@ def zerlege():
     ziel.mkdir(parents=True, exist_ok=True)
     for alt in ziel.glob("*.xml"):
         alt.unlink()
+    shutil.rmtree(ROOT / "html/tei", ignore_errors=True)
 
     aktuell = None
     orte, ids = [], set()
@@ -167,6 +191,16 @@ def zerlege():
             "eintraege": eintraege,
         })
 
+        umfang = f"the article on {name}, p. {seiten[0]['n']}" + (f"–{seiten[-1]['n']}" if len(seiten) > 1 else "")
+        oeffentlich = auszug(wurzel, f"{name}, {umfang.rpartition(', ')[2]}", umfang)
+        rumpf = etree.SubElement(etree.SubElement(etree.SubElement(oeffentlich, T + "text"), T + "body"), T + "list", type="places")
+        rumpf.append(copy.deepcopy(ort))
+        if start is not None:
+            erster = copy.deepcopy(start)
+            erster.tail, rumpf[0].text = rumpf[0].text, None
+            rumpf[0].insert(0, erster)
+        speichere_auszug(oeffentlich, f"ort-{kennung}")
+
         ort.set(XID, f"ort-{kennung}")
         tei = etree.Element(T + "TEI", nsmap={None: NS})
         tei.set(XID, f"ort-{kennung}.xml")
@@ -182,6 +216,109 @@ def zerlege():
         liste.append(ort)
         etree.ElementTree(tei).write(str(ziel / f"ort-{kennung}.xml"), encoding="utf-8", xml_declaration=True)
     return orte, wurzel
+
+
+def heutige_namen(orte):
+    """Heutige Namen aus register/heutige_namen.json, wo sie vom Druck abweichen: [deutsch, englisch]."""
+    namen = json.loads((ROOT / "register/heutige_namen.json").read_text(encoding="utf-8"))
+    fremd = set(namen) - {o["id"] for o in orte}
+    assert not fremd, f"register/heutige_namen.json nennt unbekannte Orte: {sorted(fremd)}"
+    for o in orte:
+        if o["id"] in namen:
+            n = namen[o["id"]]
+            assert n["name"] != o["name"], f"register/heutige_namen.json: {o['id']} heißt schon im Druck so"
+            o["heute"] = [n["name"], n.get("en", n["name"])]
+            o["heute_wikidata"] = n.get("wikidata", "")
+    ziel = ROOT / "html/daten"
+    ziel.mkdir(parents=True, exist_ok=True)
+    daten = [[o["id"], o["name"], o["heute"], suchform(*o["heute"])] for o in orte if o.get("heute")]
+    (ziel / "heute.json").write_text(json.dumps(daten, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+
+
+def auszug(wurzel, titel, umfang):
+    """Leere TEI-Datei mit dem vollständigen Header der Quelle, ergänzt um einen Hinweis auf den Auszug."""
+    tei = etree.Element(T + "TEI", nsmap={None: NS})
+    kopf = copy.deepcopy(wurzel.find(T + "teiHeader"))
+    tei.append(kopf)
+    datei = kopf.find(T + "fileDesc")
+    erster = datei.find(f"{T}titleStmt/{T}title")
+    unter = etree.Element(T + "title", type="sub")
+    unter.text, unter.tail = f"Extract: {titel}", erster.tail
+    erster.addnext(unter)
+    doi = datei.findtext(f"{T}publicationStmt/{T}idno")
+    stand = datei.find(f"{T}editionStmt/{T}edition").get("n")
+    regeln = kopf.find(f".//{T}editorialDecl")
+    n = etree.Element(T + "p")
+    n.text = (f"This file is an extract from the complete TEI file, version {stand} (DOI {doi}). It was generated automatically "
+              f"for the website of the DH Lab and contains only: {umfang}. The text has not been changed. If the extract starts in "
+              'the middle of a page, the page break of that page is repeated at the beginning, marked rend="beginnt-auf". '
+              "References to other parts of the text point to the complete file. Please cite the complete file.")
+    n.tail = "\n"
+    regeln.insert(0, n)
+    return tei
+
+
+def speichere_auszug(tei, name):
+    ziel = ROOT / "html/tei"
+    ziel.mkdir(parents=True, exist_ok=True)
+    etree.ElementTree(tei).write(str(ziel / f"{name}.xml"), encoding="utf-8", xml_declaration=True)
+
+
+def anhang(orte, wurzel):
+    """Vorwort mit Titelblättern und Register: als Auszug zum Herunterladen und für die Seiten der Website."""
+    ziel = ROOT / "data/anhang"
+    shutil.rmtree(ziel, ignore_errors=True)
+    ziel.mkdir(parents=True)
+    teile = wurzel.findall(f"{T}text/{T}group/{T}text")
+    vorwort = [t.find(T + "front") for t in teile]
+    verzeichnis = [d for d in teile[-1].find(T + "back") if d.get("type") == "index"]
+    for name, titel, umfang, knoten in (("vorwort", "Title pages and preface", "the title pages of both parts and the preface", vorwort),
+                                        ("register", "Index A and B", "the two indexes", verzeichnis)):
+        tei = auszug(wurzel, titel, umfang)
+        gruppe = etree.SubElement(etree.SubElement(tei, T + "text"), T + "group")
+        if name == "vorwort":
+            for k in knoten:
+                gruppe.append(etree.Element(T + "text"))
+                gruppe[-1].append(copy.deepcopy(k))
+                etree.SubElement(etree.SubElement(gruppe[-1], T + "body"), T + "p")
+        else:
+            gruppe.tag = T + "body"
+            for k in knoten:
+                gruppe.append(copy.deepcopy(k))
+        speichere_auszug(tei, name)
+        if name == "register":
+            verweise(tei, orte)
+        etree.ElementTree(tei).write(str(ziel / f"{name}.xml"), encoding="utf-8", xml_declaration=True)
+
+
+def verweise(tei, orte):
+    """Seitenzahlen des Registers mit Ortsseiten verknüpfen (Attribut ziel, nur für die Website).
+
+    Stehen auf einer Seite mehrere Orte, entscheidet der Name im Register. Ist er nicht eindeutig,
+    bleibt die Seitenzahl ohne Link.
+    """
+    auf_seite = {}
+    for o in orte:
+        for s in {s["n"].strip("[]") for s in o["seiten"]}:
+            auf_seite.setdefault(s, []).append(o)
+    offen = []
+    for item in tei.iter(T + "item"):
+        name = suchform(text(item.find(T + "label"))).split(" | ")
+        land = suchform(text(item.find(T + "region"))).split(" | ")
+        for ref in item.findall(T + "ref"):
+            nr = ref.get("target").removeprefix("#page_")
+            wahl = auf_seite.get(nr, [])
+            for gesucht in (name, [f"{name[0]} {land[0]}"], land):  # "Bad" steht im Register allein vor "Godesberg Rhineland"
+                if len(wahl) > 1:
+                    enger = [o for o in wahl if any(
+                        g == f or g.startswith(f + " ") or f.startswith(g + " ")
+                        for g in gesucht if g for f in suchform(o["name"], *o.get("heute", ())).split(" | "))]
+                    wahl = enger or wahl
+            if len(wahl) == 1:
+                ref.set("ziel", f"ort-{wahl[0]['id']}.html#s-{re.sub('[^0-9A-Za-z]', '', nr)}")
+            else:
+                offen.append(f"{name[0]} {nr}")
+    print("Register:", sum(1 for _ in tei.iter(T + "ref")) - len(offen), "Seitenzahlen verknüpft,", len(offen), "nicht eindeutig")
 
 
 def register(orte):
@@ -203,6 +340,13 @@ def register(orte):
             etree.SubElement(p, T + "region").text = o["region"]
         if o["koord"]:
             etree.SubElement(etree.SubElement(p, T + "location"), T + "geo").text = " ".join(map(str, o["koord"]))
+        for sprache, heute in zip(("de", "en"), o.get("heute", ())):
+            n = etree.SubElement(p, T + "note", type="heute")
+            n.set("{http://www.w3.org/XML/1998/namespace}lang", sprache)
+            n.text = heute
+        if o.get("heute_wikidata"):
+            etree.SubElement(p, T + "note", type="heute-wikidata").text = o["heute_wikidata"]
+        etree.SubElement(p, T + "note", type="suche").text = suchform(o["name"], o["region"], *o.get("heute", ()))
         hoechste = max((e["prio"] for e in o["eintraege"] if e["prio"]), key=RANG.get, default="")
         for art in ("meilen", "luftlinie"):
             if o.get(art):
@@ -252,7 +396,8 @@ def kartendaten(orte):
         "branchen": branchen,
         "orte": [
             [o["id"], o["name"], o["region"], *o["koord"],
-             [[e["name"][:90], branchen.index(e["branche"]), e["prio"]] for e in o["eintraege"]]]
+             [[e["name"][:90], branchen.index(e["branche"]), e["prio"]] for e in o["eintraege"]],
+             *([o["heute"]] if o.get("heute") else [])]
             for o in orte if o["koord"] and o["eintraege"]
         ],
     }
@@ -293,9 +438,10 @@ def firmenbezuege(orte):
     etree.ElementTree(aus).write(str(ROOT / "data/indices/firmen.xml"), encoding="utf-8", xml_declaration=True, pretty_print=True)
 
 
-def wortliste(orte):
+def wortliste(orte, wurzel):
     """Alle Wörter der Quelle ab drei Buchstaben, klein und ohne Akzente, für html/js/suche.mjs."""
     namen = [n.text for n in etree.parse(str(ROOT / "register/listorg.xml")).iter(T + "orgName")]
+    namen += [text(d) for d in wurzel.iter(T + "div") if d.get("type") == "preface"]
     for o in orte:
         namen += [o["name"], o["region"], o["einleitung"]]
         for e in o["eintraege"]:
@@ -324,14 +470,16 @@ def stand():
 
 if __name__ == "__main__":
     orte, wurzel = zerlege()
+    heutige_namen(orte)
     make_maps.verorte(orte)
     make_maps.schreibe_basis()
     make_maps.druckkarten(orte)
     weitere_seiten(orte, wurzel)
+    anhang(orte, wurzel)
     register(orte)
     kartendaten(orte)
     firmenbezuege(orte)
-    wortliste(orte)
+    wortliste(orte, wurzel)
     stand()
     (ROOT / "data/json").mkdir(parents=True, exist_ok=True)
     (ROOT / "data/json/orte.json").write_text(json.dumps(orte, ensure_ascii=False, indent=1), encoding="utf-8")
