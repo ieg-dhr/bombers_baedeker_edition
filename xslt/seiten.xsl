@@ -58,7 +58,9 @@
                             <xsl:with-param name="klasse" select="'punktkarte ruhig'"/>
                             <xsl:with-param name="punkte" as="element(punkt)*">
                                 <xsl:for-each select="$messbar">
-                                    <xsl:sort select="abs(number(tei:note[@type = 'meilen']) - number(tei:note[@type = 'luftlinie']))"/>
+                                    <!-- Hervorgehobene Orte zuletzt, damit sie über den anderen Punkten liegen, sonst alphabetisch -->
+                                    <xsl:sort select="if (abs(number(tei:note[@type = 'meilen']) - number(tei:note[@type = 'luftlinie'])) &gt; 15) then 1 else 0"/>
+                                    <xsl:sort select="tei:placeName" lang="de"/>
                                     <xsl:variable name="d" select="number(tei:note[@type = 'meilen']) - number(tei:note[@type = 'luftlinie'])"/>
                                     <xsl:variable name="xy" select="tokenize(tei:note[@type = 'xy'], ' ')"/>
                                     <punkt x="{$xy[1]}" y="{$xy[2]}" r="{if (abs($d) &gt; 15) then 6 else 2.6}" klasse="{if (abs($d) &gt; 15) then 'abweichung' else 'treffer'}" href="{@xml:id}.html" titel="{bb:t('london-punkt', (tei:placeName, tei:note[@type = 'meilen'], tei:note[@type = 'luftlinie']))}"/>
@@ -74,7 +76,7 @@
                             <thead><tr><th>{bb:t('ort')}</th><th>{bb:t('koord-druck')}</th><th class="zahl">{bb:t('meilen-im-druck')}</th><th class="zahl">{bb:t('berechnet')}</th><th class="zahl">{bb:t('unterschied')}</th></tr></thead>
                             <tbody>
                                 <xsl:for-each select="$abw">
-                                    <xsl:sort select="abs(number(tei:note[@type = 'luftlinie']) - number(tei:note[@type = 'meilen']))" order="descending"/>
+                                    <xsl:sort select="tei:placeName" lang="de"/>
                                     <xsl:variable name="d" select="number(tei:note[@type = 'meilen']) - number(tei:note[@type = 'luftlinie'])"/>
                                     <tr>
                                         <td><a class="quelle" href="{@xml:id}.html">{tei:placeName}</a></td>
