@@ -1,9 +1,23 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <!-- Firmenregister. Von Hand gepflegt: neue Firmen als <org> ergänzen, Einträge über ihre ID zuordnen.
-     cert="medium" heißt: Vorschlag, noch nicht durch das DH Lab bestätigt. Bestätigte Firmen erhalten cert="high". --><TEI xmlns="http://www.tei-c.org/ns/1.0">
-  <teiHeader><fileDesc><titleStmt><title>Firmen</title></titleStmt><publicationStmt><p>DH Lab, CC BY-SA 4.0</p></publicationStmt><sourceDesc><p>Zusammengestellt aus The Bomber's Baedeker (1944)</p></sourceDesc></fileDesc></teiHeader>
+     cert="medium" heißt: Vorschlag, noch nicht vom Editor bestätigt. Bestätigte Firmen erhalten cert="high". --><TEI xmlns="http://www.tei-c.org/ns/1.0">
+  <teiHeader><fileDesc><titleStmt><title>Firmen</title><editor xml:id="editor">Thorsten Wübbena</editor></titleStmt><publicationStmt><p>Herausgeber: Thorsten Wübbena, Leibniz-Institut für Europäische Geschichte (IEG), CC BY-SA 4.0</p></publicationStmt><sourceDesc><p>Zusammengestellt aus The Bomber's Baedeker (1944)</p></sourceDesc></fileDesc></teiHeader>
   <text><body><listOrg>
-    <org xml:id="firma-bmw" resp="#DHLab" cert="medium">
+    <org xml:id="firma-arado" resp="#editor" cert="medium">
+      <orgName type="main">Arado Flugzeugwerke GmbH</orgName>
+      <orgName type="quelle">Arado Flugzeugwerke G.m.b.H.</orgName>
+      <orgName type="quelle">Arado Flugzeugwerke</orgName>
+      <orgName type="quelle">Arado</orgName>
+      <idno type="GND">4380405-6</idno>
+      <idno type="Wikidata">Q624899</idno>
+      <idno type="PM20">co/041595</idno>
+      <note type="hinweis" xml:lang="de">Das Hauptwerk in Brandenburg hat im Druck zwei Einträge, weil es aus zwei Teilen beiderseits des Flugplatzes bestand.</note>
+      <note type="hinweis" xml:lang="en">The main works in Brandenburg has two entries in the print because it consisted of two sections separated by the aerodrome.</note>
+      <note type="suchwort">Arado</note>
+      <linkGrp type="standort"><ptr target="#anklam.1"/><ptr target="#berlin.82"/><ptr target="#brandenburg.5"/><ptr target="#brandenburg.6"/><ptr target="#rathenow.1"/><ptr target="#tutow.1"/><ptr target="#warnemuende.2"/><ptr target="#wittenberg.2"/></linkGrp>
+      <linkGrp type="erwaehnung"><ptr target="#rostock.6"/></linkGrp>
+    </org>
+    <org xml:id="firma-bmw" resp="#editor" cert="medium">
       <orgName type="main">Bayerische Motoren Werke AG</orgName>
       <orgName type="quelle">B.M.W.</orgName>
       <orgName type="quelle">Bayerische Motorenwerke A.G.</orgName>
@@ -17,7 +31,7 @@
       <linkGrp type="standort"><ptr target="#basdorf.1"/><ptr target="#berlin.61"/><ptr target="#eisenach.2"/><ptr target="#hamburg.63"/><ptr target="#muenchen.14"/><ptr target="#muenchen.15"/><ptr target="#muenchen.29"/></linkGrp>
       <linkGrp type="erwaehnung"><ptr target="#eisenach.3"/><ptr target="#hamburg.61"/><ptr target="#kassel.9"/><ptr target="#muenchen.25"/><ptr target="#muenchen.46"/><ptr target="#solingen-and-district.7"/><ptr target="#warnemuende.2"/><ptr target="#wernigerode.1"/></linkGrp>
     </org>
-    <org xml:id="firma-carl-zeiss" resp="#DHLab" cert="medium">
+    <org xml:id="firma-carl-zeiss" resp="#editor" cert="medium">
       <orgName type="main">Carl Zeiss, Jena</orgName>
       <orgName type="quelle">Carl Zeiss</orgName>
       <orgName type="quelle">Zeiss Works</orgName>
@@ -29,7 +43,7 @@
       <linkGrp type="eigentum"><ptr target="#jena.3"/><ptr target="#jena.5"/><ptr target="#rathenow.3"/></linkGrp>
       <linkGrp type="erwaehnung"><ptr target="#wetzlar.4"/></linkGrp>
     </org>
-    <org xml:id="firma-daimler-benz" resp="#DHLab" cert="medium">
+    <org xml:id="firma-daimler-benz" resp="#editor" cert="medium">
       <orgName type="main">Daimler-Benz AG</orgName>
       <orgName type="quelle">Daimler-Benz A.G.</orgName>
       <orgName type="quelle">Daimler Benz A.G.</orgName>
@@ -42,7 +56,75 @@
       <linkGrp type="standort"><ptr target="#berlin.104"/><ptr target="#gaggenau.1"/><ptr target="#genshagen.1"/><ptr target="#mannheim.21"/><ptr target="#sindelfingen.3"/><ptr target="#sindelfingen.4"/><ptr target="#stuttgart.17"/><ptr target="#stuttgart.18"/></linkGrp>
       <linkGrp type="erwaehnung"><ptr target="#braunschweig.9"/><ptr target="#fallersleben.2"/><ptr target="#leipzig.28"/><ptr target="#muenchen.25"/><ptr target="#ruesselsheim.1"/><ptr target="#ruesselsheim.2"/><ptr target="#stuttgart.44"/><ptr target="#boeblingen.1"/></linkGrp>
     </org>
-    <org xml:id="firma-krupp" resp="#DHLab" cert="medium">
+    <org xml:id="firma-dornier" resp="#editor" cert="medium">
+      <orgName type="main">Dornier-Werke GmbH</orgName>
+      <orgName type="quelle">Dornier Werke G.m.b.H.</orgName>
+      <orgName type="quelle">Norddeutsche Dornier Werke G.m.b.H.</orgName>
+      <orgName type="quelle">Dornier</orgName>
+      <idno type="GND" n="Dornier-Werke">5268196-8</idno>
+      <idno type="GND" n="Norddeutsche Dornier-Werke">7565237-7</idno>
+      <idno type="Wikidata">Q165765</idno>
+      <idno type="PM20">co/007005</idno>
+      <note type="hinweis" xml:lang="de">Die Norddeutschen Dornier-Werke (Berlin, Lübeck, Wismar) waren laut Quelle eine Tochterfirma und sind hier mitgezählt.</note>
+      <note type="hinweis" xml:lang="en">According to the source, Norddeutsche Dornier-Werke (Berlin, Lübeck, Wismar) was a subsidiary; its plants are included here.</note>
+      <note type="suchwort">Dornier</note>
+      <linkGrp type="standort"><ptr target="#berlin.68"/><ptr target="#friedrichshafen.3"/><ptr target="#friedrichshafen.4"/><ptr target="#lindau.1"/><ptr target="#luebeck.7"/><ptr target="#muenchen.16"/><ptr target="#muenchen.17"/><ptr target="#muenchen.18"/><ptr target="#wismar.1"/></linkGrp>
+      <linkGrp type="erwaehnung"><ptr target="#hamburg.57"/><ptr target="#muenchen.6"/></linkGrp>
+    </org>
+    <org xml:id="firma-dynamit" resp="#editor" cert="medium">
+      <orgName type="main">Dynamit AG vorm. Alfred Nobel &amp; Co.</orgName>
+      <orgName type="quelle">Dynamit A.G. vorm. Alfred Nobel &amp; Co.</orgName>
+      <orgName type="quelle">Dynamit A.G.</orgName>
+      <orgName type="quelle">Dynamit A.-G.</orgName>
+      <idno type="GND">277430-6</idno>
+      <idno type="Wikidata">Q872866</idno>
+      <idno type="PM20">co/007199</idno>
+      <note type="hinweis" xml:lang="de">Die GND-Nummer steht für die Firma von 1876 bis 1958, der Wikidata-Eintrag umfasst auch die Nachfolgerin Dynamit Nobel AG.</note>
+      <note type="hinweis" xml:lang="en">The GND number stands for the company from 1876 to 1958; the Wikidata entry also covers its successor, Dynamit Nobel AG.</note>
+      <note type="hinweis" xml:lang="de">Bei Lunow ist der Besitz laut Quelle nicht bestätigt, bei Klietz (Stendal) nennt sie ihn nur wahrscheinlich. Dreetz steht nur unter den Erwähnungen, weil die Quelle dort allein aus der Ähnlichkeit mit Klietz schließt.</note>
+      <note type="hinweis" xml:lang="en">For Lunow the source says that ownership has not been confirmed, for Klietz (Stendal) it only calls it probable. Dreetz is listed only as a mention, because there the source merely infers a connection from the similarity to Klietz.</note>
+      <note type="hinweis" xml:lang="de">Die Werke in Mannheim, Schönebeck und St. Ingbert gehörten laut Quelle nur zum Teil zur Dynamit A.G. Wolfratshausen hat im Druck zwei Einträge, einen unter München und einen eigenen.</note>
+      <note type="hinweis" xml:lang="en">According to the source, the plants in Mannheim, Schönebeck and St. Ingbert belonged to Dynamit A.G. only in part. Wolfratshausen has two entries in the print, one under Munich and one of its own.</note>
+      <note type="suchwort">Dynamit|DYNAMIT</note>
+      <linkGrp type="standort"><ptr target="#allendorf.1"/><ptr target="#dueneberg-kruemmel.1"/><ptr target="#dueneberg-kruemmel.2"/><ptr target="#leverkusen.3"/><ptr target="#lunow.1"/><ptr target="#malchow.1"/><ptr target="#muenchen.37"/><ptr target="#muenchen.38"/><ptr target="#muenchen.39"/><ptr target="#rummenohl.1"/><ptr target="#siegburg.2"/><ptr target="#siegen.15"/><ptr target="#stadeln.1"/><ptr target="#stendal.7"/><ptr target="#wolfratshausen.1"/></linkGrp>
+      <linkGrp type="eigentum"><ptr target="#mannheim.28"/><ptr target="#nuremberg.27"/><ptr target="#schoenebeck.2"/><ptr target="#st-ingbert.2"/></linkGrp>
+      <linkGrp type="erwaehnung"><ptr target="#dreetz.1"/></linkGrp>
+    </org>
+    <org xml:id="firma-heinkel" resp="#editor" cert="medium">
+      <orgName type="main">Ernst Heinkel Flugzeugwerke</orgName>
+      <orgName type="quelle">Ernst Heinkel Flugzeugwerke</orgName>
+      <orgName type="quelle">Heinkel-Werke G.m.b.H.</orgName>
+      <orgName type="quelle">Heinkel Flugzeugwerke</orgName>
+      <orgName type="quelle">Heinkel</orgName>
+      <idno type="GND" n="1922–1943">136951-9</idno>
+      <idno type="GND" n="1943–1945">10107285-5</idno>
+      <idno type="Wikidata">Q155296</idno>
+      <idno type="PM20">co/042507</idno>
+      <note type="hinweis" xml:lang="de">Die Albert Hirth A.G. (Stuttgart) gehörte laut Quelle zu Heinkel. Das Werk von Hirth Motoren in Sindelfingen soll gemeinsam mit Heinkel gebaut worden sein und steht nur unter den Erwähnungen.</note>
+      <note type="hinweis" xml:lang="en">According to the source, Albert Hirth A.G. (Stuttgart) belonged to Heinkel. The Hirth Motoren plant in Sindelfingen is reported to have been built in conjunction with Heinkel and is listed only as a mention.</note>
+      <note type="hinweis" xml:lang="de">Das Werk in Schwerin ist nach Angabe der Quelle nicht bestätigt.</note>
+      <note type="hinweis" xml:lang="en">According to the source, the plant in Schwerin has not been confirmed.</note>
+      <note type="suchwort">Heinkel</note>
+      <linkGrp type="standort"><ptr target="#berlin.69"/><ptr target="#berlin.76"/><ptr target="#rostock.6"/><ptr target="#rostock.7"/><ptr target="#rostock.8"/><ptr target="#rostock.9"/><ptr target="#schwerin.2"/></linkGrp>
+      <linkGrp type="eigentum"><ptr target="#stuttgart.13"/></linkGrp>
+      <linkGrp type="erwaehnung"><ptr target="#rostock.10"/><ptr target="#sindelfingen.2"/></linkGrp>
+    </org>
+    <org xml:id="firma-focke-wulf" resp="#editor" cert="medium">
+      <orgName type="main">Focke-Wulf Flugzeugbau GmbH</orgName>
+      <orgName type="quelle">Focke-Wulf Flugzeugbau G.m.b.H.</orgName>
+      <orgName type="quelle">Focke Wulf G.m.b.H.</orgName>
+      <orgName type="quelle">Focke-Wulf</orgName>
+      <orgName type="quelle">Focke Wulf</orgName>
+      <idno type="GND">5276631-7</idno>
+      <idno type="Wikidata">Q165994</idno>
+      <idno type="PM20">co/042595</idno>
+      <note type="hinweis" xml:lang="de">Das Werk in Sagan kennt die Quelle nur aus Meldungen und konnte es auf Luftbildern nicht sicher bestimmen.</note>
+      <note type="hinweis" xml:lang="en">The source knows the plant in Sagan only from reports and could not identify it with certainty on aerial photographs.</note>
+      <note type="suchwort">Focke</note>
+      <linkGrp type="standort"><ptr target="#berlin.66"/><ptr target="#bremen.13"/><ptr target="#bremen.14"/><ptr target="#bremen.15"/><ptr target="#cottbus.3"/><ptr target="#marienburg.1"/><ptr target="#sagan.3"/><ptr target="#sorau.1"/></linkGrp>
+      <linkGrp type="erwaehnung"><ptr target="#stuttgart.11"/></linkGrp>
+    </org>
+    <org xml:id="firma-krupp" resp="#editor" cert="medium">
       <orgName type="main">Fried. Krupp AG</orgName>
       <orgName type="quelle">Friedrich Krupp A.G.</orgName>
       <orgName type="quelle">Fried. Krupp A.G.</orgName>
@@ -58,7 +140,7 @@
       <linkGrp type="eigentum"><ptr target="#bochum.13"/><ptr target="#bremen.12"/><ptr target="#datteln.2"/><ptr target="#duisburg.17"/><ptr target="#duisburg.35"/><ptr target="#essen.4"/><ptr target="#essen.7"/><ptr target="#essen.8"/><ptr target="#essen.9"/><ptr target="#essen.15"/><ptr target="#essen.17"/><ptr target="#essen.20"/><ptr target="#wanne-eickel.3"/><ptr target="#wanne-eickel.4"/><ptr target="#wanne-eickel.6"/><ptr target="#wanne-eickel.8"/><ptr target="#wanne-eickel.10"/></linkGrp>
       <linkGrp type="erwaehnung"><ptr target="#dortmund.65"/><ptr target="#essen.11"/><ptr target="#magdeburg.20"/><ptr target="#wanne-eickel.5"/></linkGrp>
     </org>
-    <org xml:id="firma-henschel" resp="#DHLab" cert="medium">
+    <org xml:id="firma-henschel" resp="#editor" cert="medium">
       <orgName type="main">Henschel &amp; Sohn</orgName>
       <orgName type="quelle">Henschel</orgName>
       <orgName type="quelle">Henshel &amp; Sohn G.m.b.H.</orgName>
@@ -72,7 +154,7 @@
       <linkGrp type="standort"><ptr target="#berlin.63"/><ptr target="#berlin.77"/><ptr target="#berlin.87"/><ptr target="#kassel.10"/><ptr target="#kassel.12"/><ptr target="#kassel.13"/><ptr target="#kassel.14"/><ptr target="#kassel.11"/></linkGrp>
       <linkGrp type="erwaehnung"><ptr target="#halle.6"/><ptr target="#kassel.15"/><ptr target="#kassel.22"/><ptr target="#muenchen.24"/><ptr target="#rheine.3"/></linkGrp>
     </org>
-    <org xml:id="firma-ig-farben" resp="#DHLab" cert="medium">
+    <org xml:id="firma-ig-farben" resp="#editor" cert="medium">
       <orgName type="main">I.G. Farbenindustrie AG</orgName>
       <orgName type="quelle">I.G. Farbenindustrie A.G.</orgName>
       <orgName type="quelle">I.G. Farben</orgName>
@@ -83,14 +165,14 @@
       <idno type="PM20">co/011650</idno>
       <note type="hinweis" xml:lang="de">Kraftwerke, Tochterfirmen und Werke unter eigenem Namen stehen unter Besitz, auch wenn die I.G. nur beteiligt war. Bei den Leichtmetall- und Griesheim-Werken in Bitterfeld, dem Kraftwerk Leuna und der Zeche Auguste Viktoria (Marl) steht die Zuordnung in benachbarten Einträgen. Bei Blechhammer und Klietz (Stendal) äußert die Quelle nur eine Vermutung.</note>
       <note type="hinweis" xml:lang="en">Power stations, subsidiaries and plants with names of their own are listed as owned, even where I.G. only held a share. For the light metal and Griesheim plants in Bitterfeld, the Leuna power station and the Auguste Viktoria colliery (Marl), the attribution is found in neighbouring entries. For Blechhammer and Klietz (Stendal), the source only voices an assumption.</note>
-      <note type="hinweis" xml:lang="de">Nicht aufgenommen sind die Buna-Werke in Schkopau, weil die Quelle die I.G. dort nicht nennt, und die „Agfa“ Universum Film A.G. (Berlin), die laut Quelle die Ufa ist. Die Dynamit A.G. steht hier nur mit Klietz.</note>
-      <note type="hinweis" xml:lang="en">Not included are the Buna works in Schkopau, because the source does not mention I.G. there, and “Agfa” Universum Film A.G. (Berlin), which according to the source is Ufa. Dynamit A.G. is listed here only with Klietz.</note>
+      <note type="hinweis" xml:lang="de">Nicht aufgenommen sind die Buna-Werke in Schkopau, weil die Quelle die I.G. dort nicht nennt, und die „Agfa“ Universum Film A.G. (Berlin), die laut Quelle die Ufa ist. Die Dynamit A.G. hat eine eigene Seite und steht hier nur mit Klietz.</note>
+      <note type="hinweis" xml:lang="en">Not included are the Buna works in Schkopau, because the source does not mention I.G. there, and “Agfa” Universum Film A.G. (Berlin), which according to the source is Ufa. Dynamit A.G. has a page of its own and is listed here only with Klietz.</note>
       <note type="suchwort">I\. ?G\.|A[Gg][Ff][Aa]\b</note>
       <linkGrp type="standort"><ptr target="#berlin.183"/><ptr target="#bitterfeld.7"/><ptr target="#bitterfeld.13"/><ptr target="#bitterfeld.17"/><ptr target="#dormagen.1"/><ptr target="#eilenburg.3"/><ptr target="#frankfort-on-main.53"/><ptr target="#frankfort-on-main.54"/><ptr target="#frankfort-on-main.55"/><ptr target="#hagen-and-district.33"/><ptr target="#leverkusen.2"/><ptr target="#mannheim.26"/><ptr target="#marburg.2"/><ptr target="#merseburg.4"/><ptr target="#muenchen.33"/><ptr target="#offenbach-on-main.7"/><ptr target="#premnitz.1"/><ptr target="#premnitz.2"/><ptr target="#rheinfelden.3"/><ptr target="#uerdingen-rhine.13"/><ptr target="#wiesbaden.8"/><ptr target="#wuppertal.19"/></linkGrp>
       <linkGrp type="eigentum"><ptr target="#bitterfeld.3"/><ptr target="#bitterfeld.4"/><ptr target="#bitterfeld.8"/><ptr target="#bitterfeld.9" corresp="#bitterfeld.8"/><ptr target="#bitterfeld.10" corresp="#bitterfeld.8"/><ptr target="#bitterfeld.11"/><ptr target="#bitterfeld.12" corresp="#bitterfeld.8"/><ptr target="#bitterfeld.14" corresp="#bitterfeld.13"/><ptr target="#bitterfeld.15" corresp="#bitterfeld.13"/><ptr target="#bitterfeld.19"/><ptr target="#blechhammer.1"/><ptr target="#blechhammer.4"/><ptr target="#dortmund.69"/><ptr target="#duisburg.44"/><ptr target="#frechen.1"/><ptr target="#fuerstenwalde.2"/><ptr target="#koeln-am-rhein.54"/><ptr target="#landsberg.2"/><ptr target="#leverkusen.1"/><ptr target="#mannheim.8"/><ptr target="#marl.3" corresp="#marl.4"/><ptr target="#marl.4"/><ptr target="#merseburg.2" corresp="#merseburg.3"/><ptr target="#merseburg.3"/><ptr target="#rottweil.1"/><ptr target="#schoeningen.1"/><ptr target="#stendal.7"/><ptr target="#waldenburg.6"/><ptr target="#walsrode.1"/></linkGrp>
       <linkGrp type="erwaehnung"><ptr target="#berlin.176"/><ptr target="#bitterfeld.6"/><ptr target="#darmstadt.10"/><ptr target="#frankfort-on-main.11"/><ptr target="#frankfort-on-main.14"/><ptr target="#frankfort-on-main.16"/><ptr target="#frankfort-on-main.18"/><ptr target="#mannheim.2"/><ptr target="#mannheim.7"/><ptr target="#mannheim.10"/><ptr target="#mannheim.35"/><ptr target="#piesteritz.2"/><ptr target="#rheinfelden.1"/><ptr target="#uerdingen-rhine.5"/><ptr target="#wuppertal.21"/></linkGrp>
     </org>
-    <org xml:id="firma-junkers" resp="#DHLab" cert="medium">
+    <org xml:id="firma-junkers" resp="#editor" cert="medium">
       <orgName type="main">Junkers Flugzeug- und Motorenwerke AG</orgName>
       <orgName type="quelle">Junkers Flugzeug &amp; Motorenwerke A.G.</orgName>
       <orgName type="quelle">Junkers</orgName>
@@ -104,7 +186,7 @@
       <linkGrp type="eigentum"><ptr target="#dessau.6"/></linkGrp>
       <linkGrp type="erwaehnung"><ptr target="#aachen.11"/><ptr target="#altdamm.1"/><ptr target="#berlin.118"/><ptr target="#bremen.17"/><ptr target="#chemnitz.22"/><ptr target="#dessau.7"/><ptr target="#dessau.8"/><ptr target="#koethen.1"/><ptr target="#leipzig.15"/><ptr target="#leipzig.26"/><ptr target="#ruesselsheim.2"/><ptr target="#sigmaringen.1"/><ptr target="#solingen-and-district.7"/></linkGrp>
     </org>
-    <org xml:id="firma-messerschmitt" resp="#DHLab" cert="medium">
+    <org xml:id="firma-messerschmitt" resp="#editor" cert="medium">
       <orgName type="main">Messerschmitt AG</orgName>
       <orgName type="quelle">Messerschmitt A.G.</orgName>
       <orgName type="quelle">Messerschmitt</orgName>
@@ -115,7 +197,7 @@
       <linkGrp type="standort"><ptr target="#augsburg.5"/><ptr target="#lechfeld.1"/><ptr target="#regensburg.7"/><ptr target="#regensburg.8"/><ptr target="#ulm.7"/></linkGrp>
       <linkGrp type="erwaehnung"><ptr target="#augsburg.8"/><ptr target="#frankfort-on-main.22"/><ptr target="#solingen-and-district.7"/><ptr target="#speyer.2"/><ptr target="#stuttgart.11"/></linkGrp>
     </org>
-    <org xml:id="firma-robert-bosch" resp="#DHLab" cert="medium">
+    <org xml:id="firma-robert-bosch" resp="#editor" cert="medium">
       <orgName type="main">Robert Bosch GmbH</orgName>
       <orgName type="quelle">Robert Bosch A.G.</orgName>
       <orgName type="quelle">Robert Bosch G.m.b.H.</orgName>
@@ -128,7 +210,7 @@
       <linkGrp type="eigentum"><ptr target="#dessau.9"/><ptr target="#heilbronn.13"/><ptr target="#berlin.135"/></linkGrp>
       <linkGrp type="erwaehnung"><ptr target="#berlin.97"/><ptr target="#sigmaringen.1"/><ptr target="#sindelfingen.1"/><ptr target="#sindelfingen.2"/><ptr target="#stuttgart.34"/><ptr target="#stuttgart.39"/></linkGrp>
     </org>
-    <org xml:id="firma-siemens" resp="#DHLab" cert="medium">
+    <org xml:id="firma-siemens" resp="#editor" cert="medium">
       <orgName type="main">Siemens</orgName>
       <orgName type="quelle">Siemens &amp; Halske A.G.</orgName>
       <orgName type="quelle">Siemens Schuckertwerke A.G.</orgName>
@@ -154,7 +236,7 @@
       <linkGrp type="eigentum"><ptr target="#berlin.130"/><ptr target="#berlin.145"/><ptr target="#braunschweig.22"/><ptr target="#bruchsal.2"/><ptr target="#hanau.2"/><ptr target="#nordenham.5"/><ptr target="#nuremberg.16"/></linkGrp>
       <linkGrp type="erwaehnung"><ptr target="#berlin.30"/><ptr target="#berlin.31"/><ptr target="#nuremberg.9"/></linkGrp>
     </org>
-    <org xml:id="firma-vkf" resp="#DHLab" cert="medium">
+    <org xml:id="firma-vkf" resp="#editor" cert="medium">
       <orgName type="main">Vereinigte Kugellagerfabriken AG</orgName>
       <orgName type="quelle">V.K.F.</orgName>
       <orgName type="quelle">Vereinigte Kugellagerfabrik A.G.</orgName>
@@ -166,7 +248,25 @@
       <linkGrp type="eigentum"><ptr target="#stuttgart.39"/></linkGrp>
       <linkGrp type="erwaehnung"><ptr target="#schweinfurt.1"/><ptr target="#schweinfurt.12"/></linkGrp>
     </org>
-    <org xml:id="firma-zeiss-ikon" resp="#DHLab" cert="medium">
+    <org xml:id="firma-vereinigte-stahlwerke" resp="#editor" cert="medium">
+      <orgName type="main">Vereinigte Stahlwerke AG</orgName>
+      <orgName type="quelle">Vereinigte Stahlwerke A.G.</orgName>
+      <orgName type="quelle">Ver. Stahlwerke A.G.</orgName>
+      <orgName type="quelle">Vereinigte Stahlwerke</orgName>
+      <idno type="GND">124909-5</idno>
+      <idno type="Wikidata">Q507842</idno>
+      <idno type="PM20">co/043657</idno>
+      <note type="hinweis" xml:lang="de">Die meisten Werke liefen unter dem Namen von Tochterfirmen, etwa August Thyssen Hütte, Bochumer Verein, Dortmund-Hörder Hüttenverein, Ruhrstahl oder Deutsche Edelstahlwerke. Sie stehen unter Besitz. Nennt ein Eintrag nur die Tochterfirma, folgt die Zuordnung einem anderen Eintrag der Quelle.</note>
+      <note type="hinweis" xml:lang="en">Most plants operated under the names of subsidiaries, such as August Thyssen Hütte, Bochumer Verein, Dortmund-Hörder Hüttenverein, Ruhrstahl or Deutsche Edelstahlwerke. They are listed as owned. Where an entry names only the subsidiary, the attribution follows another entry in the source.</note>
+      <note type="hinweis" xml:lang="de">Die Zechen und Kokereien der Gelsenkirchener Bergwerks-A.G. sind aufgenommen, weil die Quelle diese Firma in der Beschreibung von Duisburg als Tochter der Vereinigten Stahlwerke nennt. Die Einträge selbst sagen es nicht.</note>
+      <note type="hinweis" xml:lang="en">The collieries and coking plants of Gelsenkirchener Bergwerks-A.G. are included because the source names this company as a subsidiary of Vereinigte Stahlwerke in its description of Duisburg. The entries themselves do not say so.</note>
+      <note type="hinweis" xml:lang="de">Die Gesellschaft für Elektrometallurgie (Eschweiler) gehörte laut Quelle auch zum Hermann-Göring-Konzern. Die Rheinholdshütte (Uerdingen) war an die Deutschen Edelstahlwerke verpachtet. Bei der Dortmunder Union Brückenbau folgt die Zuordnung dem Eintragskopf in Gelsenkirchen. In Berlin gehört nur das Stahllager der Ruhrstahl A.G. dazu.</note>
+      <note type="hinweis" xml:lang="en">According to the source, Gesellschaft für Elektrometallurgie (Eschweiler) also belonged to the Hermann Göring combine. Rheinholdshütte (Uerdingen) was leased to Deutsche Edelstahlwerke. For Dortmunder Union Brückenbau, the attribution follows the heading of the entry in Gelsenkirchen. In Berlin, only the steel storage depot of Ruhrstahl A.G. is meant.</note>
+      <note type="suchwort">Vereinigte[rn]? Stahlwerke|Ver\. ?Stahlwerke|Gelsenkirchener Bergwerk|Edelstahlwerke A\.G\. (?:have|are in)|Deutsche Röhrenwerke|Dortmunder Union Brückenbau</note>
+      <linkGrp type="standort"><ptr target="#gelsenkirchen.34"/><ptr target="#gelsenkirchen.36"/><ptr target="#lippstadt.1"/><ptr target="#siegen.6"/></linkGrp>
+      <linkGrp type="eigentum"><ptr target="#altena.2"/><ptr target="#berlin.56"/><ptr target="#bochum.6" corresp="#bochum.29"/><ptr target="#bochum.7" corresp="#bochum.33"/><ptr target="#bochum.11"/><ptr target="#bochum.16"/><ptr target="#bochum.18"/><ptr target="#bochum.20"/><ptr target="#bochum.22"/><ptr target="#bochum.28"/><ptr target="#bochum.29"/><ptr target="#bochum.30"/><ptr target="#bochum.31"/><ptr target="#bochum.33"/><ptr target="#bochum.34"/><ptr target="#bochum.40"/><ptr target="#brackwede.3"/><ptr target="#castrop-rauxel.6"/><ptr target="#castrop-rauxel.7"/><ptr target="#dortmund.12"/><ptr target="#dortmund.14"/><ptr target="#dortmund.22"/><ptr target="#dortmund.24"/><ptr target="#dortmund.25"/><ptr target="#dortmund.28"/><ptr target="#dortmund.32" corresp="#dortmund.50"/><ptr target="#dortmund.36"/><ptr target="#dortmund.37"/><ptr target="#dortmund.43"/><ptr target="#dortmund.49"/><ptr target="#dortmund.50"/><ptr target="#dortmund.51"/><ptr target="#dortmund.54"/><ptr target="#dortmund.55"/><ptr target="#duesseldorf.11"/><ptr target="#duesseldorf.18"/><ptr target="#duisburg.8"/><ptr target="#duisburg.14" corresp="#duisburg.36"/><ptr target="#duisburg.18" corresp="#duisburg.37"/><ptr target="#duisburg.19" corresp="#duisburg.38"/><ptr target="#duisburg.22" corresp="#duisburg.42"/><ptr target="#duisburg.25"/><ptr target="#duisburg.26"/><ptr target="#duisburg.28"/><ptr target="#duisburg.30"/><ptr target="#duisburg.31"/><ptr target="#duisburg.32"/><ptr target="#duisburg.36"/><ptr target="#duisburg.37"/><ptr target="#duisburg.38"/><ptr target="#duisburg.40"/><ptr target="#duisburg.41"/><ptr target="#duisburg.42"/><ptr target="#duisburg.52"/><ptr target="#emden.3"/><ptr target="#eschweiler.5"/><ptr target="#essen.18"/><ptr target="#essen.22"/><ptr target="#gelsenkirchen.8"/><ptr target="#gelsenkirchen.14"/><ptr target="#gelsenkirchen.22"/><ptr target="#gelsenkirchen.29"/><ptr target="#gladbeck.2"/><ptr target="#hagen-and-district.14"/><ptr target="#hanover.12"/><ptr target="#hanover.16" corresp="#hanover.17"/><ptr target="#hanover.17"/><ptr target="#hilden.1"/><ptr target="#krefeld.4"/><ptr target="#krefeld.9" corresp="#krefeld.4"/><ptr target="#letmathe.9"/><ptr target="#lippstadt.2"/><ptr target="#muelheim-ruhr.4" corresp="#muelheim-ruhr.8"/><ptr target="#muelheim-ruhr.7"/><ptr target="#muelheim-ruhr.8"/><ptr target="#remscheid.3"/><ptr target="#schwerte.3"/><ptr target="#schwerte.6"/><ptr target="#siegen.11"/><ptr target="#siegen.12"/><ptr target="#uerdingen-rhine.9"/><ptr target="#wattenscheid.3"/><ptr target="#werdohl.1"/><ptr target="#werdohl.2"/><ptr target="#witten.10"/><ptr target="#witten.11"/></linkGrp>
+    </org>
+    <org xml:id="firma-zeiss-ikon" resp="#editor" cert="medium">
       <orgName type="main">Zeiss Ikon AG</orgName>
       <orgName type="quelle">Zeiss Ikon A.G.</orgName>
       <orgName type="quelle">Zeiss-Ikon A.G.</orgName>

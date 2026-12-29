@@ -206,7 +206,7 @@ def farben(seiten):
         return f" {' '.join(re.findall(r'[^\W_]+', s.casefold()))} "
 
     def druck(datei):
-        """Text einer TEI-Datei in Stücken, ohne alles, was vom DH Lab stammt."""
+        """Text einer TEI-Datei in Stücken, ohne alles, was aus der Edition stammt."""
         wurzel = etree.parse(str(datei)).getroot().find(T + "text")
         def lauf(e):
             if e.tag in {T + n for n in ("supplied", "reg", "corr", "note", "unit")} or (e.tag == T + "head" and e.text == "[Maps]"):
@@ -263,7 +263,7 @@ def heutige_namen(seiten, orte):
 
 
 def zutaten(seiten, orte):
-    """Was das DH Lab ergänzt oder berichtigt hat, ist auch außerhalb des Textes gekennzeichnet.
+    """Was die Edition ergänzt oder berichtigt hat, ist auch außerhalb des Textes gekennzeichnet.
 
     Regionen in Ortsliste und Steckbrief: Schwarz ist nur der Wortlaut des Drucks. Prioritäten, die der
     Druck nur einmal für eine Gruppe nennt: [2] statt (2), auf Ortsseiten, Firmenseiten und in der Zielkarte.

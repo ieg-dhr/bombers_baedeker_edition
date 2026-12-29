@@ -12,7 +12,7 @@
             <xsl:with-param name="daten" select="map{'@context': 'https://schema.org', '@graph': [
                 map{'@type': 'WebSite', '@id': $website || '#website', 'url': bb:adresse('index.html'), 'name': 'The Bomber''s Baedeker', 'description': bb:t('beschreibung'),
                     'inLanguage': ['de', 'en'], 'about': map{'@id': $website || '#buch'}, 'isBasedOn': map{'@id': $tei-link}, 'publisher': $ieg,
-                    'creator': map{'@type': 'Person', 'name': 'Thorsten Wübbena', 'sameAs': 'https://orcid.org/0000-0001-8172-6097', 'affiliation': $ieg}},
+                    'creator': $herausgeber, 'editor': $herausgeber},
                 map{'@type': 'Book', '@id': $website || '#buch', 'name': $buchtitel, 'bookEdition': '2nd (1944) Edition', 'datePublished': '1944', 'inLanguage': 'en',
                     'publisher': map{'@type': 'Organization', 'name': 'Enemy Branch (Foreign Office &amp; Ministry of Economic Warfare)'},
                     'sameAs': 'https://gutenberg-capture.ub.uni-mainz.de/histbuch/content/titleinfo/452051'},

@@ -17,7 +17,7 @@
     </div>
     <div>
       <head>Konzeption und Umsetzung</head>
-      <p>Thorsten Wübbena, DH Lab des IEG. Fragen und Hinweise zu dieser Website bitte an <ref target="mailto:digital@ieg-mainz.de">digital@ieg-mainz.de</ref>.</p>
+      <p>Herausgeber: Thorsten Wübbena, IEG. Fragen und Hinweise zu dieser Website bitte an <ref target="mailto:digital@ieg-mainz.de">digital@ieg-mainz.de</ref>.</p>
     </div>
     <div>
       <head>Hosting</head>
@@ -30,7 +30,8 @@
     <div>
       <head>Urheberrecht und Lizenzen</head>
       <list>
-        <item>Texte und Daten der Edition: DH Lab des IEG, <ref target="https://creativecommons.org/licenses/by-sa/4.0/deed.de">CC BY-SA 4.0</ref>.</item>
+        <item>Texte und Daten der Website: Thorsten Wübbena, IEG, <ref target="https://creativecommons.org/licenses/by-sa/4.0/deed.de">CC BY-SA 4.0</ref>.</item>
+        <item>Text des Handbuchs: <ref target="https://doi.org/10.5281/zenodo.25542120">TEI-Edition, Version v4</ref>, <ref target="https://creativecommons.org/licenses/by-sa/4.0/deed.de">CC BY-SA 4.0</ref>.</item>
         <item>Scans: Universitätsbibliothek Mainz, <ref target="https://gutenberg-capture.ub.uni-mainz.de/histbuch/content/titleinfo/452051">Gutenberg Capture</ref>, dort als gemeinfrei geführt.</item>
         <item>Küsten und Flüsse der Karten: <ref target="https://www.naturalearthdata.com/">Natural Earth</ref>, gemeinfrei.</item>
         <item>Schriften: Besley (© The Besley Project Authors) und Atkinson Hyperlegible Next (© The Atkinson Hyperlegible Next Project Authors), beide unter der SIL Open Font License 1.1.</item>

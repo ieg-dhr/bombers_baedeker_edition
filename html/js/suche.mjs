@@ -54,7 +54,7 @@ const zeigen = async () => {
     a.href = t.meta.ziel;
     a.textContent = t.meta.title;
     bb.faerbe(a);
-    // [2] statt (2): Priorität vom DH Lab ergänzt
+    // [2] statt (2): Priorität in der Edition ergänzt
     if (t.meta.prio) li.querySelector(".kopf").append(Object.assign(document.createElement("span"), { className: `prio ${KLASSE[t.meta.prio.slice(1, -1)]} ${t.meta.prio.startsWith("[") ? "zusatz" : "quelle"}`, textContent: t.meta.prio, title: t.meta.prio.startsWith("[") ? bb.t("prio-ergaenzt") : "" }));
     const ort = t.meta.ort ? Object.assign(document.createElement("span"), { className: "quelle", textContent: t.meta.ort }) : bb.t(t.meta.art === "vorwort" ? "vorwort-treffer" : "ortsbeschreibung");
     li.querySelector(".ort-zeile").append(ort, ["", t.meta.branche, bb.t("seite-im-satz", t.meta.seite)].filter((x) => x !== undefined).join(", "));

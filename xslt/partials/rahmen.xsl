@@ -18,13 +18,14 @@
     <xsl:key name="ort" match="tei:place" use="@xml:id"/>
     <xsl:key name="firma-zu-eintrag" match="tei:ptr" use="substring-after(@target, '#')"/>
     <xsl:key name="scan" match="s" use="string(.)"/>
-    <!-- Bei einer neuen Version der TEI-Datei: DOI und Versionsnummer hier ändern, dazu in register/ueber.xml und ueber_en.xml -->
+    <!-- Bei einer neuen Version der TEI-Datei: DOI und Versionsnummer hier ändern, dazu in register/ueber.xml, ueber_en.xml, impressum.xml und impressum_en.xml -->
     <xsl:variable name="tei-link" select="'https://doi.org/10.5281/zenodo.25542120'"/>
     <xsl:variable name="tei-version" select="'v4'"/>
     <!-- Für die maschinenlesbaren Angaben (JSON-LD) im Kopf der Seiten -->
     <xsl:variable name="buchtitel" select="'The Bomber''s Baedeker. Guide to the Economic Importance of German Towns and Cities'"/>
     <xsl:variable name="lizenz" select="'https://creativecommons.org/licenses/by-sa/4.0/'"/>
-    <xsl:variable name="ieg" select="map{'@type': 'Organization', 'name': 'DH Lab, Leibniz-Institut für Europäische Geschichte (IEG)', 'url': 'https://www.ieg-mainz.de/'}"/>
+    <xsl:variable name="ieg" select="map{'@type': 'Organization', 'name': 'Leibniz-Institut für Europäische Geschichte (IEG)', 'url': 'https://www.ieg-mainz.de/'}"/>
+    <xsl:variable name="herausgeber" select="map{'@type': 'Person', 'name': 'Thorsten Wübbena', 'sameAs': 'https://orcid.org/0000-0001-8172-6097', 'affiliation': $ieg}"/>
     <!-- Was die Seiten laden und ausführen dürfen. Erlaubt ist nur die eigene Adresse. Das eine Skript direkt im
          Kopf ist über seine Prüfsumme freigegeben: Wer es ändert, muss sie neu berechnen, check_site.py prüft das. -->
     <xsl:variable name="kopfskript" select="'document.documentElement.classList.add(&quot;js&quot;)'"/>
@@ -63,7 +64,7 @@
             <xsl:non-matching-substring><xsl:value-of select="."/></xsl:non-matching-substring>
         </xsl:analyze-string>
     </xsl:template>
-    <!-- Region wie im Druck; was das DH Lab ergänzt oder berichtigt, folgt blau in eckigen Klammern -->
+    <!-- Region wie im Druck; was die Edition ergänzt oder berichtigt, folgt blau in eckigen Klammern -->
     <xsl:template match="tei:region | tei:region/tei:choice" mode="region"><xsl:apply-templates select="* | text()[normalize-space()]" mode="region"/></xsl:template>
     <xsl:template match="tei:reg" mode="region"/>
     <xsl:template match="tei:supplied" mode="region"><span class="zusatz" title="{bb:t('ergaenzt-fehlt')}">[{normalize-space(.)}]</span></xsl:template>

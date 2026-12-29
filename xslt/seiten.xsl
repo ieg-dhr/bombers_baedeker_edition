@@ -4,7 +4,7 @@
     <!-- Zielkarte, Karten des Drucks, weitere Seiten, Blick aus London, Suche, Über die Edition, Impressum und Datenschutz -->
     <xsl:import href="partials/druckseite.xsl"/>
     <xsl:template match="/">
-        <!-- Orte mit einer Anmerkung des DH Lab zu falschen Koordinaten -->
+        <!-- Orte mit einer Anmerkung der Edition zu falschen Koordinaten -->
         <xsl:variable name="hinweis" select="$orte//tei:place[doc(concat('../data/editions/', @xml:id, '.xml'))//tei:placeName/tei:note[@type = 'editorial']]"/>
         <xsl:result-document href="karte.html">
             <xsl:call-template name="seite">

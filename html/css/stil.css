@@ -105,7 +105,7 @@ footer nav a { padding: .15rem 0; }
 .kopfzeile { padding-top: 2rem; }
 .kopfzeile > p { max-width: 46rem; margin-top: .6rem; }
 
-/* Prioritäten: Die Zahl hat die Farbe ihrer Herkunft, (1) aus dem Druck schwarz und [2] vom DH Lab blau.
+/* Prioritäten: Die Zahl hat die Farbe ihrer Herkunft, (1) aus dem Druck schwarz und [2] aus der Edition blau.
    Der Balken zeigt den Rang, ein Blau von hell nach dunkel, ohne Bewertung fehlt er. */
 .prio { display: inline-block; min-width: 2.6rem; padding: 0 .3rem; text-align: center; font-weight: 600; line-height: 1.5; background: var(--blatt); border: 1px solid var(--linie); white-space: nowrap; }
 .prio.p1plus, .prio.p1, .prio.p2, .prio.p3 { border-left: .55rem solid var(--p1plus); }

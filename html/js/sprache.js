@@ -17,7 +17,7 @@
     // Ist der Name im Druck falsch geschrieben, steht "richtig:" davor.
     heutiger: (namen) => namen[sprache === "de" ? 0 : 1],
     heute: (namen, schreibfehler) => (namen ? `[${schreibfehler ? t("richtig", bb.heutiger(namen)) : bb.heutiger(namen)}]` : ""),
-    // Wortlaut der Quelle steht schwarz. Was in eckigen Klammern steht oder mit "…" gekürzt ist, stammt vom DH Lab und
+    // Wortlaut der Quelle steht schwarz. Was in eckigen Klammern steht oder mit "…" gekürzt ist, stammt aus der Edition und
     // wird blau. Der Auszug eines Treffers kann mitten in einer Klammer beginnen.
     faerbe: (element) => {
       element.classList.add("quelle");

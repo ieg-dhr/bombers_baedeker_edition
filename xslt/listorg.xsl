@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform" xmlns:tei="http://www.tei-c.org/ns/1.0"
-    xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:bb="urn:bombers-baedeker" exclude-result-prefixes="#all" version="3.0" expand-text="yes">
+    xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:math="http://www.w3.org/2005/xpath-functions/math" xmlns:bb="urn:bombers-baedeker" exclude-result-prefixes="#all" version="3.0" expand-text="yes">
     <!-- Firmenübersicht mit kleinen Karten und je Firma eine Seite -->
     <xsl:import href="partials/rahmen.xsl"/>
     <xsl:variable name="bezuege" select="doc('../data/indices/firmen.xml')"/>
@@ -10,12 +10,12 @@
     <xsl:function name="bb:punkte" as="element(punkt)*">
         <xsl:param name="b" as="element(bezug)*"/>
         <xsl:param name="mass" as="xs:double"/>
-        <!-- je Ort ein Punkt; Standort vor Besitz vor Erwähnung -->
+        <!-- je Ort ein Punkt, Fläche wächst mit der Zahl der Einträge; Standort vor Besitz vor Erwähnung -->
         <xsl:for-each-group select="$b[@x]" group-by="@ort">
             <xsl:sort select="count(current-group())" order="descending"/>
             <xsl:variable name="typ" select="if (current-group()/@typ = 'standort') then 'standort' else if (current-group()/@typ = 'eigentum') then 'eigentum' else 'erwaehnung'"/>
             <xsl:variable name="g" select="current-group()[@typ = $typ]"/>
-            <punkt x="{@x}" y="{@y}" klasse="{$typ}" r="{if ($typ = 'erwaehnung') then 4.5 * $mass else (6 + 1.6 * count($g)) * $mass}" href="ort-{$g[1]/@ort}.html#{$g[1]/@eintrag}"
+            <punkt x="{@x}" y="{@y}" klasse="{$typ}" r="{if ($typ = 'erwaehnung') then 4.5 * $mass else round((3.6 + 4 * math:sqrt(count($g))) * $mass, 1)}" href="ort-{$g[1]/@ort}.html#{$g[1]/@eintrag}"
                 titel="{bb:t('punkt-' || (if ($typ = 'standort' and count($g) gt 1) then 'standorte' else $typ), (string(@ortsname), count($g)))}"/>
         </xsl:for-each-group>
     </xsl:function>
@@ -29,7 +29,7 @@
             <xsl:with-param name="inhalt">
                 <div class="kopfzeile">
                     <h1>{bb:t('nav-firmen')}</h1>
-                    <p>{bb:t('firmen-text')}</p>
+                    <p>{bb:t('firmen-text', bb:zahl(sum(doc('../data/indices/listplace.xml')//tei:note[@type = 'eintraege']/number())))}</p>
                     <xsl:call-template name="firmenlegende"/>
                 </div>
                 <ul class="firmenkarten">
@@ -38,7 +38,7 @@
                         <xsl:variable name="name" select="string(tei:orgName[@type = 'main'])"/>
                         <li>
                             <h2><a href="{@xml:id}.html">{$name}</a></h2>
-                            <p>{bb:t('firmen-standorte', (count($b[@typ = 'standort']), count(distinct-values($b[@typ = 'standort']/@ort))))}</p>
+                            <p>{bb:t('firmen-standorte', (count($b[@typ = 'standort']), count(distinct-values($b[@typ = 'standort']/@ort))))}<xsl:if test="$b[@typ = 'eigentum']">{bb:t('firmen-eigentum-kurz', count($b[@typ = 'eigentum']))}</xsl:if></p>
                             <xsl:call-template name="punktkarte">
                                 <xsl:with-param name="titel" select="bb:t('firmen-karte', $name)"/>
                                 <xsl:with-param name="ringe" select="false()"/>

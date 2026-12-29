@@ -25,22 +25,22 @@ Die Edition entsteht aus der TEI-Datei in [ieg-dhr/bombers_baedeker](https://git
 
 ## Druck und Ergänzungen
 
-Auf der ganzen Website gilt: Schwarz und mit Serifen (Besley) ist nur der Wortlaut des Drucks, wie ihn die Scans zeigen. Alles andere ist Zutat des DH Lab und steht in Blau und ohne Serifen (Atkinson). Der Unterschied in der Schrift bleibt auch bei Farbsehschwäche und im Schwarz-Weiß-Druck erkennbar. Blau und Atkinson sind die Grundeinstellung in `html/css/stil.css`. Schwarz werden nur die Druckseiten (Klasse `text`) und Stellen mit der Klasse `quelle`. In `register/ueber.xml` zeichnet `<quote>` solche Stellen aus. Wer neuen Text ergänzt, muss nichts tun, er ist von selbst blau.
+Auf der ganzen Website gilt: Schwarz und mit Serifen (Besley) ist nur der Wortlaut des Drucks, wie ihn die Scans zeigen. Alles andere ist Ergänzung der Edition und steht in Blau und ohne Serifen (Atkinson). Der Unterschied in der Schrift bleibt auch bei Farbsehschwäche und im Schwarz-Weiß-Druck erkennbar. Blau und Atkinson sind die Grundeinstellung in `html/css/stil.css`. Schwarz werden nur die Druckseiten (Klasse `text`) und Stellen mit der Klasse `quelle`. In `register/ueber.xml` zeichnet `<quote>` solche Stellen aus. Wer neuen Text ergänzt, muss nichts tun, er ist von selbst blau.
 
 `check_site.py` prüft das in beide Richtungen: Schwarzer Text muss wörtlich in der TEI-Datei oder auf den beiden Karten stehen, und auf den Druckseiten muss der ganze Text der Quelle schwarz sein. Außerdem muss jede Seite den Hinweis auf den Prototyp tragen (`prototyp` in `register/texte.xml`).
 
-Ergänzungen und Berichtigungen des DH Lab (`resp="#DHLab"`) folgen in Blau und in eckigen Klammern. In Listen, Karte und Suche stehen Namen, Regionen und Prioritäten in der ergänzten Form, ebenfalls mit Klammern; die Suche findet auch die Form des Drucks. `check_site.py` vergleicht Regionen und Prioritäten mit der TEI-Datei.
+Ergänzungen und Berichtigungen der Edition (in der TEI-Datei `resp="#DHLab"`) folgen in Blau und in eckigen Klammern. In Listen, Karte und Suche stehen Namen, Regionen und Prioritäten in der ergänzten Form, ebenfalls mit Klammern; die Suche findet auch die Form des Drucks. `check_site.py` vergleicht Regionen und Prioritäten mit der TEI-Datei.
 
 | TEI | Ortsseite |
 | --- | --- |
 | `choice` mit `orig` und `reg` | `" " " [Focke Wulf G.m.b.H.] Hastedt` |
 | `choice` mit `sic` und `corr` | `Ashaffenburg [Aschaffenburg]` |
 | `supplied` | `[Reinickendorf West Waldstr.]`, Priorität `[2]` statt `(2)`, auch in Suche, Zielkarte und Firmenregister |
-| `[xxx]` und `[X]` im Text | blau: Zeichen des DH Lab für eine Lücke im Blatt und für ein Fußnotenzeichen |
+| `[xxx]` und `[X]` im Text | blau: Zeichen der Edition für eine Lücke im Blatt und für ein Fußnotenzeichen |
 | `choice` mit `sic` und leerem `corr` | `[im Druck doppelt]` hinter dem Text, den der Druck versehentlich zweimal hat |
 | `region` mit `orig` und `reg` | wie im Druck, auch in der Ortsliste; nur der Filter der Suche nutzt `reg` |
 | `corr` mit `cert="medium"` bei Koordinaten | Hinweis, dass die Berichtigung nicht sicher ist |
-| `note type="editorial"` | „Anmerkung des DH Lab“ unter dem Ortskopf |
+| `note type="editorial"` | „Anmerkung der Edition“ unter dem Ortskopf |
 | `label/@n` mit `orig` und `reg` | Überschrift wie im Druck, einheitliche Bezeichnung als Tooltip |
 
 ### Heutige Ortsnamen
@@ -53,7 +53,7 @@ Der Name des Drucks bleibt überall stehen. Der heutige Name ist Zutat der Editi
 "insterburg": {"name": "Tschernjachowsk", "en": "Chernyakhovsk", "wikidata": "Q5655"}
 ```
 
-`en` steht nur da, wenn der Name auf Englisch anders lautet. `"schreibfehler": true` steht bei Orten, deren Name im Druck falsch geschrieben ist. Dort heißt der Zusatz `Glausig [richtig: Glauzig]`. Aufgenommen sind Orte, die heute anders heißen oder anders geschrieben werden. Bei Stadtteilen steht die Stadt in runden Klammern. Orte, die nur eingemeindet wurden und ihren Namen behalten haben, fehlen. Die Zuordnungen sind mit Wikidata abgeglichen (Name und Lage) und vom DH Lab bestätigt.
+`en` steht nur da, wenn der Name auf Englisch anders lautet. `"schreibfehler": true` steht bei Orten, deren Name im Druck falsch geschrieben ist. Dort heißt der Zusatz `Glausig [richtig: Glauzig]`. Aufgenommen sind Orte, die heute anders heißen oder anders geschrieben werden. Bei Stadtteilen steht die Stadt in runden Klammern. Orte, die nur eingemeindet wurden und ihren Namen behalten haben, fehlen. Die Zuordnungen sind mit Wikidata abgeglichen (Name und Lage) und vom Editor bestätigt.
 
 ### TEI-Auszüge
 
@@ -106,7 +106,7 @@ Fasst ein `<org>` mehrere Firmen zusammen, nennt `@n` am `<idno>`, zu welcher di
 
 1. In `shellscripts/tei.sha256` eine Zeile mit SHA-256-Prüfsumme und Tag ergänzen (`shasum -a 256 bombers_baedeker.xml`). Ohne passende Prüfsumme bricht `fetch_data.sh` ab. Für einen Test mit einem anderen Stand auf dem eigenen Rechner: `TEI_UNGEPRUEFT=1 TEI_STAND=main ./shellscripts/fetch_data.sh`.
 2. Den Tag in `shellscripts/fetch_data.sh` und `.github/workflows/build.yml` ändern.
-3. DOI und Version in `xslt/partials/rahmen.xsl`, `register/ueber.xml`, `register/ueber_en.xml` und oben in dieser Datei ändern.
+3. DOI und Version in `xslt/partials/rahmen.xsl`, `register/ueber.xml`, `register/ueber_en.xml`, `register/impressum.xml`, `register/impressum_en.xml` und oben in dieser Datei ändern.
 
 ## Fremde Bibliotheken
 
@@ -133,4 +133,4 @@ Die IDs kommen aus der TEI-Datei (`xml:id`, ab Version v3), zum Beispiel `kassel
 - Schriften Besley und Atkinson Hyperlegible Next: OFL 1.1, siehe `html/schriften/`
 - Die Suche verwendet [Pagefind](https://pagefind.app/) (MIT).
 
-DH Lab, Leibniz-Institut für Europäische Geschichte (IEG), Mainz
+Herausgeber: Thorsten Wübbena, Leibniz-Institut für Europäische Geschichte (IEG), Mainz

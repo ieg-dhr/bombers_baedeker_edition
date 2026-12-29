@@ -42,7 +42,7 @@
       a.href = `ort-${o[0]}.html#${o[0]}.${nr}`;
       a.textContent = e[0];
       li.append(bb.faerbe(a));
-      // e[3]: Priorität vom DH Lab ergänzt, deshalb wie auf der Ortsseite in eckigen Klammern
+      // e[3]: Priorität in der Edition ergänzt, deshalb wie auf der Ortsseite in eckigen Klammern
       if (e[2]) li.append(Object.assign(document.createElement("span"), { className: `prio ${KLASSE[e[2]]} ${e[3] ? "zusatz" : "quelle"}`, textContent: e[3] ? `[${e[2]}]` : `(${e[2]})`, title: e[3] ? bb.t("prio-ergaenzt") : "" }));
       d.querySelector("ul").append(li);
     }

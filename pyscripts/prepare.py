@@ -61,8 +61,8 @@ def text(node, lese=False):
 def fassung(node, art):
     """Text eines Eintrags in einer von zwei Fassungen.
 
-    art="druck": Wortlaut des Drucks, ohne alle Ergänzungen des DH Lab.
-    art="lese":  Lesefassung für Listen, Karte und Suche. Was das DH Lab ergänzt
+    art="druck": Wortlaut des Drucks, ohne alle Ergänzungen der Edition.
+    art="lese":  Lesefassung für Listen, Karte und Suche. Was die Edition ergänzt
                  oder berichtigt, steht in eckigen Klammern: [Focke Wulf G.m.b.H.] Hastedt
     """
     if node is None:
@@ -128,7 +128,7 @@ def prio(item):
 
 
 def prio_ergaenzt(item):
-    """Der Druck gibt die Priorität nur einmal für eine Gruppe, das DH Lab hat sie hier wiederholt."""
+    """Der Druck gibt die Priorität nur einmal für eine Gruppe, die Edition hat sie hier wiederholt."""
     return item.find(f"{T}measure/{T}num/{T}supplied") is not None
 
 
@@ -266,7 +266,7 @@ def auszug(wurzel, titel, umfang):
     regeln = kopf.find(f".//{T}editorialDecl")
     n = etree.Element(T + "p")
     n.text = (f"This file is an extract from the complete TEI file, version {stand} (DOI {doi}). It was generated automatically "
-              f"for the website of the DH Lab and contains only: {umfang}. The text has not been changed. If the extract starts in "
+              f"for the online edition edited by Thorsten Wübbena (IEG) and contains only: {umfang}. The text has not been changed. If the extract starts in "
               'the middle of a page, the page break of that page is repeated at the beginning, marked rend="beginnt-auf". '
               "References to other parts of the text point to the complete file. Please cite the complete file.")
     n.tail = "\n"
@@ -406,7 +406,7 @@ def weitere_seiten(orte, wurzel):
 
 
 def kartendaten(orte):
-    """Kompakte Daten für die interaktive Zielkarte. Am Ende eines Eintrags steht 1, wenn das DH Lab die Priorität ergänzt hat."""
+    """Kompakte Daten für die interaktive Zielkarte. Am Ende eines Eintrags steht 1, wenn die Edition die Priorität ergänzt hat."""
     branchen = sorted({e["branche"] for o in orte for e in o["eintraege"]})
     daten = {
         "branchen": branchen,
@@ -420,6 +420,12 @@ def kartendaten(orte):
     ziel = ROOT / "html/daten"
     ziel.mkdir(parents=True, exist_ok=True)
     (ziel / "orte.json").write_text(json.dumps(daten, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+
+
+# Abkürzungen im Druck, nach denen ein Satz weitergeht; „m.“ (Meilen) nur vor einer Himmelsrichtung
+ABKUERZUNGEN = "Cie Co Dr Fr Gebr Ges Gr Joh km Rud St Th u Val Ver Vorm vorm".split()
+SATZENDE = re.compile(r"(?<=[a-z0-9)]\.)" + "".join(rf"(?<!\b{a}\.)" for a in ABKUERZUNGEN)
+                      + r"(?!(?<=\bm\.)\s+(?:North|South|East|West|[NSEW]\.))\s+(?=[A-Z])")
 
 
 def firmenbezuege(orte):
@@ -444,7 +450,7 @@ def firmenbezuege(orte):
                     fehlend.append(quelle_nr)
                     continue
                 beleg = eintraege[quelle_nr][1]
-                saetze = re.split(r"(?<=[a-z0-9)]\.)(?<!\bCo\.)(?<!\bkm\.)(?<!\bvorm\.)\s+(?=[A-Z])", beleg["text"])
+                saetze = SATZENDE.split(beleg["text"])
                 fundstellen = [s for s in saetze if muster.search(s)]
                 if beleg is not e:
                     fundstellen.sort(key=lambda s: " ".join(e["name"].split()[:2]) not in s)
