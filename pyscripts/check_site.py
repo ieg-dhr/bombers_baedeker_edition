@@ -191,8 +191,12 @@ def farben(seiten):
     """Schwarz ist nur, was wörtlich in der Quelle steht, und auf den Druckseiten steht die ganze Quelle in Schwarz."""
     stil = (HTML / "css/stil.css").read_text(encoding="utf-8")
     regeln = [r.strip() for r in re.findall(r"([^{}]+)\{[^{}]*(?<![\w-])color:\s*var\(--tinte\)", stil)]
-    if regeln != [".quelle, .text, .leaflet-container a.quelle"] or "color: var(--leinen); font: 400" not in stil:
+    if regeln != [".quelle, .text, .leaflet-container a.quelle"] or "color: var(--blau); font: 400 1.0625rem/1.55 Atkinson" not in stil:
         melde("stil.css: Schwarz außerhalb der Quelle", str(regeln))
+    # Besley ist die Schrift der Quelle: Regeln, die sie setzen, gelten nur für Elemente mit Text der Quelle
+    besley = {r.split("*/")[-1].strip() for r in re.findall(r"([^{}]+)\{[^{}]*(?:font|font-family):[^;{}]*Besley", stil)}
+    if fremd := besley - {"@font-face", ".quelle, .text, .leaflet-container a.quelle", ".probe.schwarz", ".marke", ".untertitel", ".auflage"}:
+        melde("stil.css: Schrift der Quelle an anderer Stelle", str(fremd))
 
     def glatt(s):
         return ohne_leer(s).replace("’", "'").casefold()

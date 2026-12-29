@@ -1,9 +1,15 @@
 /* The Bomber's Baedeker, Online-Edition
    Farben nach dem Einband: graugrüner Deckel, blauer Leinenrücken, schwarzer Druck.
-   Regel: Blau ist die Edition und deshalb die Grundfarbe der ganzen Website. Schwarz ist nur der Wortlaut
-   der Quelle, also Text mit der Klasse "quelle" und die Druckseiten (Klasse "text"). check_site.py prüft das. */
-@font-face { font-family: Besley; src: url(../schriften/besley-latin-ext-wght-normal.woff2) format("woff2"); font-weight: 400 900; font-display: swap; unicode-range: U+0100-024F, U+1E00-1EFF; }
-@font-face { font-family: Besley; src: url(../schriften/besley-latin-wght-normal.woff2) format("woff2"); font-weight: 400 900; font-display: swap; }
+   Regel: Quelle und Edition unterscheiden sich in Farbe und Schrift, damit man sie auch bei kleiner Schrift,
+   bei Farbsehschwäche und im Schwarz-Weiß-Druck auseinanderhält.
+   Die Edition ist die Grundeinstellung der ganzen Website: blau (--blau) in Atkinson, ohne Serifen.
+   Nur der Wortlaut der Quelle ist schwarz (--tinte) in Besley, mit Serifen: Text mit der Klasse "quelle" und die
+   Druckseiten (Klasse "text"). check_site.py prüft das.
+   --blau ist so hell, dass es sich vom Schwarz abhebt (3,5 zu 1), und so dunkel, dass es auf allen Hintergründen
+   lesbar bleibt (mindestens 4,5 zu 1). Flächen und Linien haben das dunklere --leinen. */
+/* Besley wirkt in gleicher Größe größer als Atkinson, size-adjust gleicht das an */
+@font-face { font-family: Besley; size-adjust: 94%; src: url(../schriften/besley-latin-ext-wght-normal.woff2) format("woff2"); font-weight: 400 900; font-display: swap; unicode-range: U+0100-024F, U+1E00-1EFF; }
+@font-face { font-family: Besley; size-adjust: 94%; src: url(../schriften/besley-latin-wght-normal.woff2) format("woff2"); font-weight: 400 900; font-display: swap; }
 @font-face { font-family: Atkinson; src: url(../schriften/atkinson-hyperlegible-next-latin-ext-wght-normal.woff2) format("woff2"); font-weight: 200 800; font-display: swap; unicode-range: U+0100-024F, U+1E00-1EFF; }
 @font-face { font-family: Atkinson; src: url(../schriften/atkinson-hyperlegible-next-latin-wght-normal.woff2) format("woff2"); font-weight: 200 800; font-display: swap; }
 @font-face { font-family: Atkinson; src: url(../schriften/atkinson-hyperlegible-next-latin-wght-italic.woff2) format("woff2"); font-weight: 200 800; font-style: italic; font-display: swap; }
@@ -11,7 +17,8 @@
 :root {
   --grund: #f2f4f0;
   --blatt: #ffffff;
-  --tinte: #1c211f;
+  --tinte: #0a0c0b;
+  --blau: #1762d3;
   --linie: #c9cec2;
   --deckel: #9a9c8c;
   --leinen: #1f4680;
@@ -25,13 +32,13 @@
 
 * { box-sizing: border-box; }
 html { scroll-padding-top: 1rem; }
-body { margin: 0; background: var(--grund); color: var(--leinen); font: 400 1.0625rem/1.55 Atkinson, system-ui, sans-serif; font-variant-numeric: lining-nums; }
-h1, h2 { font-family: Besley, Georgia, serif; font-weight: 700; line-height: 1.15; text-wrap: balance; margin: 0; }
+body { margin: 0; background: var(--grund); color: var(--blau); font: 400 1.0625rem/1.55 Atkinson, system-ui, sans-serif; font-variant-numeric: lining-nums; }
+h1, h2 { font-weight: 700; line-height: 1.15; text-wrap: balance; margin: 0; }
 h1 { font-size: clamp(1.9rem, 3.6vw, 2.9rem); }
 h2 { font-size: 1.4rem; }
 p { margin: 0 0 .8em; }
 /* Links haben die Farbe ihrer Umgebung: Wörter der Quelle bleiben schwarz, der blaue Strich gehört zur Edition */
-a { color: inherit; text-decoration-color: var(--leinen); text-decoration-thickness: 1px; text-underline-offset: .18em; }
+a { color: inherit; text-decoration-color: var(--blau); text-decoration-thickness: 1px; text-underline-offset: .18em; }
 a:hover { text-decoration-thickness: 2px; }
 :focus-visible { outline: 3px solid var(--leinen); outline-offset: 2px; }
 button, input { font: inherit; color: inherit; }
@@ -41,10 +48,12 @@ input[type=search] { border: 1px solid var(--leinen); background: var(--blatt); 
 input[type=checkbox] { accent-color: var(--leinen); width: 1.05rem; height: 1.05rem; margin: 0; }
 .klein, figcaption { font-size: .9rem; }
 .gross { font-size: 1.2rem; max-width: 46rem; }
-.quelle, .text, .leaflet-container a.quelle { color: var(--tinte); }
-.zusatz { color: var(--leinen); }
-.probe { display: inline-block; width: .8em; height: .8em; margin-right: .4em; vertical-align: -.06em; background: var(--leinen); }
-.probe.schwarz { background: var(--tinte); }
+.quelle, .text, .leaflet-container a.quelle { color: var(--tinte); font-family: Besley, Georgia, serif; }
+.zusatz, .eintragszitat { color: var(--blau); font-family: Atkinson, system-ui, sans-serif; }
+/* Legende: Farbfeld mit einem Buchstaben in der Schrift, für die es steht. Vorleseprogramme lassen ihn aus. */
+.probe { display: inline-block; width: 1.25em; margin-right: .4em; background: var(--blau); color: #fff; font: 700 1em/1.25 Atkinson, system-ui, sans-serif; text-align: center; }
+.probe::before { content: "a"; content: "a" / ""; }
+.probe.schwarz { background: var(--tinte); font-family: Besley, Georgia, serif; }
 .sprung { position: absolute; left: -99rem; }
 .sprung:focus { left: 1rem; top: 1rem; background: var(--blatt); padding: .5rem 1rem; z-index: 9; }
 
@@ -107,9 +116,9 @@ footer nav a { padding: .15rem 0; }
 /* Karten */
 .punktkarte, .lage { display: block; width: 100%; height: auto; background: var(--grund); }
 .ringe circle { fill: none; stroke: #5b6f8f; stroke-width: .7; stroke-dasharray: 1.5 4; }
-.ringe text { font: 500 12px Atkinson, sans-serif; fill: var(--leinen); text-anchor: middle; paint-order: stroke; stroke: var(--grund); stroke-width: 4px; }
+.ringe text { font: 500 12px Atkinson, sans-serif; fill: var(--blau); text-anchor: middle; paint-order: stroke; stroke: var(--grund); stroke-width: 4px; }
 .mitte circle { fill: var(--p1plus); }
-.mitte text { font: 700 15px Atkinson, sans-serif; text-anchor: middle; fill: var(--leinen); }
+.mitte text { font: 700 15px Atkinson, sans-serif; text-anchor: middle; fill: var(--blau); }
 .lage .mitte text { font-size: 40px; text-anchor: start; transform: translate(-32px, 24px); }
 .lage .mitte circle { r: 9px; }
 .lage .ringe circle { stroke-width: 1.6; stroke-dasharray: 3 7; }
@@ -132,16 +141,18 @@ figure.breit { margin-top: 1.5rem; max-width: 78rem; }
 /* Startseite */
 .start main { padding: 0; }
 .auftakt { display: grid; grid-template-columns: minmax(19rem, 5fr) 8fr; }
-.einband { --ruecken: clamp(.75rem, 2vw, 1.75rem); background: linear-gradient(90deg, var(--leinen) 0 var(--ruecken), var(--deckel) var(--ruecken)); padding: clamp(2rem, 7vw, 6.5rem) var(--rand) 2.5rem calc(var(--ruecken) + var(--rand)); color: var(--p1plus); display: flex; flex-direction: column; }
+.einband { --ruecken: clamp(.75rem, 2vw, 1.75rem); background: linear-gradient(90deg, var(--leinen) 0 var(--ruecken), var(--deckel) var(--ruecken)); padding: clamp(2rem, 7vw, 6.5rem) var(--rand) 2.5rem calc(var(--ruecken) + var(--rand)); display: flex; flex-direction: column; }
 .einband h1 { font-size: clamp(2.6rem, 5.4vw, 5rem); font-weight: 800; line-height: 1.02; }
 .untertitel { font: 600 1.15rem/1.4 Besley, Georgia, serif; margin: 1.4rem 0 .2rem; max-width: 24rem; }
-.auflage { font: 600 1.05rem/1.4 Besley, Georgia, serif; }
-.einband form { margin-top: auto; padding-top: 2rem; }
+.auflage { font: 600 1.05rem/1.4 Besley, Georgia, serif; margin-bottom: 2rem; }
+/* Weiß auf Blau, weil Blau auf der Farbe des Deckels schlecht lesbar wäre */
+.einband form { margin-top: auto; max-width: 32rem; padding: .8rem 1rem 1rem; background: var(--leinen); color: #fff; }
+.einband form :focus-visible { outline-color: #fff; }
 .einband label { display: block; font-weight: 600; margin-bottom: .3rem; }
 .feld { display: flex; max-width: 30rem; }
-.feld input { border-color: var(--p1plus); border-right: 0; }
+.feld input { border-color: var(--p1plus); border-right: 0; color: var(--blau); }
 .feld button { background: var(--p1plus); color: #fff; border-color: var(--p1plus); }
-.feld button:hover { background: var(--leinen); color: #fff; }
+.feld button:hover { background: var(--p1); color: #fff; }
 .auftakt figure { padding: 1rem var(--rand) 1rem 1rem; align-self: center; }
 .spalten { display: grid; grid-template-columns: 5fr 4fr 4fr; gap: 2rem 3.5rem; padding: 3rem var(--rand) 1rem; }
 .spalten h2 { margin-bottom: .7rem; }
@@ -176,7 +187,7 @@ figure.breit { margin-top: 1.5rem; max-width: 78rem; }
 .ortskopf p { margin: .5rem 0 0; }
 .ortskopf p > span { margin: 0 .55rem; }
 .klammer::before { content: "("; } .klammer::after { content: ")"; }
-.text h3 { font: 700 1.06rem/1.35 Atkinson, sans-serif; text-decoration: underline; text-underline-offset: .22em; margin: 1.9rem 0 .8rem; }
+.text h3 { font-size: 1.06rem; line-height: 1.35; text-decoration: underline; text-underline-offset: .22em; margin: 1.9rem 0 .8rem; }
 .eintrag { margin: 0 0 1.25rem; position: relative; scroll-margin-top: 1rem; }
 .eintrag:target { background: var(--leinen-hell); box-shadow: 0 0 0 .7rem var(--leinen-hell); }
 .eintrag .kopf { display: flex; gap: .9rem; align-items: baseline; }
@@ -192,7 +203,8 @@ figure.breit { margin-top: 1.5rem; max-width: 78rem; }
 .liste { list-style: none; margin: .4rem 0 .6rem; padding-left: 1.6rem; }
 .weiter { display: flex; justify-content: space-between; gap: 1rem; border-top: 1px solid var(--linie); padding-top: 1rem; }
 .weiter [rel=next] { margin-left: auto; text-align: right; }
-#lupe { width: 94vw; height: 94vh; max-width: none; max-height: none; padding: 0; border: 0; background: #22261f; }
+/* color: inherit, weil Browser die Schrift in einem dialog sonst schwarz setzen */
+#lupe { color: inherit; width: 94vw; height: 94vh; max-width: none; max-height: none; padding: 0; border: 0; background: #22261f; }
 #lupe::backdrop { background: rgb(20 24 20 / .7); }
 #lupe form { position: absolute; right: .8rem; top: .8rem; z-index: 2; display: flex; gap: .4rem; }
 #lupe [data-zoom] { min-width: 2.4rem; font-weight: 700; }
@@ -200,7 +212,7 @@ figure.breit { margin-top: 1.5rem; max-width: 78rem; }
 #lupe-bild { width: 100%; height: 100%; }
 
 /* Vorwort und Register */
-.titelblatt { text-align: center; font-family: Besley, Georgia, serif; }
+.titelblatt { text-align: center; }
 .titelblatt .main { font-size: 1.35rem; font-weight: 700; }
 .text h2 { font-size: 1.35rem; text-align: center; margin-bottom: 1rem; }
 .verzeichnis { list-style: none; margin: 0; padding: 0; columns: 2 15rem; column-gap: 2rem; font-size: .97rem; }
@@ -213,7 +225,7 @@ figure.breit { margin-top: 1.5rem; max-width: 78rem; }
 .zitat h2 { margin-bottom: .5rem; }
 .zitattext { margin-bottom: .6rem; overflow-wrap: anywhere; }
 .kopie { font-size: .92rem; padding: .15rem .7rem; }
-.eintragszitat { border-top: 1px solid var(--leinen); margin: .8rem 0 0 1.6rem; padding-top: .5rem; font-size: .92rem; line-height: 1.45; color: var(--leinen); }
+.eintragszitat { border-top: 1px solid var(--leinen); margin: .8rem 0 0 1.6rem; padding-top: .5rem; font-size: .92rem; line-height: 1.45; }
 .ohne-js { border-left: 4px solid var(--leinen); padding-left: .8rem; margin: 1rem 0; }
 
 /* Register */
@@ -267,7 +279,7 @@ fieldset label { display: grid; grid-template-columns: auto auto 1fr; gap: .55re
 .knoepfe button { padding: .1rem .6rem; font-size: .9rem; }
 #kartenzahl { font-weight: 600; margin: 1.1rem 0 .6rem; }
 .leaflet-container { font: inherit; }
-.leaflet-popup-content-wrapper, .leaflet-tooltip, .leaflet-container .leaflet-control-attribution { color: var(--leinen); }
+.leaflet-popup-content-wrapper, .leaflet-tooltip, .leaflet-container .leaflet-control-attribution { color: var(--blau); }
 
 /* Karten von 1944 */
 #karte.druckkarte { background: #e9ebe4; }
@@ -289,7 +301,7 @@ input[type=radio] { accent-color: var(--leinen); width: 1.05rem; height: 1.05rem
 .blaetter span { display: block; margin-top: .3rem; font-size: .92rem; }
 
 .leaflet-container a:not(.quelle), .leaflet-container a.leaflet-popup-close-button { color: inherit; } /* gegen die Linkfarbe von Leaflet */
-.leaflet-bar a { color: var(--leinen); }
+.leaflet-bar a { color: var(--blau); }
 .leaflet-popup-content-wrapper, .leaflet-popup-tip { border-radius: 0; box-shadow: 0 1px 6px rgb(28 33 31 / .35); }
 .leaflet-popup-content { margin: .9rem 1.1rem; max-height: 19rem; overflow-y: auto; font-size: .97rem; line-height: 1.4; }
 .leaflet-popup-content h2 { font-size: 1.15rem; margin-bottom: .4rem; }
@@ -333,7 +345,7 @@ mark { background: #ffe58a; color: inherit; }
   #kartenfilter { padding-top: .4rem; }
   .suchraum { gap: 1rem; padding-top: 1.2rem; }
   #filterkasten { margin-top: .8rem; }
-  #filterkasten > summary { display: list-item; cursor: pointer; font-weight: 600; color: var(--leinen); }
+  #filterkasten > summary { display: list-item; cursor: pointer; font-weight: 600; }
   #kartenfilter { padding-right: var(--rand); }
   .belegort { grid-template-columns: 1fr; }
 }
@@ -353,7 +365,9 @@ mark { background: #ffe58a; color: inherit; }
   .register .zahl { overflow-wrap: normal; }
 }
 @media print {
-  .deckel nav, .sprache, .menue, .kopie, .eintragszitat, .werkzeuge, .weiter, footer, .anker { display: none; }
+  .deckel nav, .sprache, .menue, .kopie, .eintragszitat, .werkzeuge, .weiter, footer, .anker, .einband form { display: none; }
+  /* Browser drucken sonst keine Hintergründe, der weiße Buchstabe der Legende wäre unsichtbar */
+  .probe { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .druckseite { break-before: page; }
 }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }

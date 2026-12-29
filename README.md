@@ -25,7 +25,7 @@ Die Edition entsteht aus der TEI-Datei in [ieg-dhr/bombers_baedeker](https://git
 
 ## Druck und Ergänzungen
 
-Auf der ganzen Website gilt: Schwarz ist nur der Wortlaut des Drucks, wie ihn die Scans zeigen. Alles andere ist Zutat des DH Lab und steht in Blau. Blau ist deshalb die Grundfarbe in `html/css/stil.css`. Schwarz werden nur die Druckseiten (Klasse `text`) und Stellen mit der Klasse `quelle`. In `register/ueber.xml` zeichnet `<quote>` solche Stellen aus. Wer neuen Text ergänzt, muss nichts tun, er ist von selbst blau.
+Auf der ganzen Website gilt: Schwarz und mit Serifen (Besley) ist nur der Wortlaut des Drucks, wie ihn die Scans zeigen. Alles andere ist Zutat des DH Lab und steht in Blau und ohne Serifen (Atkinson). Der Unterschied in der Schrift bleibt auch bei Farbsehschwäche und im Schwarz-Weiß-Druck erkennbar. Blau und Atkinson sind die Grundeinstellung in `html/css/stil.css`. Schwarz werden nur die Druckseiten (Klasse `text`) und Stellen mit der Klasse `quelle`. In `register/ueber.xml` zeichnet `<quote>` solche Stellen aus. Wer neuen Text ergänzt, muss nichts tun, er ist von selbst blau.
 
 `check_site.py` prüft das in beide Richtungen: Schwarzer Text muss wörtlich in der TEI-Datei oder auf den beiden Karten stehen, und auf den Druckseiten muss der ganze Text der Quelle schwarz sein. Außerdem muss jede Seite den Hinweis auf den Prototyp tragen (`prototyp` in `register/texte.xml`).
 
