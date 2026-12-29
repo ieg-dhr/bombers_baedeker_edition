@@ -25,6 +25,8 @@
             <seite sprache="@{sprache}" ziel="@{ziel}" in="./data/indices/listplace.xml" out="orte.html" style="listplace.xsl"/>
             <seite sprache="@{sprache}" ziel="@{ziel}" in="./data/indices/listplace.xml" out="index.html" style="index.xsl"/>
             <seite sprache="@{sprache}" ziel="@{ziel}" in="./data/indices/listorg.xml" out="firmen.html" style="listorg.xsl"/>
+            <seite sprache="@{sprache}" ziel="@{ziel}" in="./data/anhang/vorwort.xml" out="vorwort.html" style="anhang.xsl"/>
+            <seite sprache="@{sprache}" ziel="@{ziel}" in="./data/anhang/register.xml" out="register.html" style="anhang.xsl"/>
             <seite sprache="@{sprache}" ziel="@{ziel}" in="./data/indices/listplace.xml" out="ohne.tmp" style="seiten.xsl"/>
             <delete file="@{ziel}/ohne.tmp" failonerror="false"/>
         </sequential>

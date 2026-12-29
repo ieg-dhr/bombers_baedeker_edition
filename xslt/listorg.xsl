@@ -25,6 +25,7 @@
             <xsl:with-param name="datei" select="'firmen.html'"/>
             <xsl:with-param name="titel" select="bb:t('nav-firmen')"/>
             <xsl:with-param name="aktiv" select="'firmen'"/>
+            <xsl:with-param name="beschreibung" select="bb:t('firmen-beschreibung')"/>
             <xsl:with-param name="inhalt">
                 <div class="kopfzeile">
                     <h1>{bb:t('nav-firmen')}</h1>

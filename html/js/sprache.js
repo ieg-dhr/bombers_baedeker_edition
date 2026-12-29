@@ -6,8 +6,17 @@
   const t = (id, ...werte) => texte[id].replace(/\{(\d)\}/g, (_, i) => werte[i - 1]);
   const skript = document.currentScript.src;
   const wurzel = new URL("..", skript).href; // html/, auch für die Seiten in html/en/
+  // Vergleichsform für Namen, passend zu suchform() in pyscripts/prepare.py: "Wrocław" -> "wroclaw", "Köln" -> "koln"
+  const glatt = (s) => s.toLowerCase().replaceAll("ß", "ss").replaceAll("ł", "l").normalize("NFD").replace(/\p{M}/gu, "").replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+  const umlaute = (s) => s.normalize("NFC").toLowerCase().replaceAll("ä", "ae").replaceAll("ö", "oe").replaceAll("ü", "ue");
   window.bb = {
     t,
+    glatt,
+    formen: (name) => [glatt(name), glatt(umlaute(name))], // "Köln" -> "koln" und "koeln"
+    // Heutiger Name [deutsch, englisch]: Zutat der Edition, deshalb immer in eckigen Klammern und mit der Klasse "zusatz"
+    heute: (namen) => (namen ? `[${namen[sprache === "de" ? 0 : 1]}]` : ""),
+    // Sprungmarke der Adresse; ungültige Zeichenfolgen wie "#100%" zählen als keine
+    marke: () => { try { return decodeURIComponent(location.hash.slice(1)); } catch { return ""; } },
     wurzel,
     daten: (pfad) => fetch(wurzel + pfad + new URL(skript).search).then((r) => r.json()), // mit derselben Kennung ?v=... wie die Skripte
     zahl: (n) => n.toLocaleString(sprache),

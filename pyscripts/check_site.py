@@ -4,10 +4,13 @@ Läuft am Ende von shellscripts/build.sh. Auf GitHub bricht der Workflow dann ab
 und die bisherige Fassung der Website bleibt online.
 
 Geprüft werden: Vollständigkeit beider Sprachen, interne Links und Sprungziele,
-der Wortlaut der Quelle auf den Ortsseiten, Scans, Zitierhinweise, Texte der
-Oberfläche und die Größe der Website.
+der Wortlaut der Quelle auf den Ortsseiten, im Vorwort und im Register, die Kennzeichnung
+der heutigen Ortsnamen, TEI-Auszüge, Scans, Zitierhinweise, Texte der Oberfläche und die
+Größe der Website.
 """
 
+import base64
+import hashlib
 import json
 import re
 import sys
@@ -20,7 +23,7 @@ ROOT = Path(__file__).resolve().parent.parent
 HTML = ROOT / "html"
 T = "{http://www.tei-c.org/ns/1.0}"
 XID = "{http://www.w3.org/XML/1998/namespace}id"
-FEST = {"index", "orte", "firmen", "karte", "druckkarten", "london", "suche", "ueber", "weitere-seiten", "impressum", "datenschutz"}
+FEST = {"index", "orte", "firmen", "karte", "druckkarten", "london", "suche", "ueber", "vorwort", "register", "weitere-seiten", "impressum", "datenschutz"}
 GRENZE = 950_000_000  # GitHub Pages erlaubt 1 GB
 fehler = []
 
@@ -53,7 +56,7 @@ def vollstaendig(seiten, orte):
         n = sum(len(d.xpath("//article[@id]")) for s, d in seiten.values() if s == sprache)
         if n != eintraege:
             melde("Zahl der Einträge", f"{sprache}: {n} statt {eintraege}")
-    for name in ("daten/orte.json", "daten/druckkarten.json", "daten/woerter.json", "karten/basis.svg", "karten/grundlage.json", "pagefind/pagefind.js", "images/vorschau.png"):
+    for name in ("daten/orte.json", "daten/druckkarten.json", "daten/woerter.json", "daten/heute.json", "vendor/openseadragon-6.1.1/openseadragon.min.js", "tei/vorwort.xml", "tei/register.xml", "karten/basis.svg", "karten/grundlage.json", "pagefind/pagefind.js", "images/vorschau.png"):
         if not (HTML / name).is_file() or not (HTML / name).stat().st_size:
             melde("Datei fehlt oder ist leer", name)
 
@@ -71,6 +74,20 @@ def rahmen(seiten, website):
         ids = [e.get("id") for e in d.iter() if isinstance(e.tag, str) and e.get("id")]
         for doppelt in {i for i in ids if ids.count(i) > 1} if len(ids) != len(set(ids)) else ():
             melde("Kennung doppelt", f"{name}: {doppelt}")
+        # Überschriften: keine Ebene überspringen
+        ebenen = [int(h.tag[1]) for h in d.iter("h1", "h2", "h3", "h4", "h5", "h6")]
+        if any(b > a + 1 for a, b in zip(ebenen, ebenen[1:])):
+            melde("Überschriftenebene übersprungen", name)
+        # Content Security Policy: Skripte im Text der Seite laufen nur mit der passenden Prüfsumme
+        regel = d.xpath("string(//meta[@http-equiv='Content-Security-Policy']/@content)")
+        for skript in d.xpath("//script[not(@src)]"):
+            if skript.get("type", "").endswith("json"):
+                try:
+                    json.loads(skript.text)
+                except ValueError:
+                    melde("Daten im Kopf sind kein gültiges JSON", name)
+            elif f"'sha256-{base64.b64encode(hashlib.sha256(skript.text.encode()).digest()).decode()}'" not in regel:
+                melde("Prüfsumme des Skripts fehlt in der Content Security Policy", name)
         for pflicht in ("impressum.html", "datenschutz.html"):
             if not d.xpath(f"//footer//a[@href='{pflicht}']"):
                 melde("Link zu Impressum oder Datenschutz fehlt", name)
@@ -124,11 +141,13 @@ def links(seiten, website, druckkarten):
 def wortlaut(seiten):
     """Jedes Textstück der TEI-Datei muss auf der Ortsseite stehen, in beiden Sprachen."""
     n = 0
-    for pfad in sorted((ROOT / "data/editions").glob("ort-*.xml")):
+    dateien = sorted((ROOT / "data/editions").glob("ort-*.xml")) + sorted((ROOT / "data/anhang").glob("*.xml"))
+    for pfad in dateien:
         quelle = etree.parse(str(pfad)).getroot().find(T + "text")
         for zusatz in quelle.iter(T + "unit"):  # "priority" ist nur Auszeichnung und steht nicht im Druck
             zusatz.text = ""
-        stuecke = [ohne_leer(s) for p in quelle.iter(T + "p", T + "label") for s in p.itertext()]
+        arten = ("p", "label") if pfad.parent.name == "editions" else ("p", "label", "region", "ref", "head", "titlePart", "docImprint")
+        stuecke = [ohne_leer(s) for p in quelle.iter(*(T + a for a in arten)) for s in p.itertext()]
         for ordner in (HTML, HTML / "en"):
             seite = seiten.get((ordner / f"{pfad.stem}.html").resolve())
             if seite is None:
@@ -139,6 +158,41 @@ def wortlaut(seiten):
                 if len(s) > 1 and s not in text:
                     melde("Text der Quelle fehlt", f"{ordner.name}/{pfad.stem}: {s[:70]}")
     return n
+
+
+def heutige_namen(seiten, orte):
+    """Heutige Namen sind Zutat der Edition: immer blau in eckigen Klammern, nie im Text der Quelle.
+
+    Ortsliste und Ortsseite müssen sie mit der Klasse "zusatz" zeigen, der Spaltentext der
+    Druckseiten und die TEI-Auszüge dürfen sie nicht als Zusatz enthalten.
+    """
+    for i, (sprache, ordner) in enumerate((("de", HTML), ("en", HTML / "en"))):
+        liste = seiten[(ordner / "orte.html").resolve()][1]
+        zeilen = {a.get("href"): a.getparent() for a in liste.xpath("//table[@id='ortsliste']//td[1]/a")}
+        for o in orte:
+            datei = f"ort-{o['id']}.html"
+            erwartet = [f"[{o['heute'][i]}]"] if o.get("heute") else []
+            in_liste = ["".join(x.itertext()) for x in zeilen[datei].xpath(".//*[@class='zusatz']")]
+            seite = seiten[(ordner / datei).resolve()][1]
+            auf_seite = [x.text.strip() for x in seite.xpath("//dl[@class='steckbrief']/div[@class='zusatz']/dd") if (x.text or "").startswith("[")]
+            if zeilen[datei].find("a").text != o["name"] or seite.findtext(".//h1") != o["name"]:
+                melde("Ortsname weicht vom Druck ab", f"{sprache}/{datei}")
+            if in_liste != erwartet or auf_seite != erwartet:
+                melde("Heutiger Name nicht als Ergänzung gekennzeichnet", f"{sprache}/{datei}: {in_liste} {auf_seite} statt {erwartet}")
+
+
+def auszuege(orte):
+    """TEI-Auszüge: vollständig, und ihr Text ist Zeichen für Zeichen der Text der Quelle."""
+    quelle = etree.parse(str(ROOT / "data/quelle/bombers_baedeker.xml"), etree.XMLParser(huge_tree=True)).getroot()
+    original = {e.get(XID): "".join(e.itertext()) for e in quelle.iter(T + "item") if e.getparent().get("type") == "places" and e.get("n")}
+    for o in orte:
+        pfad = HTML / f"tei/ort-{o['id']}.xml"
+        if not pfad.is_file():
+            melde("TEI-Auszug fehlt", pfad.name)
+            continue
+        ort = etree.parse(str(pfad)).getroot().find(f"{T}text/{T}body/{T}list/{T}item")
+        if ort.get(XID) != o["id"] or "".join(ort.itertext()) != original[o["id"]]:
+            melde("TEI-Auszug weicht von der Quelle ab", pfad.name)
 
 
 def oberflaeche():
@@ -167,6 +221,8 @@ def main():
     rahmen(seiten, website)
     n_links = links(seiten, website, druckkarten)
     n_text = wortlaut(seiten)
+    heutige_namen(seiten, orte)
+    auszuege(orte)
     bilder = {s["bild"] for o in orte for s in o["seiten"]}
     for b in sorted(bilder):
         for pfad in (HTML / f"scans/{b}.webp", HTML / f"scans/zoom/{b}.webp"):

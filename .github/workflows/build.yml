@@ -6,13 +6,12 @@ on:
   workflow_dispatch:
     inputs:
       tei_stand:
-        description: Tag, Branch oder Commit aus ieg-dhr/bombers_baedeker
+        description: Tag aus ieg-dhr/bombers_baedeker, dessen Prüfsumme in shellscripts/tei.sha256 steht
         default: v4
 
+# Schreibrechte bekommt nur der Job "deploy". "build" führt fremde Pakete aus und darf deshalb nur lesen.
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: pages
@@ -21,28 +20,37 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read # für configure-pages
     env:
       TEI_STAND: ${{ inputs.tei_stand || 'v4' }}
     steps:
-      - uses: actions/checkout@v7
-      - uses: astral-sh/setup-uv@v10.4.0
+      # Actions sind auf Commits festgelegt, Dependabot schlägt neue Versionen vor
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
       - name: Ant bereitstellen
         run: command -v ant || (sudo apt-get update && sudo apt-get install -y ant)
       - name: TEI-Datei holen
         run: ./shellscripts/fetch_data.sh
       - name: Website bauen
         run: uv run --locked ./shellscripts/build.sh
-      - uses: actions/configure-pages@v6
-      - uses: actions/upload-pages-artifact@v5
+      - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5
         with:
           path: html
 
   deploy:
     needs: build
     runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
-        uses: actions/deploy-pages@v5
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5

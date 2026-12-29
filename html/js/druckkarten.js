@@ -25,6 +25,7 @@
     d.innerHTML = '<h2><a></a></h2><p></p>';
     d.querySelector("a").href = `ort-${o.id}.html`;
     d.querySelector("a").textContent = o.name;
+    if (o.heute) d.querySelector("h2").append(" ", Object.assign(document.createElement("span"), { className: "zusatz", textContent: bb.heute(o.heute) }));
     d.querySelector("p").textContent = bb.eintraege(o.n);
     if (o.prio) d.querySelector("p").insertAdjacentHTML("beforeend", `, ${bb.t("hoechste-prio-satz")} <span class="prio ${KLASSE[o.prio]}">(${o.prio})</span>`);
     return d;
@@ -37,8 +38,8 @@
     kacheln?.remove();
     verweise?.remove();
     const grenzen = L.latLngBounds(ort(0, 0), ort(b.breite, b.hoehe));
-    karte.setMinZoom(0).setMaxZoom(b.stufen + 1).setMaxBounds(grenzen.pad(0.15));
-    kacheln = L.tileLayer(`${bb.wurzel}scans/karten/${name}/{z}/{x}_{y}.webp`, { tileSize: b.kachel, maxNativeZoom: b.stufen, maxZoom: b.stufen + 1, noWrap: true, bounds: grenzen }).addTo(karte);
+    karte.setMinZoom(-1).setMaxZoom(b.stufen + 1).setMaxBounds(grenzen.pad(0.15));
+    kacheln = L.tileLayer(`${bb.wurzel}scans/karten/${name}/{z}/{x}_{y}.webp`, { tileSize: b.kachel, minNativeZoom: 0, minZoom: -1, maxNativeZoom: b.stufen, maxZoom: b.stufen + 1, noWrap: true, bounds: grenzen }).addTo(karte);
     karte.fitBounds(grenzen, { animate: false });
     karte.setMinZoom(Math.min(karte.getZoom(), b.stufen));
 
@@ -56,7 +57,7 @@
         for (const f of o.flaechen) teile.push(L.polygon(f.map((p) => ort(...p)), RAHMEN));
         for (const [x0, y0, x1, y1] of o.namen) teile.push(L.rectangle([ort(x0, y0), ort(x1, y1)], { ...RAHMEN, weight: 1, fillOpacity: 0.04 }));
       }
-      const g = L.featureGroup(teile).bindTooltip(o.name, { sticky: true }).bindPopup(() => inhalt(o), { minWidth: 200 });
+      const g = L.featureGroup(teile).bindTooltip([o.name, bb.heute(o.heute)].filter(Boolean).join(" "), { sticky: true }).bindPopup(() => inhalt(o), { minWidth: 200 });
       const grund = teile.map((t) => ({ ...t.options }));
       const hervor = (an) => teile.forEach((t, i) => t.setStyle(an ? { ...AKTIV, dashArray: null } : { weight: grund[i].weight * staerke(), fillOpacity: grund[i].fillOpacity, dashArray: grund[i].dashArray ?? null }));
       hervor(false);
@@ -69,7 +70,7 @@
 
     document.querySelectorAll("[data-blatt]").forEach((d) => { d.hidden = d.dataset.blatt !== name; });
     document.querySelector(`[name=blatt][value=${name}]`).checked = true;
-    document.getElementById("kartenorte").replaceChildren(...b.orte.map((o) => new Option(o.name)));
+    document.getElementById("kartenorte").replaceChildren(...b.orte.flatMap((o) => [new Option(o.name), ...(o.heute ? [Object.assign(new Option(), { value: bb.heute(o.heute).slice(1, -1), label: `${o.name} ${bb.heute(o.heute)}` })] : [])]));
     const erkannt = b.orte.filter((o) => o.rahmen).length;
     document.getElementById("kartenzahl").textContent = name === "staedte" ? bb.t("staedte-zahl", erkannt, b.orte.length - erkannt) : bb.t("ruhr-zahl", b.orte.length);
     feld.value = "";
@@ -84,25 +85,27 @@
   };
 
   const folge = () => {
-    const [name, id] = decodeURIComponent(location.hash.slice(1)).split("/");
-    const ziel = name in daten ? name : "staedte";
+    const [name, id] = bb.marke().split("/");
+    const ziel = Object.hasOwn(daten, name) ? name : "staedte";
     if (ziel !== blatt) lade(ziel);
     if (id) zeige(id);
   };
 
   document.querySelectorAll("[name=blatt]").forEach((r) => r.addEventListener("change", () => { history.replaceState(null, "", `#${r.value}`); lade(r.value); }));
   schalter.addEventListener("change", () => (schalter.checked ? verweise.addTo(karte) : verweise.remove()));
+  // Name der Quelle oder heutiger Name
+  const finde = (wort, passt) => daten[blatt].orte.find((x) => [x.name, ...(x.heute ?? [])].flatMap(bb.formen).some((f) => passt(f, wort)));
   const suche = () => {
-    const wort = feld.value.trim().toLowerCase();
+    const wort = bb.glatt(feld.value);
     if (!wort) return;
-    const o = daten[blatt].orte.find((x) => x.name.toLowerCase() === wort);
+    const o = finde(wort, (f, w) => f === w);
     if (o) { history.replaceState(null, "", `#${blatt}/${o.id}`); zeige(o.id); }
   };
   feld.addEventListener("input", suche);
   document.getElementById("kartenfilter").addEventListener("submit", (e) => {
     e.preventDefault();
-    const wort = feld.value.trim().toLowerCase();
-    const o = wort && daten[blatt].orte.find((x) => x.name.toLowerCase().startsWith(wort));
+    const wort = bb.glatt(feld.value);
+    const o = wort && finde(wort, (f, w) => f.startsWith(w));
     if (o) { feld.value = o.name; suche(); } else if (wort) document.getElementById("kartenzahl").textContent = bb.t("nicht-verknuepft", feld.value.trim());
   });
   window.addEventListener("hashchange", folge);

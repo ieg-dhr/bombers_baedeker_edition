@@ -7,11 +7,12 @@
             <xsl:with-param name="datei" select="'orte.html'"/>
             <xsl:with-param name="titel" select="bb:t('nav-orte')"/>
             <xsl:with-param name="aktiv" select="'orte'"/>
+            <xsl:with-param name="beschreibung" select="bb:t('orte-beschreibung', count(//tei:place))"/>
             <xsl:with-param name="skripte" select="'js/liste.js'"/>
             <xsl:with-param name="inhalt">
                 <div class="kopfzeile">
                     <h1>{bb:t('nav-orte')}</h1>
-                    <p>{bb:t('orte-text', count(//tei:place))}</p>
+                    <p>{bb:t('orte-text', count(//tei:place))} <xsl:call-template name="satz"><xsl:with-param name="id" select="'orte-heute'"/></xsl:call-template></p>
                     <div class="filter">
                         <label for="ortsfilter">{bb:t('orte-filter')}</label>
                         <input id="ortsfilter" type="search" data-filter="#ortsliste" placeholder="{bb:t('orte-beispiel')}"/>
@@ -23,8 +24,8 @@
                     <tbody>
                         <xsl:for-each select="//tei:place">
                             <xsl:variable name="n" select="tei:note"/>
-                            <tr data-text="{lower-case(concat(tei:placeName, ' ', tei:region))}">
-                                <td><a href="{@xml:id}.html">{tei:placeName}</a></td>
+                            <tr data-text="{$n[@type = 'suche']}">
+                                <td><a href="{@xml:id}.html">{tei:placeName}</a><xsl:if test="bb:heute(.)"><xsl:text> </xsl:text><span class="zusatz" title="{bb:t('heutiger-name-titel')}">[{bb:heute(.)}]</span></xsl:if></td>
                                 <td>{tei:region}</td>
                                 <td class="zahl">{if ($n[@type = 'eintraege'] = '0') then '' else $n[@type = 'eintraege']}</td>
                                 <td><xsl:if test="$n[@type = 'prio'] != ''"><span class="prio {bb:klasse($n[@type = 'prio'])}">({$n[@type = 'prio']})</span></xsl:if></td>
