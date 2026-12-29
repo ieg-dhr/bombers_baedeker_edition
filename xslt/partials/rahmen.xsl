@@ -54,6 +54,15 @@
         <xsl:variable name="heute" select="bb:heute($platz)"/>
         <xsl:sequence select="if ($heute = '') then '' else '[' || (if (bb:schreibfehler($platz)) then bb:t('richtig', $heute) else $heute) || ']'"/>
     </xsl:function>
+    <!-- Wortlaut der Quelle, in dem Zusätze stecken können: [Ergänzungen] und das Auslassungszeichen gekürzter Namen
+         werden blau. Das Element darum braucht die Klasse "quelle". Dasselbe für die Skripte: bb.faerbe in sprache.js -->
+    <xsl:template name="wortlaut">
+        <xsl:param name="text" as="xs:string"/>
+        <xsl:analyze-string select="$text" regex="\[[^\]]*\]|…$">
+            <xsl:matching-substring><span class="zusatz">{.}</span></xsl:matching-substring>
+            <xsl:non-matching-substring><xsl:value-of select="."/></xsl:non-matching-substring>
+        </xsl:analyze-string>
+    </xsl:template>
     <!-- Region wie im Druck; was das DH Lab ergänzt oder berichtigt, folgt blau in eckigen Klammern -->
     <xsl:template match="tei:region | tei:region/tei:choice" mode="region"><xsl:apply-templates select="* | text()[normalize-space()]" mode="region"/></xsl:template>
     <xsl:template match="tei:reg" mode="region"/>
@@ -196,7 +205,7 @@
             <body class="{$klasse}" data-stand="{$tei-version}" data-doi="{$tei-link}">
                 <xsl:if test="not($fehlerseite)"><a class="sprung" href="#inhalt">{bb:t('zum-inhalt')}</a></xsl:if>
                 <header class="deckel">
-                    <a class="marke" href="index.html">The Bomber's Baedeker</a>
+                    <a class="marke quelle" href="index.html">The Bomber's Baedeker</a>
                     <button class="menue" type="button" aria-expanded="false" aria-controls="menue">{bb:t('menue')}</button>
                     <nav id="menue" aria-label="{bb:t('hauptmenue')}">
                         <xsl:for-each select="('orte', 'firmen', 'karte', 'druckkarten', 'london', 'suche', 'ueber')">
@@ -208,6 +217,12 @@
                     </nav>
                     <a class="sprache" lang="{$andere}" hreflang="{$andere}" href="{if ($sprache = 'de') then 'en/' else '../'}{if ($fehlerseite) then '' else $datei}" title="{bb:t('andere-sprache-titel')}">{bb:t('andere-sprache')}</a>
                 </header>
+                <!-- Steht auf jeder Seite, check_site.py prüft das -->
+                <aside class="prototyp" aria-label="{bb:t('prototyp-hinweis')}">
+                    <span><xsl:call-template name="satz"><xsl:with-param name="id" select="'prototyp'"/></xsl:call-template></span>
+                    <span><span class="probe schwarz"/>{bb:t('legende-schwarz')}</span>
+                    <span><span class="probe"/>{bb:t('legende-blau')}</span>
+                </aside>
                 <main id="inhalt"><xsl:sequence select="$inhalt"/></main>
                 <footer>
                     <nav aria-label="{bb:t('rechtliches')}">
@@ -240,7 +255,7 @@
                         else if (@type = 'Wikidata') then concat('https://www.wikidata.org/wiki/', .)
                         else if (@type = 'GeoNames') then concat('https://www.geonames.org/', .)
                         else concat('https://pm20.zbw.eu/folder/', .)"/>
-                    <li><a href="{$ziel}"><xsl:value-of select="if (@type = 'PM20') then bb:t('pm20') else concat(@type, ' ', .)"/></a></li>
+                    <li><a href="{$ziel}"><xsl:value-of select="if (@type = 'PM20') then bb:t('pm20') else concat(@type, ' ', .)"/>{@n ! (' (' || . || ')')}</a></li>
                 </xsl:for-each>
             </ul>
         </xsl:if>

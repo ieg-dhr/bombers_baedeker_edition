@@ -34,16 +34,16 @@
   const inhalt = (o, treffer) => {
     const d = document.createElement("div");
     d.innerHTML = `<h2><a href="ort-${o[0]}.html"></a></h2><ul lang="en"></ul>`;
-    d.querySelector("a").textContent = o[1];
+    Object.assign(d.querySelector("a"), { className: "quelle", textContent: o[1] });
     if (o[6]) d.querySelector("h2").append(" ", heutiger(o));
     for (const [e, nr] of treffer) {
       const li = document.createElement("li");
       const a = document.createElement("a");
       a.href = `ort-${o[0]}.html#${o[0]}.${nr}`;
       a.textContent = e[0];
-      li.append(a);
+      li.append(bb.faerbe(a));
       // e[3]: Priorität vom DH Lab ergänzt, deshalb wie auf der Ortsseite in eckigen Klammern
-      if (e[2]) li.append(Object.assign(document.createElement("span"), { className: `prio ${KLASSE[e[2]]}`, textContent: e[3] ? `[${e[2]}]` : `(${e[2]})`, title: e[3] ? bb.t("prio-ergaenzt") : "" }));
+      if (e[2]) li.append(Object.assign(document.createElement("span"), { className: `prio ${KLASSE[e[2]]} ${e[3] ? "zusatz" : "quelle"}`, textContent: e[3] ? `[${e[2]}]` : `(${e[2]})`, title: e[3] ? bb.t("prio-ergaenzt") : "" }));
       d.querySelector("ul").append(li);
     }
     return d;
@@ -59,14 +59,18 @@
       n += treffer.length;
       const rang = Math.max(...treffer.map(([e]) => RANG[e[2]]));
       const m = L.circleMarker([o[3], o[4]], { radius: 2.6 + 1.7 * Math.sqrt(treffer.length), color: RAND[rang] ?? "#ffffff", weight: 1, fillColor: FARBE[rang], fillOpacity: 0.94 });
-      m.bindTooltip(`${[o[1], bb.heute(o[6], o[7])].filter(Boolean).join(" ")}: ${treffer.length}`).bindPopup(() => inhalt(o, treffer), { minWidth: 270, maxWidth: 340 });
+      m.bindTooltip(() => {
+        const d = document.createElement("div");
+        d.append(Object.assign(document.createElement("span"), { className: "quelle", textContent: o[1] }), ...(o[6] ? [" ", heutiger(o)] : []), `: ${treffer.length}`);
+        return d;
+      }).bindPopup(() => inhalt(o, treffer), { minWidth: 270, maxWidth: 340 });
       m.addTo(lage);
       punkte.set(o[0], m);
     }
     // Dieselben Orte als Liste, für die Bedienung ohne Maus
     document.querySelector("#ortswahl ul").replaceChildren(...sichtbar.map(([o, treffer]) => {
       const li = document.createElement("li");
-      li.append(Object.assign(document.createElement("a"), { href: `ort-${o[0]}.html`, textContent: o[1] }), " ");
+      li.append(Object.assign(document.createElement("a"), { className: "quelle", href: `ort-${o[0]}.html`, textContent: o[1] }), " ");
       if (o[6]) li.append(heutiger(o), " ");
       li.append(Object.assign(document.createElement("span"), { className: "anzahl", textContent: bb.eintraege(treffer.length) }));
       return [o[1], li];

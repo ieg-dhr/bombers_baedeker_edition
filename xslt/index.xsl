@@ -21,9 +21,9 @@
             <xsl:with-param name="inhalt">
                 <section class="auftakt">
                     <div class="einband">
-                        <h1>The Bomber’s Baedeker</h1>
-                        <p class="untertitel" lang="en">Guide to the Economic Importance of German Towns and Cities</p>
-                        <p class="auflage" lang="en">2nd (1944) Edition</p>
+                        <h1 class="quelle">The Bomber’s Baedeker</h1>
+                        <p class="untertitel quelle" lang="en">Guide to the Economic Importance of German Towns and Cities</p>
+                        <p class="auflage quelle" lang="en">2nd (1944) Edition</p>
                         <form action="suche.html" role="search">
                             <label for="q">{bb:t('im-text-suchen')}</label>
                             <div class="feld"><input id="q" name="q" type="search" placeholder="{bb:t('suchbeispiel')}"/><button>{bb:t('suchen')}</button></div>
@@ -58,8 +58,8 @@
                     <div>
                         <h2>{bb:t('nav-druckkarten')}</h2>
                         <p>{bb:t('start-karten')}</p>
-                        <a class="kartenbild" href="druckkarten.html#staedte"><img src="{$wurzel}scans/454124.webp" width="1200" height="908" loading="lazy" alt="{bb:t('start-staedte')}"/><span lang="en">German Industrial Towns</span></a>
-                        <a class="kartenbild" href="druckkarten.html#ruhr"><img src="{$wurzel}scans/454127.webp" width="1200" height="764" loading="lazy" alt="{bb:t('start-ruhr')}"/><span lang="en">The Ruhr</span></a>
+                        <a class="kartenbild" href="druckkarten.html#staedte"><img src="{$wurzel}scans/454124.webp" width="1200" height="908" loading="lazy" alt="{bb:t('start-staedte')}"/><span class="quelle" lang="en">German Industrial Towns</span></a>
+                        <a class="kartenbild" href="druckkarten.html#ruhr"><img src="{$wurzel}scans/454127.webp" width="1200" height="764" loading="lazy" alt="{bb:t('start-ruhr')}"/><span class="quelle" lang="en">The Ruhr</span></a>
                     </div>
                     <div>
                         <h2>{bb:t('start-firmen')}</h2>

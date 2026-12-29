@@ -17,6 +17,27 @@
     // Ist der Name im Druck falsch geschrieben, steht "richtig:" davor.
     heutiger: (namen) => namen[sprache === "de" ? 0 : 1],
     heute: (namen, schreibfehler) => (namen ? `[${schreibfehler ? t("richtig", bb.heutiger(namen)) : bb.heutiger(namen)}]` : ""),
+    // Wortlaut der Quelle steht schwarz. Was in eckigen Klammern steht oder mit "…" gekürzt ist, stammt vom DH Lab und
+    // wird blau. Der Auszug eines Treffers kann mitten in einer Klammer beginnen.
+    faerbe: (element) => {
+      element.classList.add("quelle");
+      let offen = element.textContent.match(/[[\]]/)?.[0] === "]";
+      const lauf = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
+      const stellen = [];
+      while (lauf.nextNode()) stellen.push(lauf.currentNode);
+      for (const stelle of stellen) {
+        const teile = [];
+        for (const stueck of stelle.data.split(/(\[|\]|…$)/).filter(Boolean)) {
+          offen ||= stueck === "[";
+          const blau = offen || stueck === "…";
+          if (stueck === "]") offen = false;
+          if (teile.at(-1)?.blau === blau) teile.at(-1).text += stueck;
+          else teile.push({ blau, text: stueck });
+        }
+        stelle.replaceWith(...teile.map(({ blau, text }) => (blau ? Object.assign(document.createElement("span"), { className: "zusatz", textContent: text }) : text)));
+      }
+      return element;
+    },
     // Sprungmarke der Adresse; ungültige Zeichenfolgen wie "#100%" zählen als keine
     marke: () => { try { return decodeURIComponent(location.hash.slice(1)); } catch { return ""; } },
     wurzel,

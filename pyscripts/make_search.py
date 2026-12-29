@@ -61,7 +61,7 @@ def main():
             p = f"({e['prio']})" if e["prio"] else ""
             # angezeigt wie auf der Ortsseite: [2], wenn das DH Lab die Priorität ergänzt hat; der Filter fasst beide zusammen
             gezeigt = f"[{e['prio']}]" if e["prio_ergaenzt"] else p
-            druck = f"Im Druck: {e['name_druck'].rstrip('.')}. " if e["name_druck"] else ""
+            druck = f"[Im Druck:] {e['name_druck'].rstrip('.')}. " if e["name_druck"] else ""
             schreibe(nr, f"{e['name'].rstrip('.')}. {druck}{e['text']}",
                      {"title": kurz(e["name"]),
                       "ort": o["name"], "branche": branche(e["branche"]) if e["branche"] else "", "seite": e["seite"].strip("[]"), "prio": gezeigt, "ziel": f"ort-{o['id']}.html#{e['id']}"},

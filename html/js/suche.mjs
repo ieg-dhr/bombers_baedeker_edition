@@ -53,10 +53,13 @@ const zeigen = async () => {
     const a = li.querySelector("a");
     a.href = t.meta.ziel;
     a.textContent = t.meta.title;
+    bb.faerbe(a);
     // [2] statt (2): Priorität vom DH Lab ergänzt
-    if (t.meta.prio) li.querySelector(".kopf").append(Object.assign(document.createElement("span"), { className: `prio ${KLASSE[t.meta.prio.slice(1, -1)]}`, textContent: t.meta.prio, title: t.meta.prio.startsWith("[") ? bb.t("prio-ergaenzt") : "" }));
-    li.querySelector(".ort-zeile").textContent = [t.meta.ort ?? bb.t(t.meta.art === "vorwort" ? "vorwort-treffer" : "ortsbeschreibung"), t.meta.branche, bb.t("seite-im-satz", t.meta.seite)].filter(Boolean).join(", ");
-    li.querySelector(".auszug").innerHTML = t.excerpt;
+    if (t.meta.prio) li.querySelector(".kopf").append(Object.assign(document.createElement("span"), { className: `prio ${KLASSE[t.meta.prio.slice(1, -1)]} ${t.meta.prio.startsWith("[") ? "zusatz" : "quelle"}`, textContent: t.meta.prio, title: t.meta.prio.startsWith("[") ? bb.t("prio-ergaenzt") : "" }));
+    const ort = t.meta.ort ? Object.assign(document.createElement("span"), { className: "quelle", textContent: t.meta.ort }) : bb.t(t.meta.art === "vorwort" ? "vorwort-treffer" : "ortsbeschreibung");
+    li.querySelector(".ort-zeile").append(ort, ["", t.meta.branche, bb.t("seite-im-satz", t.meta.seite)].filter((x) => x !== undefined).join(", "));
+    li.querySelector(".auszug").innerHTML = t.excerpt.replace("[Im Druck:]", bb.t("im-druck"));
+    bb.faerbe(li.querySelector(".auszug"));
     liste.append(li);
   }
   gezeigt += teil.length;
@@ -93,7 +96,7 @@ const zeigeHeutige = async (wort, dieser) => {
   heutiger.replaceChildren(...passend.slice(0, 5).map(([id, name, heute, , schreibfehler]) => {
     const p = Object.assign(document.createElement("p"), { className: "zusatz" });
     const kurz = name.replace(/\s*[(/].*$/, "");
-    const ort = Object.assign(document.createElement("a"), { href: `ort-${id}.html`, textContent: name });
+    const ort = Object.assign(document.createElement("a"), { className: "quelle", href: `ort-${id}.html`, textContent: name });
     const im_text = Object.assign(document.createElement("a"), { href: `?q=${encodeURIComponent(kurz)}`, textContent: bb.t("heute-suchen", kurz) });
     p.append(`${bb.t(schreibfehler ? "richtig-treffer" : "heute-treffer")} ${bb.heute(heute)}. ${bb.t("heute-quelle")} `, ort, ". ", im_text);
     return p;

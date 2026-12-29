@@ -22,13 +22,13 @@
                             <noscript><p class="ohne-js"><xsl:call-template name="satz"><xsl:with-param name="id" select="'ohne-js-karte'"/></xsl:call-template></p></noscript>
                             <fieldset id="f-prio"><legend>{bb:t('prioritaet')}</legend>
                                 <xsl:for-each select="('1+', '1', '2', '3', '-')">
-                                    <label><input type="checkbox" value="{.}" checked=""/><span class="prio {bb:klasse(.)}">({.})</span> {bb:t('stufe-' || (if (. = '1+') then '1plus' else if (. = '-') then '0' else .))}</label>
+                                    <label><input type="checkbox" value="{.}" checked=""/><span class="prio {bb:klasse(.)} quelle">({.})</span> {bb:t('stufe-' || (if (. = '1+') then '1plus' else if (. = '-') then '0' else .))}</label>
                                 </xsl:for-each>
                             </fieldset>
                             <fieldset id="f-branche"><legend>{bb:t('branche')}</legend><p class="zusatz klein">{bb:t('filter-einheitlich')}</p><p class="knoepfe"><button type="button" data-alle="1">{bb:t('alle')}</button> <button type="button" data-alle="0">{bb:t('keine')}</button></p></fieldset>
                             <p id="kartenzahl" role="status"/>
                             <details id="ortswahl"><summary>{bb:t('karte-liste')}</summary><ul/></details>
-                            <p class="klein">{bb:t('karte-hinweis', count($orte//tei:place[not(tei:location) and number(tei:note[@type='eintraege']) &gt; 0]))}<xsl:variable name="falsch" select="$hinweis[number(tei:note[@type='eintraege']) &gt; 0]"/><xsl:if test="$falsch"><xsl:call-template name="satz"><xsl:with-param name="id" select="'karte-falsch'"/><xsl:with-param name="w1"><xsl:for-each select="$falsch"><xsl:if test="position() &gt; 1">{if (position() = last()) then bb:t('und') else ', '}</xsl:if><a href="{@xml:id}.html">{tei:placeName}</a></xsl:for-each></xsl:with-param></xsl:call-template></xsl:if></p>
+                            <p class="klein">{bb:t('karte-hinweis', count($orte//tei:place[not(tei:location) and number(tei:note[@type='eintraege']) &gt; 0]))}<xsl:variable name="falsch" select="$hinweis[number(tei:note[@type='eintraege']) &gt; 0]"/><xsl:if test="$falsch"><xsl:call-template name="satz"><xsl:with-param name="id" select="'karte-falsch'"/><xsl:with-param name="w1"><xsl:for-each select="$falsch"><xsl:if test="position() &gt; 1">{if (position() = last()) then bb:t('und') else ', '}</xsl:if><a class="quelle" href="{@xml:id}.html">{tei:placeName}</a></xsl:for-each></xsl:with-param></xsl:call-template></xsl:if></p>
                         </form>
                         <div id="karte" role="region" aria-label="{bb:t('karte-bereich')}"/>
                     </div>
@@ -69,7 +69,7 @@
                     </figure>
                     <section class="kopfzeile">
                         <h2>{bb:t('london-abweichung')}</h2>
-                        <p>{bb:t('london-abweichung-text', count($abw))}<xsl:variable name="belegt" select="$abw[@xml:id = $hinweis/@xml:id]"/><xsl:if test="$belegt"><xsl:call-template name="satz"><xsl:with-param name="id" select="'london-belegt'"/><xsl:with-param name="w1"><xsl:for-each select="$belegt"><xsl:if test="position() &gt; 1">{if (position() = last()) then bb:t('und') else ', '}</xsl:if>{tei:placeName}</xsl:for-each></xsl:with-param></xsl:call-template></xsl:if></p>
+                        <p>{bb:t('london-abweichung-text', count($abw))}<xsl:variable name="belegt" select="$abw[@xml:id = $hinweis/@xml:id]"/><xsl:if test="$belegt"><xsl:call-template name="satz"><xsl:with-param name="id" select="'london-belegt'"/><xsl:with-param name="w1"><xsl:for-each select="$belegt"><xsl:if test="position() &gt; 1">{if (position() = last()) then bb:t('und') else ', '}</xsl:if><span class="quelle">{tei:placeName}</span></xsl:for-each></xsl:with-param></xsl:call-template></xsl:if></p>
                         <table class="register">
                             <thead><tr><th>{bb:t('ort')}</th><th>{bb:t('koord-druck')}</th><th class="zahl">{bb:t('meilen-im-druck')}</th><th class="zahl">{bb:t('berechnet')}</th><th class="zahl">{bb:t('unterschied')}</th></tr></thead>
                             <tbody>
@@ -77,9 +77,9 @@
                                     <xsl:sort select="abs(number(tei:note[@type = 'luftlinie']) - number(tei:note[@type = 'meilen']))" order="descending"/>
                                     <xsl:variable name="d" select="number(tei:note[@type = 'meilen']) - number(tei:note[@type = 'luftlinie'])"/>
                                     <tr>
-                                        <td><a href="{@xml:id}.html">{tei:placeName}</a></td>
-                                        <td>{doc(concat('../data/editions/', @xml:id, '.xml'))//tei:placeName/tei:choice/(tei:orig | tei:sic)/tei:geo}</td>
-                                        <td class="zahl">{tei:note[@type = 'meilen']}</td>
+                                        <td><a class="quelle" href="{@xml:id}.html">{tei:placeName}</a></td>
+                                        <td class="quelle">{doc(concat('../data/editions/', @xml:id, '.xml'))//tei:placeName/tei:choice/(tei:orig | tei:sic)/tei:geo}</td>
+                                        <td class="zahl quelle">{tei:note[@type = 'meilen']}</td>
                                         <td class="zahl zusatz">{tei:note[@type = 'luftlinie']}</td>
                                         <td class="zahl zusatz">{if ($d &gt; 0) then '+' else '−'}{abs($d)}</td>
                                     </tr>
@@ -107,8 +107,8 @@
                             <noscript><p class="ohne-js"><xsl:call-template name="satz"><xsl:with-param name="id" select="'ohne-js-druckkarten'"/></xsl:call-template></p></noscript>
                             <p>{bb:t('druckkarten-text')}</p>
                             <fieldset class="wahl"><legend>{bb:t('karte-wort')}</legend>
-                                <label><input type="radio" name="blatt" value="staedte" checked=""/><span lang="en">German Industrial Towns</span></label>
-                                <label><input type="radio" name="blatt" value="ruhr"/><span lang="en">The Ruhr</span></label>
+                                <label><input type="radio" name="blatt" value="staedte" checked=""/><span class="quelle" lang="en">German Industrial Towns</span></label>
+                                <label><input type="radio" name="blatt" value="ruhr"/><span class="quelle" lang="en">The Ruhr</span></label>
                             </fieldset>
                             <p class="suchzeile"><label for="kartenort">{bb:t('druckkarten-suche')}</label>
                                 <input id="kartenort" type="search" list="kartenorte" autocomplete="off" placeholder="{bb:t('druckkarten-beispiel')}"/><datalist id="kartenorte"/></p>
@@ -268,5 +268,6 @@
     <xsl:template match="tei:ref" mode="html"><a href="{@target}"><xsl:apply-templates mode="html"/></a></xsl:template>
     <xsl:template match="tei:lb" mode="html"><br/></xsl:template>
     <xsl:template match="tei:hi" mode="html"><span class="zusatz"><xsl:apply-templates mode="html"/></span></xsl:template>
+    <xsl:template match="tei:quote" mode="html"><span class="quelle" lang="en"><xsl:apply-templates mode="html"/></span></xsl:template>
     <xsl:template match="tei:code" mode="html"><code><xsl:apply-templates mode="html"/></code></xsl:template>
 </xsl:stylesheet>

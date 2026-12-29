@@ -25,11 +25,11 @@
                         <xsl:for-each select="//tei:place">
                             <xsl:variable name="n" select="tei:note"/>
                             <tr data-text="{$n[@type = 'suche']}">
-                                <td><a href="{@xml:id}.html">{tei:placeName}</a><xsl:if test="bb:heute(.)"><xsl:text> </xsl:text><span class="zusatz" title="{bb:t(if (bb:schreibfehler(.)) then 'richtiger-name-titel' else 'heutiger-name-titel')}">{bb:zusatzname(.)}</span></xsl:if></td>
-                                <td><xsl:apply-templates select="tei:region" mode="region"/></td>
+                                <td><a class="quelle" href="{@xml:id}.html">{tei:placeName}</a><xsl:if test="bb:heute(.)"><xsl:text> </xsl:text><span class="zusatz" title="{bb:t(if (bb:schreibfehler(.)) then 'richtiger-name-titel' else 'heutiger-name-titel')}">{bb:zusatzname(.)}</span></xsl:if></td>
+                                <td class="quelle"><xsl:apply-templates select="tei:region" mode="region"/></td>
                                 <td class="zahl">{if ($n[@type = 'eintraege'] = '0') then '' else $n[@type = 'eintraege']}</td>
                                 <td><xsl:if test="$n[@type = 'prio'] != ''"><span class="prio {bb:klasse($n[@type = 'prio'])}">({$n[@type = 'prio']})</span></xsl:if></td>
-                                <td class="zahl">{$n[@type = 'meilen']}</td>
+                                <td class="zahl quelle">{$n[@type = 'meilen']}</td>
                                 <td class="zahl">{bb:seitenzahl($n[@type = 'seite'])}</td>
                             </tr>
                         </xsl:for-each>

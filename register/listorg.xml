@@ -3,6 +3,20 @@
      cert="medium" heißt: Vorschlag, noch nicht durch das DH Lab bestätigt. Bestätigte Firmen erhalten cert="high". --><TEI xmlns="http://www.tei-c.org/ns/1.0">
   <teiHeader><fileDesc><titleStmt><title>Firmen</title></titleStmt><publicationStmt><p>DH Lab, CC BY-SA 4.0</p></publicationStmt><sourceDesc><p>Zusammengestellt aus The Bomber's Baedeker (1944)</p></sourceDesc></fileDesc></teiHeader>
   <text><body><listOrg>
+    <org xml:id="firma-bmw" resp="#DHLab" cert="medium">
+      <orgName type="main">Bayerische Motoren Werke AG</orgName>
+      <orgName type="quelle">B.M.W.</orgName>
+      <orgName type="quelle">Bayerische Motorenwerke A.G.</orgName>
+      <orgName type="quelle">Bayerische Motoren Werke</orgName>
+      <idno type="GND">2005475-0</idno>
+      <idno type="Wikidata">Q26678</idno>
+      <idno type="PM20">co/003215</idno>
+      <note type="hinweis" xml:lang="de">Zum Werk in Hamburg gibt die Quelle nur Meldungen wieder, die sie selbst nicht für bestätigt hält.</note>
+      <note type="hinweis" xml:lang="en">For the plant in Hamburg, the source only passes on reports that it does not consider confirmed itself.</note>
+      <note type="suchwort">B\.? ?M\.? ?W|Bayerische Motoren</note>
+      <linkGrp type="standort"><ptr target="#basdorf.1"/><ptr target="#berlin.61"/><ptr target="#eisenach.2"/><ptr target="#hamburg.63"/><ptr target="#muenchen.14"/><ptr target="#muenchen.15"/><ptr target="#muenchen.29"/></linkGrp>
+      <linkGrp type="erwaehnung"><ptr target="#eisenach.3"/><ptr target="#hamburg.61"/><ptr target="#kassel.9"/><ptr target="#muenchen.25"/><ptr target="#muenchen.46"/><ptr target="#solingen-and-district.7"/><ptr target="#warnemuende.2"/><ptr target="#wernigerode.1"/></linkGrp>
+    </org>
     <org xml:id="firma-carl-zeiss" resp="#DHLab" cert="medium">
       <orgName type="main">Carl Zeiss, Jena</orgName>
       <orgName type="quelle">Carl Zeiss</orgName>
@@ -58,6 +72,24 @@
       <linkGrp type="standort"><ptr target="#berlin.63"/><ptr target="#berlin.77"/><ptr target="#berlin.87"/><ptr target="#kassel.10"/><ptr target="#kassel.12"/><ptr target="#kassel.13"/><ptr target="#kassel.14"/><ptr target="#kassel.11"/></linkGrp>
       <linkGrp type="erwaehnung"><ptr target="#halle.6"/><ptr target="#kassel.15"/><ptr target="#kassel.22"/><ptr target="#muenchen.24"/><ptr target="#rheine.3"/></linkGrp>
     </org>
+    <org xml:id="firma-ig-farben" resp="#DHLab" cert="medium">
+      <orgName type="main">I.G. Farbenindustrie AG</orgName>
+      <orgName type="quelle">I.G. Farbenindustrie A.G.</orgName>
+      <orgName type="quelle">I.G. Farben</orgName>
+      <orgName type="quelle">I.G.</orgName>
+      <orgName type="quelle">Agfa</orgName>
+      <idno type="GND">16005-2</idno>
+      <idno type="Wikidata">Q156152</idno>
+      <idno type="PM20">co/011650</idno>
+      <note type="hinweis" xml:lang="de">Kraftwerke, Tochterfirmen und Werke unter eigenem Namen stehen unter Besitz, auch wenn die I.G. nur beteiligt war. Bei den Leichtmetall- und Griesheim-Werken in Bitterfeld, dem Kraftwerk Leuna und der Zeche Auguste Viktoria (Marl) steht die Zuordnung in benachbarten Einträgen. Bei Blechhammer und Klietz (Stendal) äußert die Quelle nur eine Vermutung.</note>
+      <note type="hinweis" xml:lang="en">Power stations, subsidiaries and plants with names of their own are listed as owned, even where I.G. only held a share. For the light metal and Griesheim plants in Bitterfeld, the Leuna power station and the Auguste Viktoria colliery (Marl), the attribution is found in neighbouring entries. For Blechhammer and Klietz (Stendal), the source only voices an assumption.</note>
+      <note type="hinweis" xml:lang="de">Nicht aufgenommen sind die Buna-Werke in Schkopau, weil die Quelle die I.G. dort nicht nennt, und die „Agfa“ Universum Film A.G. (Berlin), die laut Quelle die Ufa ist. Die Dynamit A.G. steht hier nur mit Klietz.</note>
+      <note type="hinweis" xml:lang="en">Not included are the Buna works in Schkopau, because the source does not mention I.G. there, and “Agfa” Universum Film A.G. (Berlin), which according to the source is Ufa. Dynamit A.G. is listed here only with Klietz.</note>
+      <note type="suchwort">I\. ?G\.|A[Gg][Ff][Aa]\b</note>
+      <linkGrp type="standort"><ptr target="#berlin.183"/><ptr target="#bitterfeld.7"/><ptr target="#bitterfeld.13"/><ptr target="#bitterfeld.17"/><ptr target="#dormagen.1"/><ptr target="#eilenburg.3"/><ptr target="#frankfort-on-main.53"/><ptr target="#frankfort-on-main.54"/><ptr target="#frankfort-on-main.55"/><ptr target="#hagen-and-district.33"/><ptr target="#leverkusen.2"/><ptr target="#mannheim.26"/><ptr target="#marburg.2"/><ptr target="#merseburg.4"/><ptr target="#muenchen.33"/><ptr target="#offenbach-on-main.7"/><ptr target="#premnitz.1"/><ptr target="#premnitz.2"/><ptr target="#rheinfelden.3"/><ptr target="#uerdingen-rhine.13"/><ptr target="#wiesbaden.8"/><ptr target="#wuppertal.19"/></linkGrp>
+      <linkGrp type="eigentum"><ptr target="#bitterfeld.3"/><ptr target="#bitterfeld.4"/><ptr target="#bitterfeld.8"/><ptr target="#bitterfeld.9" corresp="#bitterfeld.8"/><ptr target="#bitterfeld.10" corresp="#bitterfeld.8"/><ptr target="#bitterfeld.11"/><ptr target="#bitterfeld.12" corresp="#bitterfeld.8"/><ptr target="#bitterfeld.14" corresp="#bitterfeld.13"/><ptr target="#bitterfeld.15" corresp="#bitterfeld.13"/><ptr target="#bitterfeld.19"/><ptr target="#blechhammer.1"/><ptr target="#blechhammer.4"/><ptr target="#dortmund.69"/><ptr target="#duisburg.44"/><ptr target="#frechen.1"/><ptr target="#fuerstenwalde.2"/><ptr target="#koeln-am-rhein.54"/><ptr target="#landsberg.2"/><ptr target="#leverkusen.1"/><ptr target="#mannheim.8"/><ptr target="#marl.3" corresp="#marl.4"/><ptr target="#marl.4"/><ptr target="#merseburg.2" corresp="#merseburg.3"/><ptr target="#merseburg.3"/><ptr target="#rottweil.1"/><ptr target="#schoeningen.1"/><ptr target="#stendal.7"/><ptr target="#waldenburg.6"/><ptr target="#walsrode.1"/></linkGrp>
+      <linkGrp type="erwaehnung"><ptr target="#berlin.176"/><ptr target="#bitterfeld.6"/><ptr target="#darmstadt.10"/><ptr target="#frankfort-on-main.11"/><ptr target="#frankfort-on-main.14"/><ptr target="#frankfort-on-main.16"/><ptr target="#frankfort-on-main.18"/><ptr target="#mannheim.2"/><ptr target="#mannheim.7"/><ptr target="#mannheim.10"/><ptr target="#mannheim.35"/><ptr target="#piesteritz.2"/><ptr target="#rheinfelden.1"/><ptr target="#uerdingen-rhine.5"/><ptr target="#wuppertal.21"/></linkGrp>
+    </org>
     <org xml:id="firma-junkers" resp="#DHLab" cert="medium">
       <orgName type="main">Junkers Flugzeug- und Motorenwerke AG</orgName>
       <orgName type="quelle">Junkers Flugzeug &amp; Motorenwerke A.G.</orgName>
@@ -95,6 +127,32 @@
       <linkGrp type="standort"><ptr target="#berlin.78"/><ptr target="#goeppingen.4"/><ptr target="#stuttgart.19"/><ptr target="#stuttgart.20"/></linkGrp>
       <linkGrp type="eigentum"><ptr target="#dessau.9"/><ptr target="#heilbronn.13"/><ptr target="#berlin.135"/></linkGrp>
       <linkGrp type="erwaehnung"><ptr target="#berlin.97"/><ptr target="#sigmaringen.1"/><ptr target="#sindelfingen.1"/><ptr target="#sindelfingen.2"/><ptr target="#stuttgart.34"/><ptr target="#stuttgart.39"/></linkGrp>
+    </org>
+    <org xml:id="firma-siemens" resp="#DHLab" cert="medium">
+      <orgName type="main">Siemens</orgName>
+      <orgName type="quelle">Siemens &amp; Halske A.G.</orgName>
+      <orgName type="quelle">Siemens Schuckertwerke A.G.</orgName>
+      <orgName type="quelle">Siemens-Schuckert</orgName>
+      <orgName type="quelle">Siemens-Reiniger Werke A.G.</orgName>
+      <orgName type="quelle">Siemens-Plania Werke A.G.</orgName>
+      <orgName type="quelle">Siemens-Apparate G.m.b.H.</orgName>
+      <orgName type="quelle">Siemens Elektrowärme G.m.b.H.</orgName>
+      <idno type="GND" n="Siemens &amp; Halske">2021892-8</idno>
+      <idno type="GND" n="Siemens-Schuckertwerke">39602-3</idno>
+      <idno type="Wikidata" n="Siemens &amp; Halske">Q2290583</idno>
+      <idno type="Wikidata" n="Siemens-Schuckertwerke">Q466871</idno>
+      <idno type="PM20" n="Siemens &amp; Halske">co/045404</idno>
+      <idno type="PM20" n="Siemens-Schuckertwerke">co/045400</idno>
+      <note type="hinweis" xml:lang="de">Zusammengefasst sind Siemens &amp; Halske, die Siemens-Schuckertwerke und ihre Tochterfirmen mit Siemens im Namen. Die Signalwerke (Braunschweig, Bruchsal) und die Seekabelwerke (Nordenham) gehörten laut Quelle nur zum Teil zu Siemens.</note>
+      <note type="hinweis" xml:lang="en">Siemens &amp; Halske, Siemens-Schuckertwerke and their subsidiaries with Siemens in their names are grouped together. According to the source, Signalwerke (Braunschweig, Bruchsal) and Seekabelwerke (Nordenham) belonged to Siemens only in part.</note>
+      <note type="hinweis" xml:lang="de">Die Quelle nennt W.C. Heraeus (Hanau) als Besitz von Siemens &amp; Halske. Nach heutigem Stand betraf das wohl nur die Heraeus-Vacuumschmelze, die Siemens &amp; Halske 1933 mehrheitlich übernahm. Das ist noch zu prüfen.</note>
+      <note type="hinweis" xml:lang="en">The source names W.C. Heraeus (Hanau) as owned by Siemens &amp; Halske. From today’s perspective this probably applied only to Heraeus-Vacuumschmelze, in which Siemens &amp; Halske acquired a majority in 1933. This still needs to be checked.</note>
+      <note type="hinweis" xml:lang="de">Nicht aufgenommen sind Siemens &amp; Huisch (Itzehoe), weil die Quelle keine Verbindung nennt, sowie Siemens-Martin-Öfen, Siemens-Schmelzöfen und Orts- und Straßennamen wie Siemensstadt.</note>
+      <note type="hinweis" xml:lang="en">Not included are Siemens &amp; Huisch (Itzehoe), because the source does not mention a connection, as well as Siemens-Martin furnaces, Siemens melting furnaces, and names of places and streets such as Siemensstadt.</note>
+      <note type="suchwort">Siemens|SIEMENS</note>
+      <linkGrp type="standort"><ptr target="#arnstadt.1"/><ptr target="#berlin.94"/><ptr target="#berlin.95"/><ptr target="#berlin.96"/><ptr target="#berlin.97"/><ptr target="#berlin.131"/><ptr target="#berlin.146"/><ptr target="#berlin.160"/><ptr target="#berlin.161"/><ptr target="#eberswalde.8"/><ptr target="#erlangen.1"/><ptr target="#meissen.2"/><ptr target="#muelheim-ruhr.9"/><ptr target="#muenchen.34"/><ptr target="#nuremberg.10"/><ptr target="#nuremberg.11"/><ptr target="#ratibor.2"/><ptr target="#rudolstadt.1"/><ptr target="#sonneberg.2"/></linkGrp>
+      <linkGrp type="eigentum"><ptr target="#berlin.130"/><ptr target="#berlin.145"/><ptr target="#braunschweig.22"/><ptr target="#bruchsal.2"/><ptr target="#hanau.2"/><ptr target="#nordenham.5"/><ptr target="#nuremberg.16"/></linkGrp>
+      <linkGrp type="erwaehnung"><ptr target="#berlin.30"/><ptr target="#berlin.31"/><ptr target="#nuremberg.9"/></linkGrp>
     </org>
     <org xml:id="firma-vkf" resp="#DHLab" cert="medium">
       <orgName type="main">Vereinigte Kugellagerfabriken AG</orgName>

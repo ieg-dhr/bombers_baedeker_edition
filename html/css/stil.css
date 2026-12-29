@@ -1,6 +1,7 @@
 /* The Bomber's Baedeker, Online-Edition
    Farben nach dem Einband: graugrüner Deckel, blauer Leinenrücken, schwarzer Druck.
-   Regel: Schwarz ist die Quelle, Blau ist die Edition. */
+   Regel: Blau ist die Edition und deshalb die Grundfarbe der ganzen Website. Schwarz ist nur der Wortlaut
+   der Quelle, also Text mit der Klasse "quelle" und die Druckseiten (Klasse "text"). check_site.py prüft das. */
 @font-face { font-family: Besley; src: url(../schriften/besley-latin-ext-wght-normal.woff2) format("woff2"); font-weight: 400 900; font-display: swap; unicode-range: U+0100-024F, U+1E00-1EFF; }
 @font-face { font-family: Besley; src: url(../schriften/besley-latin-wght-normal.woff2) format("woff2"); font-weight: 400 900; font-display: swap; }
 @font-face { font-family: Atkinson; src: url(../schriften/atkinson-hyperlegible-next-latin-ext-wght-normal.woff2) format("woff2"); font-weight: 200 800; font-display: swap; unicode-range: U+0100-024F, U+1E00-1EFF; }
@@ -11,7 +12,6 @@
   --grund: #f2f4f0;
   --blatt: #ffffff;
   --tinte: #1c211f;
-  --grau: #565c55;
   --linie: #c9cec2;
   --deckel: #9a9c8c;
   --leinen: #1f4680;
@@ -25,42 +25,47 @@
 
 * { box-sizing: border-box; }
 html { scroll-padding-top: 1rem; }
-body { margin: 0; background: var(--grund); color: var(--tinte); font: 400 1.0625rem/1.55 Atkinson, system-ui, sans-serif; font-variant-numeric: lining-nums; }
+body { margin: 0; background: var(--grund); color: var(--leinen); font: 400 1.0625rem/1.55 Atkinson, system-ui, sans-serif; font-variant-numeric: lining-nums; }
 h1, h2 { font-family: Besley, Georgia, serif; font-weight: 700; line-height: 1.15; text-wrap: balance; margin: 0; }
 h1 { font-size: clamp(1.9rem, 3.6vw, 2.9rem); }
 h2 { font-size: 1.4rem; }
 p { margin: 0 0 .8em; }
-a { color: var(--leinen); text-decoration-thickness: 1px; text-underline-offset: .18em; }
+/* Links haben die Farbe ihrer Umgebung: Wörter der Quelle bleiben schwarz, der blaue Strich gehört zur Edition */
+a { color: inherit; text-decoration-color: var(--leinen); text-decoration-thickness: 1px; text-underline-offset: .18em; }
 a:hover { text-decoration-thickness: 2px; }
 :focus-visible { outline: 3px solid var(--leinen); outline-offset: 2px; }
 button, input { font: inherit; color: inherit; }
-button { background: var(--blatt); border: 1px solid var(--grau); padding: .35rem .8rem; cursor: pointer; }
-button:hover { border-color: var(--leinen); color: var(--leinen); }
-input[type=search] { border: 1px solid var(--grau); background: var(--blatt); padding: .45rem .7rem; width: 100%; }
+button { background: var(--blatt); border: 1px solid var(--leinen); padding: .35rem .8rem; cursor: pointer; }
+button:hover { border-color: var(--leinen); background: var(--leinen-hell); }
+input[type=search] { border: 1px solid var(--leinen); background: var(--blatt); padding: .45rem .7rem; width: 100%; }
 input[type=checkbox] { accent-color: var(--leinen); width: 1.05rem; height: 1.05rem; margin: 0; }
-.klein, figcaption { font-size: .9rem; color: var(--grau); }
+.klein, figcaption { font-size: .9rem; }
 .gross { font-size: 1.2rem; max-width: 46rem; }
+.quelle, .text, .leaflet-container a.quelle { color: var(--tinte); }
 .zusatz { color: var(--leinen); }
+.probe { display: inline-block; width: .8em; height: .8em; margin-right: .4em; vertical-align: -.06em; background: var(--leinen); }
+.probe.schwarz { background: var(--tinte); }
 .sprung { position: absolute; left: -99rem; }
 .sprung:focus { left: 1rem; top: 1rem; background: var(--blatt); padding: .5rem 1rem; z-index: 9; }
 
-/* Seitenkopf: weißes Blatt am blauen Buchrücken. --kopf ist seine Höhe, die Kartenseiten rechnen damit. */
-:root { --kopf: 3.5rem; }
+/* Seitenkopf: weißes Blatt am blauen Buchrücken, darunter der Hinweis auf den Prototyp. --kopf ist die Höhe von beiden, die Kartenseiten rechnen damit. */
+:root { --kopf: 5.75rem; }
 .deckel { --ruecken: clamp(.75rem, 2vw, 1.75rem); background: linear-gradient(90deg, var(--leinen) 0 var(--ruecken), transparent var(--ruecken)), linear-gradient(0deg, var(--linie) 0 1px, var(--blatt) 1px); padding: 0 var(--rand) 0 calc(var(--ruecken) + var(--rand)); display: flex; flex-wrap: wrap; column-gap: 1.6rem; }
-.marke, .sprache, .menue, .deckel nav a { display: flex; align-items: center; min-height: 3.5rem; color: var(--tinte); }
+.marke, .sprache, .menue, .deckel nav a { display: flex; align-items: center; min-height: 3.5rem; }
 .marke { font: 800 1.25rem/1.2 Besley, Georgia, serif; text-decoration: none; }
 .deckel nav { display: flex; flex-wrap: wrap; }
 .deckel nav a { padding: 0 .8rem; font-weight: 500; text-decoration: none; }
 .deckel nav a:hover { box-shadow: inset 0 -4px var(--p3); }
-.deckel nav a[aria-current] { color: var(--leinen); font-weight: 700; box-shadow: inset 0 -4px var(--leinen); }
+.deckel nav a[aria-current] { font-weight: 700; box-shadow: inset 0 -4px var(--leinen); }
 .start .marke { display: none; }
 .start .deckel nav { margin-left: -.8rem; }
 .sprache { margin-left: auto; }
 .menue { display: none; }
 .deckel :focus-visible { outline-offset: -3px; }
+.prototyp { display: flex; flex-wrap: wrap; align-items: center; gap: .1rem 1.3rem; min-height: 2.25rem; padding: .3rem var(--rand) .3rem calc(clamp(.75rem, 2vw, 1.75rem) + var(--rand)); background: var(--leinen-hell); border-bottom: 1px solid var(--p3); font-size: .95rem; line-height: 1.4; }
 @media (max-width: 84rem) { .deckel { column-gap: 1.2rem; } .deckel nav, .sprache { font-size: 1rem; } .deckel nav a { padding: 0 .5rem; } .start .deckel nav { margin-left: -.5rem; } }
 @media (max-width: 79rem) { /* Menü in einer eigenen Zeile */
-  :root { --kopf: 6.25rem; }
+  :root { --kopf: 8.5rem; }
   .deckel nav { order: 3; width: 100%; margin-left: -.5rem; }
   .deckel nav a { min-height: 2.75rem; }
 }
@@ -84,34 +89,34 @@ input[type=checkbox] { accent-color: var(--leinen); width: 1.05rem; height: 1.05
   .js .start .menue { margin-left: 0; }
 }
 main { padding: 0 var(--rand) 3rem; }
-footer { border-top: 1px solid var(--linie); padding: 1.2rem var(--rand) 2rem; font-size: .9rem; color: var(--grau); }
+footer { border-top: 1px solid var(--linie); padding: 1.2rem var(--rand) 2rem; font-size: .9rem; }
 footer p { max-width: 62rem; margin-bottom: .4em; }
 footer nav { display: flex; flex-wrap: wrap; gap: .2rem 1.3rem; margin-bottom: .5rem; font-size: 1rem; }
 footer nav a { padding: .15rem 0; }
 .kopfzeile { padding-top: 2rem; }
 .kopfzeile > p { max-width: 46rem; margin-top: .6rem; }
 
-/* Prioritäten: ein Blau von hell nach dunkel, ohne Bewertung hohl */
-.prio { display: inline-block; min-width: 2.35rem; text-align: center; font-weight: 600; line-height: 1.5; border: 1px solid transparent; white-space: nowrap; }
-.prio.p1plus { background: var(--p1plus); color: #fff; }
-.prio.p1 { background: var(--p1); color: #fff; }
-.prio.p2 { background: var(--p2); color: #0b1a30; }
-.prio.p3 { background: var(--p3); color: #0b1a30; }
-.prio.p0 { border-color: var(--grau); background: var(--blatt); }
+/* Prioritäten: Die Zahl hat die Farbe ihrer Herkunft, (1) aus dem Druck schwarz und [2] vom DH Lab blau.
+   Der Balken zeigt den Rang, ein Blau von hell nach dunkel, ohne Bewertung fehlt er. */
+.prio { display: inline-block; min-width: 2.6rem; padding: 0 .3rem; text-align: center; font-weight: 600; line-height: 1.5; background: var(--blatt); border: 1px solid var(--linie); white-space: nowrap; }
+.prio.p1plus, .prio.p1, .prio.p2, .prio.p3 { border-left: .55rem solid var(--p1plus); }
+.prio.p1 { border-left-color: var(--p1); }
+.prio.p2 { border-left-color: var(--p2); }
+.prio.p3 { border-left-color: var(--p3); }
 
 /* Karten */
 .punktkarte, .lage { display: block; width: 100%; height: auto; background: var(--grund); }
-.ringe circle { fill: none; stroke: #4c524b; stroke-width: .7; stroke-dasharray: 1.5 4; }
-.ringe text { font: 500 12px Atkinson, sans-serif; fill: #4c524b; text-anchor: middle; paint-order: stroke; stroke: var(--grund); stroke-width: 4px; }
-.mitte circle { fill: var(--tinte); }
-.mitte text { font: 700 15px Atkinson, sans-serif; text-anchor: middle; fill: var(--tinte); }
+.ringe circle { fill: none; stroke: #5b6f8f; stroke-width: .7; stroke-dasharray: 1.5 4; }
+.ringe text { font: 500 12px Atkinson, sans-serif; fill: var(--leinen); text-anchor: middle; paint-order: stroke; stroke: var(--grund); stroke-width: 4px; }
+.mitte circle { fill: var(--p1plus); }
+.mitte text { font: 700 15px Atkinson, sans-serif; text-anchor: middle; fill: var(--leinen); }
 .lage .mitte text { font-size: 40px; text-anchor: start; transform: translate(-32px, 24px); }
 .lage .mitte circle { r: 9px; }
 .lage .ringe circle { stroke-width: 1.6; stroke-dasharray: 3 7; }
 .punkte circle { stroke: #fff; stroke-width: .8; }
 .punkte .p1plus { fill: var(--p1plus); } .punkte .p1 { fill: var(--p1); } .punkte .p2 { fill: var(--p2); stroke: #46699b; } .punkte .p3 { fill: var(--p3); stroke: #6d7f99; }
 .punkte .p0 { fill: #fff; stroke: #565c55; }
-.punkte a:hover circle, .punkte a:focus circle { stroke: var(--tinte); stroke-width: 2.5; }
+.punkte a:hover circle, .punkte a:focus circle { stroke: var(--p1plus); stroke-width: 2.5; }
 .punkte a:focus { outline: none; }
 .punkte .hier { fill: var(--leinen); stroke-width: 4; }
 .punkte .standort { fill: var(--leinen); stroke-width: 1.5; }
@@ -127,15 +132,15 @@ figure.breit { margin-top: 1.5rem; max-width: 78rem; }
 /* Startseite */
 .start main { padding: 0; }
 .auftakt { display: grid; grid-template-columns: minmax(19rem, 5fr) 8fr; }
-.einband { --ruecken: clamp(.75rem, 2vw, 1.75rem); background: linear-gradient(90deg, var(--leinen) 0 var(--ruecken), var(--deckel) var(--ruecken)); padding: clamp(2rem, 7vw, 6.5rem) var(--rand) 2.5rem calc(var(--ruecken) + var(--rand)); color: #111; display: flex; flex-direction: column; }
+.einband { --ruecken: clamp(.75rem, 2vw, 1.75rem); background: linear-gradient(90deg, var(--leinen) 0 var(--ruecken), var(--deckel) var(--ruecken)); padding: clamp(2rem, 7vw, 6.5rem) var(--rand) 2.5rem calc(var(--ruecken) + var(--rand)); color: var(--p1plus); display: flex; flex-direction: column; }
 .einband h1 { font-size: clamp(2.6rem, 5.4vw, 5rem); font-weight: 800; line-height: 1.02; }
 .untertitel { font: 600 1.15rem/1.4 Besley, Georgia, serif; margin: 1.4rem 0 .2rem; max-width: 24rem; }
 .auflage { font: 600 1.05rem/1.4 Besley, Georgia, serif; }
 .einband form { margin-top: auto; padding-top: 2rem; }
 .einband label { display: block; font-weight: 600; margin-bottom: .3rem; }
 .feld { display: flex; max-width: 30rem; }
-.feld input { border-color: #111; border-right: 0; }
-.feld button { background: #111; color: #fff; border-color: #111; }
+.feld input { border-color: var(--p1plus); border-right: 0; }
+.feld button { background: var(--p1plus); color: #fff; border-color: var(--p1plus); }
 .feld button:hover { background: var(--leinen); color: #fff; }
 .auftakt figure { padding: 1rem var(--rand) 1rem 1rem; align-self: center; }
 .spalten { display: grid; grid-template-columns: 5fr 4fr 4fr; gap: 2rem 3.5rem; padding: 3rem var(--rand) 1rem; }
@@ -146,8 +151,7 @@ figure.breit { margin-top: 1.5rem; max-width: 78rem; }
 /* Ortsseite */
 .ortstitel, .firmentitel { display: grid; grid-template-columns: 1fr minmax(12rem, 19rem); gap: 2rem; padding-top: 1.8rem; align-items: start; }
 .steckbrief { display: flex; flex-wrap: wrap; gap: .8rem 2.2rem; margin: 1.1rem 0 .9rem; }
-.steckbrief dt { font-size: .88rem; color: var(--grau); }
-.steckbrief .zusatz dt { color: var(--leinen); }
+.steckbrief dt { font-size: .88rem; }
 .steckbrief dd { margin: 0; font-size: 1.1rem; }
 .beleg { font-size: .88rem; margin-left: .3rem; }
 .normdaten { list-style: none; display: flex; flex-wrap: wrap; gap: .3rem 1.4rem; padding: 0; margin: 0 0 1rem; }
@@ -162,7 +166,7 @@ figure.breit { margin-top: 1.5rem; max-width: 78rem; }
 .bild img { display: block; width: 100%; height: auto; }
 .druckseite.leer { grid-template-columns: 14rem minmax(0, 46rem); }
 .leer .seitenzahl a { display: block; margin: 0; }
-.fehlt { color: var(--grau); font-size: .92rem; }
+.fehlt { font-size: .92rem; }
 .text { background: var(--blatt); padding: clamp(1rem, 2.4vw, 2.2rem); max-width: 46rem; hyphens: manual; }
 .ohne-scans .druckseite { grid-template-columns: minmax(0, 46rem); }
 .ohne-scans .scan > :not(.seitenzahl) { display: none; }
@@ -217,7 +221,7 @@ figure.breit { margin-top: 1.5rem; max-width: 78rem; }
 .filter input[type=search] { width: 17rem; }
 .haken { display: flex; gap: .45rem; align-items: center; }
 .register { border-collapse: collapse; width: 100%; max-width: 68rem; }
-.register th { text-align: left; font-weight: 600; border-bottom: 2px solid var(--tinte); padding: .4rem 1rem .4rem 0; vertical-align: bottom; }
+.register th { text-align: left; font-weight: 600; border-bottom: 2px solid var(--leinen); padding: .4rem 1rem .4rem 0; vertical-align: bottom; }
 .register td { border-bottom: 1px solid var(--linie); padding: .32rem 1rem .32rem 0; }
 .register .zahl { text-align: right; font-variant-numeric: tabular-nums; }
 
@@ -229,10 +233,10 @@ figure.breit { margin-top: 1.5rem; max-width: 78rem; }
 .firmenlegende .erwaehnung { background: #7d847b; transform: scale(.75); }
 .firmenkarten { list-style: none; padding: 0; margin: 1.5rem 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(19rem, 1fr)); gap: 2.4rem 2rem; }
 .firmenkarten h2 { font-size: 1.15rem; }
-.firmenkarten p { margin: .2rem 0 .5rem; font-size: .95rem; color: var(--grau); }
+.firmenkarten p { margin: .2rem 0 .5rem; font-size: .95rem; }
 .firmentitel { grid-template-columns: 5fr 6fr; }
 .firmentitel h1 { margin-bottom: 1rem; }
-.status { font-size: .95rem; color: var(--grau); }
+.status { font-size: .95rem; }
 .belege { margin-top: 2.4rem; }
 .belege h2 { margin-bottom: .4rem; }
 .belegort { display: grid; grid-template-columns: 13rem minmax(0, 46rem); gap: .5rem 2rem; border-top: 1px solid var(--linie); padding: .9rem 0 .4rem; }
@@ -241,7 +245,7 @@ figure.breit { margin-top: 1.5rem; max-width: 78rem; }
 .belegort li { margin-bottom: 1rem; }
 .belegort p { margin: 0; }
 .belegort .kopf { display: flex; justify-content: space-between; align-items: start; gap: 1rem; font-weight: 600; }
-.ort-zeile { font-size: .92rem; color: var(--grau); }
+.ort-zeile { font-size: .92rem; }
 blockquote { margin: .3rem 0 0; }
 
 /* Zielkarte */
@@ -251,18 +255,19 @@ blockquote { margin: .3rem 0 0; }
 #kartenfilter { overflow-y: auto; padding: 0 1.2rem 1.5rem var(--rand); }
 #karte { grid-column: 2; grid-row: 1 / 3; background: var(--grund); border-left: 1px solid var(--linie); }
 #ortswahl { margin-bottom: .9rem; }
-#ortswahl summary { cursor: pointer; color: var(--leinen); }
+#ortswahl summary { cursor: pointer; }
 #ortswahl ul { list-style: none; margin: .4rem 0 0; padding: 0; max-height: 20rem; overflow-y: auto; }
 #ortswahl li { padding: .14rem 0; }
-#ortswahl .anzahl { color: var(--grau); font-size: .9rem; }
+#ortswahl .anzahl { font-size: .9rem; }
 fieldset { border: 0; padding: 0; margin: 1.1rem 0 0; }
 legend { font-weight: 700; padding: 0; margin-bottom: .35rem; }
 fieldset label { display: grid; grid-template-columns: auto auto 1fr; gap: .55rem; align-items: center; padding: .16rem 0; font-size: .97rem; line-height: 1.3; }
 #f-branche label { grid-template-columns: auto 1fr auto; }
-#f-branche .anzahl { color: var(--grau); font-variant-numeric: tabular-nums; }
+#f-branche .anzahl { font-variant-numeric: tabular-nums; }
 .knoepfe button { padding: .1rem .6rem; font-size: .9rem; }
 #kartenzahl { font-weight: 600; margin: 1.1rem 0 .6rem; }
 .leaflet-container { font: inherit; }
+.leaflet-popup-content-wrapper, .leaflet-tooltip, .leaflet-container .leaflet-control-attribution { color: var(--leinen); }
 
 /* Karten von 1944 */
 #karte.druckkarte { background: #e9ebe4; }
@@ -283,8 +288,8 @@ input[type=radio] { accent-color: var(--leinen); width: 1.05rem; height: 1.05rem
 .blaetter img { display: block; width: 100%; height: auto; border: 1px solid var(--linie); cursor: zoom-in; }
 .blaetter span { display: block; margin-top: .3rem; font-size: .92rem; }
 
-.leaflet-container a { color: var(--leinen); }
-.leaflet-bar a { color: var(--tinte); }
+.leaflet-container a:not(.quelle), .leaflet-container a.leaflet-popup-close-button { color: inherit; } /* gegen die Linkfarbe von Leaflet */
+.leaflet-bar a { color: var(--leinen); }
 .leaflet-popup-content-wrapper, .leaflet-popup-tip { border-radius: 0; box-shadow: 0 1px 6px rgb(28 33 31 / .35); }
 .leaflet-popup-content { margin: .9rem 1.1rem; max-height: 19rem; overflow-y: auto; font-size: .97rem; line-height: 1.4; }
 .leaflet-popup-content h2 { font-size: 1.15rem; margin-bottom: .4rem; }
@@ -301,7 +306,7 @@ input[type=radio] { accent-color: var(--leinen); width: 1.05rem; height: 1.05rem
 #filter details { border-top: 1px solid var(--linie); padding: .5rem 0; }
 #filter summary { font-weight: 700; cursor: pointer; }
 #filter label { display: grid; grid-template-columns: auto 1fr auto; gap: .55rem; align-items: center; padding: .14rem 0; font-size: .97rem; line-height: 1.3; }
-#filter .anzahl { color: var(--grau); font-variant-numeric: tabular-nums; }
+#filter .anzahl { font-variant-numeric: tabular-nums; }
 #filter .rolle { max-height: 17rem; overflow-y: auto; padding-right: .5rem; }
 #trefferzahl { font-size: 1.15rem; font-weight: 600; margin: .2rem 0 1rem; }
 #treffer { list-style: none; margin: 0; padding: 0; }

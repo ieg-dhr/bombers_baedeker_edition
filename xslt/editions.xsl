@@ -49,7 +49,7 @@
             <xsl:with-param name="inhalt">
                 <div class="ortstitel">
                     <div>
-                        <h1>{$name}</h1>
+                        <h1 class="quelle">{$name}</h1>
                         <xsl:call-template name="steckbrief">
                             <xsl:with-param name="ort" select="$ort"/>
                             <xsl:with-param name="platz" select="$platz"/>
@@ -58,7 +58,7 @@
                             <p class="klein kartenlinks">{bb:t('ort-druckkarten')}
                                 <xsl:for-each select="$platz/tei:note[@type = 'druckkarte']">
                                     <xsl:if test="position() gt 1">, </xsl:if>
-                                    <a href="druckkarten.html#{.}/{substring-after($ort/@xml:id, 'ort-')}">{if (. = 'ruhr') then 'The Ruhr' else 'German Industrial Towns'}</a>
+                                    <a class="quelle" href="druckkarten.html#{.}/{substring-after($ort/@xml:id, 'ort-')}">{if (. = 'ruhr') then 'The Ruhr' else 'German Industrial Towns'}</a>
                                 </xsl:for-each>
                             </p>
                         </xsl:if>
@@ -74,7 +74,7 @@
                 </div>
                 <div class="werkzeuge">
                     <xsl:if test="$umbrueche[key('scan', replace(@facs, '.*/', ''), $scans)]"><button type="button" id="scans-schalter">{bb:t('scans-aus')}</button></xsl:if>
-                    <p class="legende"><span class="quelle">{bb:t('legende-schwarz')}</span><xsl:text> </xsl:text><span class="zusatz">{bb:t('legende-blau')}</span></p>
+                    <p>{bb:t('legende-klammern')}</p>
                     <a href="#zitieren">{bb:t('zitieren')}</a>
                     <a href="{$tei}" type="application/tei+xml">{bb:t('tei-ort')}</a>
                 </div>
@@ -91,8 +91,8 @@
                 <nav class="weiter" aria-label="{bb:t('nachbarorte')}">
                     <xsl:variable name="v" select="$platz/preceding-sibling::tei:place[1]"/>
                     <xsl:variable name="n" select="$platz/following-sibling::tei:place[1]"/>
-                    <xsl:if test="$v"><a rel="prev" href="{$v/@xml:id}.html">{bb:t('ort-zurueck', $v/tei:placeName)}</a></xsl:if>
-                    <xsl:if test="$n"><a rel="next" href="{$n/@xml:id}.html">{bb:t('ort-weiter', $n/tei:placeName)}</a></xsl:if>
+                    <xsl:if test="$v"><a rel="prev" href="{$v/@xml:id}.html"><xsl:call-template name="satz"><xsl:with-param name="id" select="'ort-zurueck'"/><xsl:with-param name="w1"><span class="quelle">{$v/tei:placeName}</span></xsl:with-param></xsl:call-template></a></xsl:if>
+                    <xsl:if test="$n"><a rel="next" href="{$n/@xml:id}.html"><xsl:call-template name="satz"><xsl:with-param name="id" select="'ort-weiter'"/><xsl:with-param name="w1"><span class="quelle">{$n/tei:placeName}</span></xsl:with-param></xsl:call-template></a></xsl:if>
                 </nav>
                 <xsl:call-template name="lupe"/>
             </xsl:with-param>
@@ -109,14 +109,14 @@
                 <xsl:variable name="q" select="$platz/tei:note[@type = 'heute-wikidata']"/>
                 <div class="zusatz"><dt>{bb:t(if (bb:schreibfehler($platz)) then 'richtiger-name' else 'heutiger-name')}</dt><dd>[{bb:heute($platz)}]<xsl:if test="$q"><xsl:text> </xsl:text><a class="beleg" href="https://www.wikidata.org/wiki/{$q}">Wikidata</a></xsl:if></dd></div>
             </xsl:if>
-            <xsl:if test="$platz/tei:region"><div><dt>{bb:t('region')}</dt><dd><xsl:apply-templates select="$platz/tei:region" mode="region"/></dd></div></xsl:if>
+            <xsl:if test="$platz/tei:region"><div><dt>{bb:t('region')}</dt><dd class="quelle"><xsl:apply-templates select="$platz/tei:region" mode="region"/></dd></div></xsl:if>
             <xsl:if test="$k">
-                <div><dt>{bb:t('koord-druck')}</dt><dd>{$k/(tei:orig | tei:sic)/tei:geo}</dd></div>
+                <div><dt>{bb:t('koord-druck')}</dt><dd class="quelle">{$k/(tei:orig | tei:sic)/tei:geo}</dd></div>
                 <xsl:if test="$k/tei:corr"><div class="zusatz"><dt>{bb:t(if ($k/tei:corr/@cert = 'medium') then 'koord-berichtigt-unsicher' else 'koord-berichtigt')}</dt><dd>{$k/tei:corr/tei:geo}</dd></div></xsl:if>
                 <div class="zusatz"><dt>{bb:t('koord-umgerechnet')}</dt><dd>{replace($k/tei:reg/tei:geo, ' ', ', ')}</dd></div>
             </xsl:if>
             <xsl:if test="$n[@type = 'meilen']">
-                <div><dt>{bb:t('entfernung')}</dt><dd>{normalize-space($ort/tei:placeName/tei:dimensions)}<xsl:if test="$n[@type = 'luftlinie'] and abs(number($n[@type = 'luftlinie']) - number($n[@type = 'meilen'])) &gt; 15"><span class="zusatz">{bb:t('berechnet-klammer', $n[@type = 'luftlinie'])}</span></xsl:if></dd></div>
+                <div><dt>{bb:t('entfernung')}</dt><dd class="quelle">{normalize-space($ort/tei:placeName/tei:dimensions)}<xsl:if test="$n[@type = 'luftlinie'] and abs(number($n[@type = 'luftlinie']) - number($n[@type = 'meilen'])) &gt; 15"><span class="zusatz">{bb:t('berechnet-klammer', $n[@type = 'luftlinie'])}</span></xsl:if></dd></div>
             </xsl:if>
             <div class="zusatz"><dt>{bb:t('anzahl-eintraege')}</dt><dd>{$n[@type = 'eintraege']}</dd></div>
         </dl>
@@ -179,10 +179,10 @@
                         <xsl:variable name="p" select="bb:prio(.)"/>
                         <xsl:choose>
                             <xsl:when test="$p = ''"/>
-                            <xsl:when test="tei:measure/tei:num/tei:supplied"><span class="prio {bb:klasse($p)}" title="{bb:t('prio-ergaenzt')}">[{$p}]</span></xsl:when>
+                            <xsl:when test="tei:measure/tei:num/tei:supplied"><span class="prio {bb:klasse($p)} zusatz" title="{bb:t('prio-ergaenzt')}">[{$p}]</span></xsl:when>
                             <xsl:otherwise><span class="prio {bb:klasse($p)}" title="{bb:t('prioritaet')}">({$p})</span></xsl:otherwise>
                         </xsl:choose>
-                        <a class="anker" href="#{@xml:id}" aria-label="{bb:t('eintrag-link', substring-after(@xml:id, '.'))}" title="{bb:t('eintrag-link', substring-after(@xml:id, '.'))}">{substring-after(@xml:id, '.')}</a>
+                        <a class="anker zusatz" href="#{@xml:id}" aria-label="{bb:t('eintrag-link', substring-after(@xml:id, '.'))}" title="{bb:t('eintrag-link', substring-after(@xml:id, '.'))}">{substring-after(@xml:id, '.')}</a>
                     </div>
                     <xsl:variable name="bezug" select="key('firma-zu-eintrag', @xml:id, $firmen)"/>
                     <xsl:if test="$bezug">

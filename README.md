@@ -25,13 +25,18 @@ Die Edition entsteht aus der TEI-Datei in [ieg-dhr/bombers_baedeker](https://git
 
 ## Druck und Ergänzungen
 
-Die Ortsseiten zeigen den Wortlaut des Drucks in Schwarz. Ergänzungen und Berichtigungen des DH Lab (`resp="#DHLab"`) folgen in Blau und in eckigen Klammern. In Listen, Karte und Suche stehen Namen, Regionen und Prioritäten in der ergänzten Form, ebenfalls mit Klammern; die Suche findet auch die Form des Drucks. `check_site.py` vergleicht Regionen und Prioritäten mit der TEI-Datei.
+Auf der ganzen Website gilt: Schwarz ist nur der Wortlaut des Drucks, wie ihn die Scans zeigen. Alles andere ist Zutat des DH Lab und steht in Blau. Blau ist deshalb die Grundfarbe in `html/css/stil.css`. Schwarz werden nur die Druckseiten (Klasse `text`) und Stellen mit der Klasse `quelle`. In `register/ueber.xml` zeichnet `<quote>` solche Stellen aus. Wer neuen Text ergänzt, muss nichts tun, er ist von selbst blau.
+
+`check_site.py` prüft das in beide Richtungen: Schwarzer Text muss wörtlich in der TEI-Datei oder auf den beiden Karten stehen, und auf den Druckseiten muss der ganze Text der Quelle schwarz sein. Außerdem muss jede Seite den Hinweis auf den Prototyp tragen (`prototyp` in `register/texte.xml`).
+
+Ergänzungen und Berichtigungen des DH Lab (`resp="#DHLab"`) folgen in Blau und in eckigen Klammern. In Listen, Karte und Suche stehen Namen, Regionen und Prioritäten in der ergänzten Form, ebenfalls mit Klammern; die Suche findet auch die Form des Drucks. `check_site.py` vergleicht Regionen und Prioritäten mit der TEI-Datei.
 
 | TEI | Ortsseite |
 | --- | --- |
 | `choice` mit `orig` und `reg` | `" " " [Focke Wulf G.m.b.H.] Hastedt` |
 | `choice` mit `sic` und `corr` | `Ashaffenburg [Aschaffenburg]` |
 | `supplied` | `[Reinickendorf West Waldstr.]`, Priorität `[2]` statt `(2)`, auch in Suche, Zielkarte und Firmenregister |
+| `[xxx]` und `[X]` im Text | blau: Zeichen des DH Lab für eine Lücke im Blatt und für ein Fußnotenzeichen |
 | `choice` mit `sic` und leerem `corr` | `[im Druck doppelt]` hinter dem Text, den der Druck versehentlich zweimal hat |
 | `region` mit `orig` und `reg` | wie im Druck, auch in der Ortsliste; nur der Filter der Suche nutzt `reg` |
 | `corr` mit `cert="medium"` bei Koordinaten | Hinweis, dass die Berichtigung nicht sicher ist |
@@ -88,8 +93,12 @@ Neu erzeugte Bilder vergrößern die Git-Historie dauerhaft. Deshalb nur einzeln
 Jede Firma ist ein `<org>` in `register/listorg.xml`. Die Verweise zeigen auf Einträge und sind in drei Gruppen geordnet:
 
 - `standort`: Der Eintrag beschreibt einen Betrieb der Firma.
-- `eigentum`: Die Quelle nennt die Firma als Eigentümerin.
+- `eigentum`: Die Quelle nennt die Firma als Eigentümerin oder Miteigentümerin. Hierher gehören auch Kraftwerke, Häfen und Zechen der Firma, Tochterfirmen und Werke unter eigenem Namen.
 - `erwaehnung`: Die Firma kommt nur im Text vor, etwa als Abnehmerin.
+
+Steht die Zuordnung nicht im Eintrag selbst, sondern in einem Nachbareintrag, nennt `@corresp` am `<ptr>` diesen Eintrag. Die Firmenseite zitiert dann von dort und sagt das dazu.
+
+Fasst ein `<org>` mehrere Firmen zusammen, nennt `@n` am `<idno>`, zu welcher die Nummer gehört, wie bei Siemens.
 
 `cert="medium"` kennzeichnet Vorschläge, die noch niemand bestätigt hat. Die Website weist darauf hin. Nach der Prüfung auf `cert="high"` setzen.
 

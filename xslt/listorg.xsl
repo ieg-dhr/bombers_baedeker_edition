@@ -5,7 +5,7 @@
     <xsl:import href="partials/rahmen.xsl"/>
     <xsl:variable name="bezuege" select="doc('../data/indices/firmen.xml')"/>
     <xsl:key name="firma" match="firma" use="@id"/>
-    <xsl:variable name="nah" select="(255, -300, 520, 560)"/>
+    <xsl:variable name="nah" select="(255, -300, 590, 580)"/>
 
     <xsl:function name="bb:punkte" as="element(punkt)*">
         <xsl:param name="b" as="element(bezug)*"/>
@@ -67,10 +67,11 @@
                             <div>
                                 <h1>{$name}</h1>
                                 <p class="gross">{bb:t('firmen-standorte', (count($b[@typ = 'standort']), count(distinct-values($b[@typ = 'standort']/@ort))))}<xsl:if test="$b[@typ = 'eigentum']">{bb:t('firmen-eigentum', count($b[@typ = 'eigentum']))}</xsl:if><xsl:if test="$b[@typ = 'erwaehnung']">{if (count($b[@typ = 'erwaehnung']) = 1) then bb:t('firmen-erwaehnung-1') else bb:t('firmen-erwaehnung', count($b[@typ = 'erwaehnung']))}</xsl:if>.</p>
-                                <p>{bb:t('schreibweisen')} <span lang="en">{string-join(tei:orgName[@type = 'quelle'], '; ')}</span></p>
+                                <p>{bb:t('schreibweisen')} <span class="quelle" lang="en">{string-join(tei:orgName[@type = 'quelle'], '; ')}</span></p>
                                 <xsl:call-template name="normdaten"><xsl:with-param name="von" select="."/></xsl:call-template>
                                 <p class="status">{bb:t(if (@cert = 'high') then 'firma-bestaetigt' else 'firma-vorschlag')}</p>
                                 <xsl:for-each select="tei:note[@type = 'hinweis'][@xml:lang = $sprache]"><p>{.}</p></xsl:for-each>
+                                <xsl:if test="$b[not(@x)]"><p><xsl:call-template name="satz"><xsl:with-param name="id" select="'firma-ohne-punkt'"/><xsl:with-param name="w1"><span class="quelle">{string-join(sort(distinct-values($b[not(@x)]/@ortsname)), ', ')}</span></xsl:with-param></xsl:call-template></p></xsl:if>
                                 <xsl:call-template name="firmenlegende"/>
                             </div>
                             <xsl:call-template name="punktkarte">
@@ -88,13 +89,14 @@
                                     <xsl:for-each-group select="$b[@typ = $typ]" group-by="@ort">
                                         <xsl:sort select="@ortsname" lang="de"/>
                                         <div class="belegort">
-                                            <h3><a href="ort-{@ort}.html">{@ortsname}</a></h3>
+                                            <h3><a class="quelle" href="ort-{@ort}.html">{@ortsname}</a></h3>
                                             <ul>
                                                 <xsl:for-each select="current-group()">
                                                     <li>
-                                                        <p class="kopf"><a href="ort-{@ort}.html#{@eintrag}" lang="en">{name}</a><xsl:if test="@prio != ''"><xsl:text> </xsl:text><xsl:choose><xsl:when test="@prio-ergaenzt"><span class="prio {bb:klasse(@prio)}" title="{bb:t('prio-ergaenzt')}">[{@prio}]</span></xsl:when><xsl:otherwise><span class="prio {bb:klasse(@prio)}">({@prio})</span></xsl:otherwise></xsl:choose></xsl:if></p>
+                                                        <p class="kopf"><a class="quelle" href="ort-{@ort}.html#{@eintrag}" lang="en"><xsl:call-template name="wortlaut"><xsl:with-param name="text" select="string(name)"/></xsl:call-template></a><xsl:if test="@prio != ''"><xsl:text> </xsl:text><xsl:choose><xsl:when test="@prio-ergaenzt"><span class="prio {bb:klasse(@prio)} zusatz" title="{bb:t('prio-ergaenzt')}">[{@prio}]</span></xsl:when><xsl:otherwise><span class="prio {bb:klasse(@prio)} quelle">({@prio})</span></xsl:otherwise></xsl:choose></xsl:if></p>
                                                         <p class="ort-zeile">{if (@branche != '') then bb:branche(@branche) || ', ' || bb:t('seite-im-satz', bb:seitenzahl(@seite)) else bb:t('seite', bb:seitenzahl(@seite))}</p>
-                                                        <xsl:if test="normalize-space(beleg)"><blockquote lang="en">{beleg}</blockquote></xsl:if>
+                                                        <xsl:if test="normalize-space(beleg)"><blockquote class="quelle" lang="en"><xsl:call-template name="wortlaut"><xsl:with-param name="text" select="string(beleg)"/></xsl:call-template></blockquote></xsl:if>
+                                                        <xsl:if test="@beleg-aus"><p class="ort-zeile">{bb:t('beleg-aus')} <a class="quelle" href="ort-{@ort}.html#{@beleg-aus}" lang="en"><xsl:call-template name="wortlaut"><xsl:with-param name="text" select="string(@beleg-name)"/></xsl:call-template></a></p></xsl:if>
                                                     </li>
                                                 </xsl:for-each>
                                             </ul>

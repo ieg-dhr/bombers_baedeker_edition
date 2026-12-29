@@ -64,7 +64,13 @@
     <xsl:template match="text()" mode="teil">
         <xsl:param name="von" tunnel="yes"/>
         <xsl:param name="bis" tunnel="yes"/>
-        <xsl:if test=". &gt;&gt; $von and (empty($bis) or . &lt;&lt; $bis)"><xsl:value-of select="."/></xsl:if>
+        <xsl:if test=". &gt;&gt; $von and (empty($bis) or . &lt;&lt; $bis)">
+            <!-- Zeichen des DH Lab im Text: [xxx] für eine Lücke im Blatt, [X] für ein Fußnotenzeichen des Drucks -->
+            <xsl:analyze-string select="." regex="\[(xxx|X)\]">
+                <xsl:matching-substring><span class="zusatz" title="{bb:t(if (. = '[X]') then 'fussnote-titel' else 'luecke-titel')}">{.}</span></xsl:matching-substring>
+                <xsl:non-matching-substring><xsl:value-of select="."/></xsl:non-matching-substring>
+            </xsl:analyze-string>
+        </xsl:if>
     </xsl:template>
     <xsl:template match="tei:pb | tei:reg | tei:corr | tei:unit | tei:note" mode="teil"/>
 

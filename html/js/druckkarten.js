@@ -20,14 +20,20 @@
   const staerke = () => (daten[blatt].stufen - karte.getZoom() > 2 ? 0.4 : 1);
   karte.on("zoomend", () => formen?.forEach((g) => g.ruhe()));
 
+  const heutiger = (o) => Object.assign(document.createElement("span"), { className: "zusatz", textContent: bb.heute(o.heute, o.schreibfehler) });
+  const kurzinfo = (o) => {
+    const d = document.createElement("div");
+    d.append(Object.assign(document.createElement("span"), { className: "quelle", textContent: o.name }), ...(o.heute ? [" ", heutiger(o)] : []));
+    return d;
+  };
   const inhalt = (o) => {
     const d = document.createElement("div");
     d.innerHTML = '<h2><a></a></h2><p></p>';
     d.querySelector("a").href = `ort-${o.id}.html`;
-    d.querySelector("a").textContent = o.name;
-    if (o.heute) d.querySelector("h2").append(" ", Object.assign(document.createElement("span"), { className: "zusatz", textContent: bb.heute(o.heute, o.schreibfehler) }));
+    Object.assign(d.querySelector("a"), { className: "quelle", textContent: o.name });
+    if (o.heute) d.querySelector("h2").append(" ", heutiger(o));
     d.querySelector("p").textContent = bb.eintraege(o.n);
-    if (o.prio) d.querySelector("p").insertAdjacentHTML("beforeend", `, ${bb.t("hoechste-prio-satz")} <span class="prio ${KLASSE[o.prio]}">(${o.prio})</span>`);
+    if (o.prio) d.querySelector("p").insertAdjacentHTML("beforeend", `, ${bb.t("hoechste-prio-satz")} <span class="prio ${KLASSE[o.prio]} zusatz">(${o.prio})</span>`);
     return d;
   };
 
@@ -57,7 +63,7 @@
         for (const f of o.flaechen) teile.push(L.polygon(f.map((p) => ort(...p)), RAHMEN));
         for (const [x0, y0, x1, y1] of o.namen) teile.push(L.rectangle([ort(x0, y0), ort(x1, y1)], { ...RAHMEN, weight: 1, fillOpacity: 0.04 }));
       }
-      const g = L.featureGroup(teile).bindTooltip([o.name, bb.heute(o.heute, o.schreibfehler)].filter(Boolean).join(" "), { sticky: true }).bindPopup(() => inhalt(o), { minWidth: 200 });
+      const g = L.featureGroup(teile).bindTooltip(() => kurzinfo(o), { sticky: true }).bindPopup(() => inhalt(o), { minWidth: 200 });
       const grund = teile.map((t) => ({ ...t.options }));
       const hervor = (an) => teile.forEach((t, i) => t.setStyle(an ? { ...AKTIV, dashArray: null } : { weight: grund[i].weight * staerke(), fillOpacity: grund[i].fillOpacity, dashArray: grund[i].dashArray ?? null }));
       hervor(false);

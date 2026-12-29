@@ -7,19 +7,20 @@
     <p>Diese Website zeigt den Bomber’s Baedeker als Scan und als Text. Sie ist ein Prototyp, an dem Aufbau, Suche und Firmenregister erprobt werden. Die Oberfläche gibt es auf Deutsch und Englisch. Der Text der Quelle ist englisch und in beiden Fassungen derselbe.</p>
     <div>
       <head>Was von der Quelle stammt und was von der Edition</head>
-      <p>Maßgeblich ist der Druck, wie ihn das <ref target="https://gutenberg-capture.ub.uni-mainz.de/histbuch/content/titleinfo/452051">Digitalisat der Universitätsbibliothek Mainz</ref> zeigt. Zu jeder Seite führt ein Link dorthin. Der Wortlaut des Drucks steht in Schwarz. Was die Edition ergänzt, steht in <hi>Blau</hi>, im laufenden Text zusätzlich in eckigen Klammern. Verantwortlich für die Ergänzungen ist das DH Lab. Im Text sind es:</p>
+      <p>Maßgeblich ist der Druck, wie ihn das <ref target="https://gutenberg-capture.ub.uni-mainz.de/histbuch/content/titleinfo/452051">Digitalisat der Universitätsbibliothek Mainz</ref> zeigt. Zu jeder Seite führt ein Link dorthin. Nur der Wortlaut des Drucks steht in Schwarz. Alles andere auf dieser Website stammt vom DH Lab und steht in Blau: Überschriften, Menüs, Karten, Zählungen, Zuordnungen und auch dieser Text. Sind Wörter des Drucks zugleich ein Link, bleiben sie schwarz und sind blau unterstrichen. Im Text der Quelle stehen Ergänzungen zusätzlich in eckigen Klammern:</p>
       <list>
-        <item>Angaben, die der Druck nur einmal für eine ganze Gruppe von Betrieben macht: der Standort, etwa <hi>[Reinickendorf West Waldstr.]</hi>, und die Priorität, etwa [2] statt (2).</item>
-        <item>Aufgelöste Unterführungszeichen: " " " <hi>[Focke Wulf G.m.b.H.]</hi> Hastedt.</item>
-        <item>Einzelne berichtigte Druckfehler: Ashaffenburg <hi>[Aschaffenburg]</hi>.</item>
+        <item>Angaben, die der Druck nur einmal für eine ganze Gruppe von Betrieben macht: der Standort, etwa <hi>[Reinickendorf West Waldstr.]</hi>, und die Priorität, etwa <hi>[2]</hi> statt <quote>(2)</quote>.</item>
+        <item>Aufgelöste Unterführungszeichen: <quote>" " " <hi>[Focke Wulf G.m.b.H.]</hi> Hastedt</quote>.</item>
+        <item>Einzelne berichtigte Druckfehler: <quote>Ashaffenburg <hi>[Aschaffenburg]</hi></quote>.</item>
         <item>Angaben, die im Druck fehlen: die Überschrift <hi>[Public Utility Services]</hi> bei Finkenheerd und die Region bei drei Orten, etwa <hi>[Rhineland]</hi> bei Remscheid.</item>
         <item>Ein Hinweis bei Geislingen, wo der Druck einen Eintragskopf zweimal hat: <hi>[im Druck doppelt]</hi>.</item>
+        <item>Zwei Zeichen, die das DH Lab gesetzt hat: <hi>[xxx]</hi> im Vorwort, wo eine Ecke des Blattes fehlt, und <hi>[X]</hi> für ein Fußnotenzeichen des Drucks bei Bautzen und Hamburg.</item>
       </list>
-      <p>Alle anderen Fehler des Drucks bleiben stehen, etwa „Glesenkirchen“ oder „propellor“. Bei Bergedorf, Hof und Teningen liegen die gedruckten Koordinaten weit neben dem Ort. Dort steht eine Anmerkung des DH Lab.</p>
-      <p>Über dem Text kommen umgerechnete und berichtigte Koordinaten, Firmenbezüge und Links zu Normdaten hinzu. Ist eine Berichtigung nicht sicher, wie bei Allenstein, steht das dabei. Listen, Karte und Suche zeigen Namen mit der Ergänzung, aber ohne die Unterführungszeichen und die berichtigten Druckfehler. Wiederholte Prioritäten stehen auch dort in eckigen Klammern: [2] statt (2). Sehr lange Namen sind gekürzt und enden dann auf „…“. Die Suche findet beide Schreibweisen.</p>
-      <p>Ortsnamen stehen überall so da wie im Druck. Heißt ein Ort heute anders oder wird er anders geschrieben, nennt die Edition zusätzlich den heutigen Namen, immer als Ergänzung gekennzeichnet: Breslau <hi>[Wrocław]</hi>, Frankfort on Main <hi>[Frankfurt am Main]</hi>. Der Zusatz steht in der Ortsliste, über dem Text der Ortsseiten, auf den Karten und als Hinweis über den Suchtreffern, nicht im Text der Quelle und nicht in den TEI-Dateien. Orte, die nur eingemeindet wurden und ihren Namen behalten haben, tragen keinen Zusatz. Bei sechs Orten ist der Name im Druck falsch geschrieben. Dort nennt die Edition auf dieselbe Weise den richtigen Namen: Glausig <hi>[richtig: Glauzig]</hi>. Alle diese Namen sind mit Wikidata abgeglichen und vom DH Lab bestätigt.</p>
-      <p>Überschriften der Branchen lauten auf den Ortsseiten wie im Druck. Für Suche, Karte und die Links zu den Branchen sind sie vereinheitlicht: Aus „Aircraft and Aero Engines“ wird „Aircraft and Aero-Engines“.</p>
-      <p>Regionen stehen in der Ortsliste und über dem Text wie im Druck. Ist eine Region ergänzt oder berichtigt, folgt sie als Zusatz: Wesphalia <hi>[Westphalia]</hi>. Der Filter der Suche fasst „BADEN“ und „Baden“ zusammen. Andere Schreibungen, etwa „Hanover“ und „Hannover“, bleiben auch dort getrennt.</p>
+      <p>Alle anderen Fehler des Drucks bleiben stehen, etwa <quote>Glesenkirchen</quote> oder <quote>propellor</quote>. Bei Bergedorf, Hof und Teningen liegen die gedruckten Koordinaten weit neben dem Ort. Dort steht eine Anmerkung des DH Lab.</p>
+      <p>Über dem Text kommen umgerechnete und berichtigte Koordinaten, Firmenbezüge und Links zu Normdaten hinzu. Ist eine Berichtigung nicht sicher, wie bei Allenstein, steht das dabei. Listen, Karte und Suche zeigen Namen mit der Ergänzung, aber ohne die Unterführungszeichen und die berichtigten Druckfehler. Wiederholte Prioritäten stehen auch dort in eckigen Klammern: <hi>[2]</hi> statt <quote>(2)</quote>. Sehr lange Namen sind gekürzt und enden dann auf „…“. Die Suche findet beide Schreibweisen.</p>
+      <p>Ortsnamen stehen überall so da wie im Druck. Heißt ein Ort heute anders oder wird er anders geschrieben, nennt die Edition zusätzlich den heutigen Namen, immer als Ergänzung gekennzeichnet: <quote>Breslau <hi>[Wrocław]</hi></quote>, <quote>Frankfort on Main <hi>[Frankfurt am Main]</hi></quote>. Der Zusatz steht in der Ortsliste, über dem Text der Ortsseiten, auf den Karten und als Hinweis über den Suchtreffern, nicht im Text der Quelle und nicht in den TEI-Dateien. Orte, die nur eingemeindet wurden und ihren Namen behalten haben, tragen keinen Zusatz. Bei sechs Orten ist der Name im Druck falsch geschrieben. Dort nennt die Edition auf dieselbe Weise den richtigen Namen: <quote>Glausig <hi>[richtig: Glauzig]</hi></quote>. Alle diese Namen sind mit Wikidata abgeglichen und vom DH Lab bestätigt.</p>
+      <p>Überschriften der Branchen lauten auf den Ortsseiten wie im Druck. Für Suche, Karte und die Links zu den Branchen sind sie vereinheitlicht: Aus <quote>Aircraft and Aero Engines</quote> wird „Aircraft and Aero-Engines“.</p>
+      <p>Regionen stehen in der Ortsliste und über dem Text wie im Druck. Ist eine Region ergänzt oder berichtigt, folgt sie als Zusatz: <quote>Wesphalia <hi>[Westphalia]</hi></quote>. Der Filter der Suche fasst <quote>BADEN</quote> und <quote>Baden</quote> zusammen. Andere Schreibungen, etwa <quote>Hanover</quote> und <quote>Hannover</quote>, bleiben auch dort getrennt.</p>
       <p>Grundlage ist die TEI-Edition in der <ref target="https://doi.org/10.5281/zenodo.25542120">Version v4</ref> auf Zenodo. Was sie gegenüber früheren Versionen ändert, steht im <ref target="https://github.com/ieg-dhr/bombers_baedeker/blob/v4/tei/CHANGELOG.md">Änderungsverzeichnis</ref>, welche Regeln für die Transkription gelten, im Header der TEI-Datei. Kolumnentitel und Kustoden des Drucks fehlen in der Transkription.</p>
       <p>Jede Ortsseite bietet ihren Abschnitt als TEI-Datei an, ebenso das <ref target="vorwort.html">Vorwort</ref> und das <ref target="register.html">Register</ref>. Diese Auszüge werden automatisch erzeugt, ihr Text ist unverändert. Zitiert werden sollte die vollständige Datei auf Zenodo. Titelei, Kartenblätter und Einband stehen als Scan unter <ref target="weitere-seiten.html">Weitere Seiten</ref>.</p>
     </div>
@@ -27,17 +28,17 @@
       <head>Prioritäten</head>
       <p>Die Zahlen in Klammern vergibt die Quelle selbst. Ihr Vorwort erklärt sie so:</p>
       <list>
-        <item>1+: Factories of outstanding importance in the German war effort.</item>
-        <item>1: Major plants in major industries.</item>
-        <item>2: Minor plants in major industries or major plants in minor industries.</item>
-        <item>3: Factories of relatively small importance in the German war effort.</item>
-        <item>-: Factories which are almost certainly of little importance, or on which the available information was not sufficient.</item>
+        <item><quote>1+ Factories of outstanding importance in the German war effort.</quote></item>
+        <item><quote>1 Major plants in major industries</quote></item>
+        <item><quote>2 Minor plants in major industries or Major plants in minor industries</quote></item>
+        <item><quote>3 Factories of relatively small importance in the German war effort.</quote></item>
+        <item><quote>- Factories which are almost certainly of little importance in the German war effort and establishments concerning which the available information is not sufficient to enable any priority rating to be allotted.</quote></item>
       </list>
       <p>Die Priorität sagt wenig über Schäden. Berücksichtigt sind sie nur, wo die Leistung eines Werks dauerhaft beeinträchtigt schien. Alle anderen Betriebe wurden bewertet, als wären sie vollständig instand gesetzt.</p>
     </div>
     <div>
       <head>Firmen</head>
-      <p>Für neun Firmen wurden alle Fundstellen gelesen und zugeordnet: als Standort, als Betrieb im Besitz der Firma oder als bloße Erwähnung. Maßgeblich ist, was die Quelle sagt. Gleichnamige Firmen sind getrennt gehalten. Alle Zuordnungen und Normdaten sind Vorschläge, bis das DH Lab sie bestätigt hat.</p>
+      <p>Für zwölf Firmen wurden alle Fundstellen gelesen und zugeordnet: als Standort, als Betrieb im Besitz der Firma oder als bloße Erwähnung. Maßgeblich ist, was die Quelle sagt. Gleichnamige Firmen sind getrennt gehalten. Alle Zuordnungen und Normdaten sind Vorschläge, bis das DH Lab sie bestätigt hat.</p>
     </div>
     <div>
       <head>Was der Prototyp noch nicht enthält</head>

@@ -23,6 +23,11 @@
   <!-- Umschalter: steht in der jeweils anderen Sprache -->
   <t id="andere-sprache"><de>English</de><en>Deutsch</en></t>
   <t id="andere-sprache-titel"><de>This page in English</de><en>Diese Seite auf Deutsch</en></t>
+  <!-- Hinweis unter dem Seitenkopf, auf jeder Seite -->
+  <t id="prototyp-hinweis"><de>Hinweis zum Prototyp</de><en>Note on the prototype</en></t>
+  <t id="prototyp"><de><strong>Prototyp:</strong> Diese Website wird noch erprobt. <a href="ueber.html">Mehr dazu</a></de><en><strong>Prototype:</strong> this website is still being tested. <a href="ueber.html">Find out more</a></en></t>
+  <t id="legende-schwarz"><de>Schwarz: Wortlaut der Quelle</de><en>Black: wording of the source</en></t>
+  <t id="legende-blau"><de>Blau: Ergänzung des DH Lab</de><en>Blue: added by the DH Lab</en></t>
   <t id="fuss-status">
     <de>Prototyp des DH Lab am <a href="https://www.ieg-mainz.de/">Leibniz-Institut für Europäische Geschichte</a>, Dezember 2026. Firmenzuordnungen und Normdaten sind Vorschläge und noch nicht bestätigt.</de>
     <en>Prototype by the DH Lab at the <a href="https://www.ieg-mainz.de/en/">Leibniz Institute of European History</a>, December 2026. Company attributions and authority data are suggestions and have not been confirmed yet.</en>
@@ -117,7 +122,7 @@
   <t id="start-staedte"><de>Übersichtskarte German Industrial Towns</de><en>General map German Industrial Towns</en></t>
   <t id="start-ruhr"><de>Karte des Ruhrgebiets</de><en>Map of the Ruhr area</en></t>
   <t id="start-firmen"><de>Firmen verfolgen</de><en>Follow a company</en></t>
-  <t id="start-firmen-1"><de>Neun Firmen sind probeweise über alle Orte hinweg erschlossen:</de><en>As a trial, nine companies have been traced across all places:</en></t>
+  <t id="start-firmen-1"><de>Zwölf Firmen sind probeweise über alle Orte hinweg erschlossen:</de><en>As a trial, twelve companies have been traced across all places:</en></t>
 
   <!-- Orte -->
   <t id="orte-text"><de>{1} Orte in der Reihenfolge des Buchs. Ortsnamen und Regionen stehen in Schwarz so da wie in der Quelle.</de><en>{1} places in the order of the book. The names of places and regions in black are given as in the source.</en></t>
@@ -143,12 +148,13 @@
   <t id="tei-seite"><de>TEI dieser Seite</de><en>TEI of this page</en></t>
   <t id="scans-aus" js="scan"><de>Scans ausblenden</de><en>Hide scans</en></t>
   <t id="scans-ein" js="scan"><de>Scans einblenden</de><en>Show scans</en></t>
-  <t id="legende-schwarz"><de>Schwarz: Text der Quelle.</de><en>Black: text of the source.</en></t>
-  <t id="legende-blau"><de>Blau: Ergänzung der Edition, im Text in [eckigen Klammern].</de><en>Blue: added by the edition, in the text in [square brackets].</en></t>
+  <t id="legende-klammern"><de>Ergänzungen stehen im Text in [eckigen Klammern].</de><en>Additions to the text are in [square brackets].</en></t>
+  <t id="luecke-titel"><de>Vom DH Lab gesetzt: Hier fehlt im Druck eine Ecke des Blattes</de><en>Inserted by the DH Lab: a corner of the leaf is missing here</en></t>
+  <t id="fussnote-titel"><de>Vom DH Lab gesetzt: Im Druck steht hier ein Fußnotenzeichen</de><en>Inserted by the DH Lab: the print has a footnote mark here</en></t>
   <t id="scan-fehlt"><de>Scan nicht vorhanden</de><en>No scan available</en></t>
   <t id="nachbarorte"><de>Nachbarorte</de><en>Neighbouring places</en></t>
-  <t id="ort-zurueck"><de>Vorheriger Ort: {1}</de><en>Previous place: {1}</en></t>
-  <t id="ort-weiter"><de>Nächster Ort: {1}</de><en>Next place: {1}</en></t>
+  <t id="ort-zurueck"><de>Vorheriger Ort: <w n="1"/></de><en>Previous place: <w n="1"/></en></t>
+  <t id="ort-weiter"><de>Nächster Ort: <w n="1"/></de><en>Next place: <w n="1"/></en></t>
   <t id="koord-druck"><de>Koordinaten im Druck</de><en>Coordinates in the print</en></t>
   <t id="koord-berichtigt"><de>berichtigt</de><en>corrected</en></t>
   <t id="koord-berichtigt-unsicher"><de>berichtigt, nicht sicher</de><en>corrected, not certain</en></t>
@@ -173,8 +179,8 @@
   <t id="bezug-erwaehnung"><de>Erwähnt:</de><en>Mentions:</en></t>
 
   <!-- Firmen -->
-  <t id="firmen-text"><de>Neun Firmen als Probe für ein Firmenregister. Jeder Fund wurde einzeln gelesen und einer von drei Gruppen zugeordnet.</de><en>Nine companies as a trial for a company index. Each occurrence was read individually and assigned to one of three groups.</en></t>
-  <t id="firmen-beschreibung"><de>Neun Firmen quer durch alle Orte des Bomber's Baedeker (1944): Standorte, Besitz und Erwähnungen auf Karten</de><en>Nine companies across all places in The Bomber's Baedeker (1944): sites, ownership and mentions on maps</en></t>
+  <t id="firmen-text"><de>Zwölf Firmen als Probe für ein Firmenregister. Jeder Fund wurde einzeln gelesen und einer von drei Gruppen zugeordnet.</de><en>Twelve companies as a trial for a company index. Each occurrence was read individually and assigned to one of three groups.</en></t>
+  <t id="firmen-beschreibung"><de>Zwölf Firmen quer durch alle Orte des Bomber's Baedeker (1944): Standorte, Besitz und Erwähnungen auf Karten</de><en>Twelve companies across all places in The Bomber's Baedeker (1944): sites, ownership and mentions on maps</en></t>
   <t id="firmen-standorte"><de>{1} Einträge als Standort an {2} Orten</de><en>{1} entries for its own sites, in {2} places</en></t>
   <t id="firmen-eigentum"><de>, {1} weitere laut Quelle im Besitz der Firma</de><en>, {1} more owned by the company according to the source</en></t>
   <t id="firmen-erwaehnung"><de>, {1} Erwähnungen in anderen Einträgen</de><en>, {1} mentions in other entries</en></t>
@@ -182,6 +188,8 @@
   <t id="firmen-karte"><de>Standorte von {1}</de><en>Sites of {1}</en></t>
   <t id="firma-beschreibung"><de>Standorte und Erwähnungen von {1} im Bomber's Baedeker (1944)</de><en>Sites and mentions of {1} in The Bomber's Baedeker (1944)</en></t>
   <t id="schreibweisen"><de>Schreibweisen in der Quelle:</de><en>Spellings in the source:</en></t>
+  <t id="firma-ohne-punkt"><de>Ohne Koordinaten im Druck und deshalb nicht auf der Karte: <w n="1"/>.</de><en>Without coordinates in the printed book and therefore not on the map: <w n="1"/>.</en></t>
+  <t id="beleg-aus"><de>Zitat aus dem Eintrag</de><en>Quoted from the entry</en></t>
   <t id="firma-bestaetigt"><de>Zuordnung vom DH Lab bestätigt.</de><en>Attribution confirmed by the DH Lab.</en></t>
   <t id="firma-vorschlag"><de>Zuordnung und Normdaten sind ein Vorschlag und noch nicht vom DH Lab bestätigt.</de><en>Attribution and authority data are a suggestion and have not been confirmed by the DH Lab yet.</en></t>
   <t id="punkt-standort"><de>{1}: 1 Standort</de><en>{1}: 1 site</en></t>
@@ -304,6 +312,7 @@
   <t id="richtig-treffer" js="suche"><de>Richtiger Name, Ergänzung der Edition:</de><en>Correct name, added by the edition:</en></t>
   <t id="filter-einheitlich" js="suche"><de>Bezeichnungen vereinheitlicht vom DH Lab</de><en>Names standardised by the DH Lab</en></t>
   <t id="filter-regionen" js="suche"><de>Wie im Druck. Großschreibung angeglichen, fehlende und falsch geschriebene Angaben ergänzt vom DH Lab</de><en>As in the print. Capitals adjusted, missing and misspelt names supplied by the DH Lab</en></t>
+  <t id="im-druck" js="suche"><de>[im Druck:]</de><en>[in the print:]</en></t>
   <t id="heute-quelle" js="suche"><de>In der Quelle:</de><en>In the source:</en></t>
   <t id="heute-suchen" js="suche"><de>Im Text nach „{1}“ suchen</de><en>Search the text for “{1}”</en></t>
   <t id="vorwort-treffer" js="suche"><de>Vorwort</de><en>Preface</en></t>

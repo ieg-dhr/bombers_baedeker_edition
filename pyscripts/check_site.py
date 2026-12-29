@@ -4,7 +4,8 @@ Läuft am Ende von shellscripts/build.sh. Auf GitHub bricht der Workflow dann ab
 und die bisherige Fassung der Website bleibt online.
 
 Geprüft werden: Vollständigkeit beider Sprachen, interne Links und Sprungziele,
-der Wortlaut der Quelle auf den Ortsseiten, im Vorwort und im Register, die Kennzeichnung
+der Wortlaut der Quelle auf den Ortsseiten, im Vorwort und im Register, die Farben (Schwarz nur für
+den Wortlaut der Quelle, sonst Blau), der Hinweis auf den Prototyp, die Kennzeichnung
 der heutigen Ortsnamen, Regionen und Prioritäten, TEI-Auszüge, Scans, Zitierhinweise, Texte der Oberfläche und die
 Größe der Website.
 """
@@ -59,6 +60,19 @@ def vollstaendig(seiten, orte):
     for name in ("daten/orte.json", "daten/druckkarten.json", "daten/woerter.json", "daten/heute.json", "vendor/openseadragon-6.1.1/openseadragon.min.js", "tei/vorwort.xml", "tei/register.xml", "karten/basis.svg", "karten/grundlage.json", "pagefind/pagefind.js", "images/vorschau.png"):
         if not (HTML / name).is_file() or not (HTML / name).stat().st_size:
             melde("Datei fehlt oder ist leer", name)
+
+
+def kartenpunkte(seiten):
+    """Liegt jeder Punkt der Firmenkarten im gezeigten Ausschnitt?"""
+    for pfad, (_, d) in seiten.items():
+        if not pfad.stem.startswith("firm"):
+            continue
+        for svg in d.xpath("//svg[contains(@class, 'punktkarte')]"):
+            x, y, b, h = map(float, re.split(r"[\s,]+", (svg.get("viewbox") or svg.get("viewBox")).strip()))
+            for a in svg.xpath(".//g[@class='punkte']/a"):
+                k = a.find("circle")
+                if not (x < float(k.get("cx")) < x + b and y < float(k.get("cy")) < y + h):
+                    melde("Punkt außerhalb der Karte", f"{pfad.relative_to(HTML.resolve()).as_posix()}: {a.get('href')}")
 
 
 def rahmen(seiten, website):
@@ -160,6 +174,68 @@ def wortlaut(seiten):
     return n
 
 
+def schwarz(knoten, innen=False):
+    """Textstücke, die in Schwarz erscheinen: in "quelle" oder "text", aber nicht in "zusatz"."""
+    klassen = (knoten.get("class") or "").split() if isinstance(knoten.tag, str) else []
+    innen = "zusatz" not in klassen and (innen or "quelle" in klassen or "text" in klassen)
+    if isinstance(knoten.tag, str):
+        if innen and knoten.text:
+            yield knoten.text
+        for kind in knoten:
+            yield from schwarz(kind, innen)
+            if innen and kind.tail:
+                yield kind.tail
+
+
+def farben(seiten):
+    """Schwarz ist nur, was wörtlich in der Quelle steht, und auf den Druckseiten steht die ganze Quelle in Schwarz."""
+    stil = (HTML / "css/stil.css").read_text(encoding="utf-8")
+    regeln = [r.strip() for r in re.findall(r"([^{}]+)\{[^{}]*(?<![\w-])color:\s*var\(--tinte\)", stil)]
+    if regeln != [".quelle, .text, .leaflet-container a.quelle"] or "color: var(--leinen); font: 400" not in stil:
+        melde("stil.css: Schwarz außerhalb der Quelle", str(regeln))
+
+    def glatt(s):
+        return ohne_leer(s).replace("’", "'").casefold()
+
+    def woerter(s):
+        """Ganze Wörter vergleichen, sonst steckt „Orte“ in „reported“."""
+        return f" {' '.join(re.findall(r'[^\W_]+', s.casefold()))} "
+
+    def druck(datei):
+        """Text einer TEI-Datei in Stücken, ohne alles, was vom DH Lab stammt."""
+        wurzel = etree.parse(str(datei)).getroot().find(T + "text")
+        def lauf(e):
+            if e.tag in {T + n for n in ("supplied", "reg", "corr", "note", "unit")} or (e.tag == T + "head" and e.text == "[Maps]"):
+                return
+            yield e.text or ""
+            for k in e:
+                if isinstance(k.tag, str):
+                    yield from lauf(k)
+                yield k.tail or ""
+        return [re.sub(r"\[(xxx|X)\]", " ", t) for t in lauf(wurzel)]
+
+    quelle = {p.stem: druck(p) for ordner in ("editions", "anhang") for p in (ROOT / "data" / ordner).glob("*.xml")}
+    # Titel der beiden Karten, siehe Scans 454124 und 454127
+    # Zweimal, weil ein Wort über zwei Elemente gehen kann und zwei Elemente ohne Abstand aufeinander folgen können
+    alles = "".join(woerter(v.join(t)) + "|" for v in ("", " ") for t in quelle.values()) + woerter("German Industrial Towns | The Ruhr")
+    bekannt, n = set(), 0
+    for pfad, (sprache, d) in seiten.items():
+        if len(d.xpath("//body/aside[@class='prototyp']//a[@href='ueber.html']")) != 1:
+            melde("Hinweis auf den Prototyp fehlt", f"{sprache}/{pfad.name}")
+        for stueck in schwarz(d.find("body")):
+            for teil in {woerter(t) for t in stueck.split("; ")} - bekannt:
+                n += 1
+                if teil.strip() and teil not in alles:
+                    melde("Schwarz, aber nicht in der Quelle", f"{sprache}/{pfad.name}: {stueck.strip()[:80]}")
+                bekannt.add(teil)
+        if pfad.stem in quelle:
+            gezeigt = glatt("".join(t for s in d.xpath("//div[@class='text']") for t in schwarz(s)))
+            ohne = lambda s: re.sub(r"[()]", "", s)  # Klammern um Region und Einwohnerzahl setzt das Stylesheet
+            if ohne(gezeigt) != ohne(glatt("".join(quelle[pfad.stem]))):
+                melde("Schwarzer Text weicht von der Quelle ab", f"{sprache}/{pfad.name}")
+    return n
+
+
 def heutige_namen(seiten, orte):
     """Heutige Namen sind Zutat der Edition: immer blau in eckigen Klammern, nie im Text der Quelle.
 
@@ -257,8 +333,10 @@ def main():
     oberflaeche()
     vollstaendig(seiten, orte)
     rahmen(seiten, website)
+    kartenpunkte(seiten)
     n_links = links(seiten, website, druckkarten)
     n_text = wortlaut(seiten)
+    farben(seiten)
     heutige_namen(seiten, orte)
     zutaten(seiten, orte)
     auszuege(orte)

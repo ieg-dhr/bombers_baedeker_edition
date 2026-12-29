@@ -438,14 +438,27 @@ def firmenbezuege(orte):
                     fehlend.append(nr)
                     continue
                 ort, e = eintraege[nr]
-                saetze = re.split(r"(?<=[a-z0-9)]\.)\s+(?=[A-Z])", e["text"])
-                treffer = next((s for s in saetze if muster.search(s)), saetze[0] if saetze else "")
+                # @corresp: Die Zuordnung steht nicht im Eintrag selbst, sondern in einem Nachbareintrag
+                quelle_nr = (ptr.get("corresp") or "#" + nr)[1:]
+                if quelle_nr not in eintraege:
+                    fehlend.append(quelle_nr)
+                    continue
+                beleg = eintraege[quelle_nr][1]
+                saetze = re.split(r"(?<=[a-z0-9)]\.)(?<!\bCo\.)(?<!\bkm\.)(?<!\bvorm\.)\s+(?=[A-Z])", beleg["text"])
+                fundstellen = [s for s in saetze if muster.search(s)]
+                if beleg is not e:
+                    fundstellen.sort(key=lambda s: " ".join(e["name"].split()[:2]) not in s)
+                treffer = fundstellen[0] if fundstellen else saetze[0] if saetze else ""
                 if gruppe.get("type") == "standort" and saetze[0]:
                     treffer = saetze[0]
+                treffer = re.sub(r"(?<=\.) \d\.$", "", treffer)  # Nummer des nächsten Absatzes
                 b = etree.SubElement(firma, "bezug", typ=gruppe.get("type"), eintrag=nr, ort=ort["id"], ortsname=ort["name"],
                                      branche=e["branche"], prio=e["prio"], seite=e["seite"], rang=str(RANG.get(e["prio"], 0)))
                 if e["prio_ergaenzt"]:
                     b.set("prio-ergaenzt", "ja")
+                if beleg is not e:
+                    b.set("beleg-aus", quelle_nr)
+                    b.set("beleg-name", kurz(beleg["name"]))
                 for i, k in enumerate(("x", "y")):
                     if ort.get("xy"):
                         b.set(k, str(ort["xy"][i]))
