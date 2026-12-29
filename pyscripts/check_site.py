@@ -5,7 +5,7 @@ und die bisherige Fassung der Website bleibt online.
 
 Geprüft werden: Vollständigkeit beider Sprachen, interne Links und Sprungziele,
 der Wortlaut der Quelle auf den Ortsseiten, im Vorwort und im Register, die Kennzeichnung
-der heutigen Ortsnamen, TEI-Auszüge, Scans, Zitierhinweise, Texte der Oberfläche und die
+der heutigen Ortsnamen, Regionen und Prioritäten, TEI-Auszüge, Scans, Zitierhinweise, Texte der Oberfläche und die
 Größe der Website.
 """
 
@@ -172,13 +172,51 @@ def heutige_namen(seiten, orte):
         for o in orte:
             datei = f"ort-{o['id']}.html"
             erwartet = [f"[{o['heute'][i]}]"] if o.get("heute") else []
+            liste_erwartet = [f"[{('richtig', 'correct')[i]}: {o['heute'][i]}]"] if o.get("schreibfehler") else erwartet
             in_liste = ["".join(x.itertext()) for x in zeilen[datei].xpath(".//*[@class='zusatz']")]
             seite = seiten[(ordner / datei).resolve()][1]
             auf_seite = [x.text.strip() for x in seite.xpath("//dl[@class='steckbrief']/div[@class='zusatz']/dd") if (x.text or "").startswith("[")]
             if zeilen[datei].find("a").text != o["name"] or seite.findtext(".//h1") != o["name"]:
                 melde("Ortsname weicht vom Druck ab", f"{sprache}/{datei}")
-            if in_liste != erwartet or auf_seite != erwartet:
+            if in_liste != liste_erwartet or auf_seite != erwartet:
                 melde("Heutiger Name nicht als Ergänzung gekennzeichnet", f"{sprache}/{datei}: {in_liste} {auf_seite} statt {erwartet}")
+
+
+def zutaten(seiten, orte):
+    """Was das DH Lab ergänzt oder berichtigt hat, ist auch außerhalb des Textes gekennzeichnet.
+
+    Regionen in Ortsliste und Steckbrief: Schwarz ist nur der Wortlaut des Drucks. Prioritäten, die der
+    Druck nur einmal für eine Gruppe nennt: [2] statt (2), auf Ortsseiten, Firmenseiten und in der Zielkarte.
+    """
+    ergaenzt, regionen = set(), {}
+    for o in orte:
+        ort = etree.parse(str(ROOT / f"data/editions/ort-{o['id']}.xml")).getroot().find(f"{T}text/{T}body/{T}list/{T}item")
+        ergaenzt |= {e.get(XID) for e in ort.iter(T + "item") if e.find(f"{T}measure/{T}num/{T}supplied") is not None}
+        region = ort.find(f"{T}placeName/{T}region")
+        zusatz = [f"[{e.text}]" for e in region.iter(T + "supplied", T + "corr")] if region is not None else []
+        druck = "".join(region.itertext()) if region is not None else ""
+        for e in region.iter(T + "supplied", T + "corr", T + "reg") if region is not None else ():
+            druck = druck.replace(e.text, "", 1) if e.tag == T + "supplied" else druck.removesuffix(e.text)
+        regionen[f"ort-{o['id']}.html"] = (druck.strip(), zusatz)
+    for sprache, ordner in (("de", HTML), ("en", HTML / "en")):
+        zellen = {z.find("td/a").get("href"): z.findall("td")[1] for z in seiten[(ordner / "orte.html").resolve()][1].xpath("//table[@id='ortsliste']/tbody/tr")}
+        for datei, erwartet in regionen.items():
+            seite = seiten[(ordner / datei).resolve()][1]
+            for wo, feld in (("Ortsliste", zellen[datei]), ("Steckbrief", next(iter(seite.xpath("//dl[@class='steckbrief']/div[dt='Region']/dd")), None))):
+                ist = ("".join(feld.xpath("text()")).strip(), feld.xpath("span[@class='zusatz']/text()")) if feld is not None else ("", [])
+                if ist != erwartet:
+                    melde("Region nicht gekennzeichnet", f"{sprache}/{datei}, {wo}: {ist} statt {erwartet}")
+    karte = json.loads((HTML / "daten/orte.json").read_text(encoding="utf-8"))
+    for o in karte["orte"]:
+        for nr, e in enumerate(o[5], 1):
+            if (len(e) > 3) != (f"{o[0]}.{nr}" in ergaenzt):
+                melde("Priorität in der Zielkarte nicht gekennzeichnet", f"{o[0]}.{nr}")
+    for pfad, (sprache, d) in seiten.items():
+        stellen = [(a.get("id"), a.xpath("div/span[contains(@class, 'prio')]")) for a in d.xpath("//article[@id]")]
+        stellen += [(a.get("href").partition("#")[2], a.getparent().xpath("span[contains(@class, 'prio')]")) for a in d.xpath("//p[@class='kopf']/a")]
+        for kennung, prio in stellen:
+            if prio and prio[0].text.startswith("[") != (kennung in ergaenzt):
+                melde("Priorität nicht gekennzeichnet", f"{sprache}/{pfad.name}: {kennung}")
 
 
 def auszuege(orte):
@@ -222,6 +260,7 @@ def main():
     n_links = links(seiten, website, druckkarten)
     n_text = wortlaut(seiten)
     heutige_namen(seiten, orte)
+    zutaten(seiten, orte)
     auszuege(orte)
     bilder = {s["bild"] for o in orte for s in o["seiten"]}
     for b in sorted(bilder):

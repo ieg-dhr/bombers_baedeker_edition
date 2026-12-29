@@ -120,13 +120,16 @@
   <t id="start-firmen-1"><de>Neun Firmen sind probeweise über alle Orte hinweg erschlossen:</de><en>As a trial, nine companies have been traced across all places:</en></t>
 
   <!-- Orte -->
-  <t id="orte-text"><de>{1} Orte in der Reihenfolge des Buchs. Ortsnamen und Regionen stehen so da wie in der Quelle.</de><en>{1} places in the order of the book. Names of places and regions are given as in the source.</en></t>
-  <t id="orte-heute"><de>Heißt ein Ort heute anders oder wird er anders geschrieben, steht der heutige Name als Ergänzung der Edition <span class="zusatz">[blau in eckigen Klammern]</span> dahinter. Der Filter findet beide Namen.</de><en>Where a place has a different name or spelling today, the present-day name follows as an addition by the edition <span class="zusatz">[in blue and square brackets]</span>. The filter finds both names.</en></t>
+  <t id="orte-text"><de>{1} Orte in der Reihenfolge des Buchs. Ortsnamen und Regionen stehen in Schwarz so da wie in der Quelle.</de><en>{1} places in the order of the book. The names of places and regions in black are given as in the source.</en></t>
+  <t id="orte-heute"><de>Heißt ein Ort heute anders oder wird er anders geschrieben, steht der heutige Name als Ergänzung der Edition <span class="zusatz">[blau in eckigen Klammern]</span> dahinter. Ebenso gekennzeichnet sind richtige Namen, wo der Druck einen Schreibfehler hat, und Regionen, die im Druck fehlen oder falsch geschrieben sind. Der Filter findet beide Fassungen.</de><en>Where a place has a different name or spelling today, the present-day name follows as an addition by the edition <span class="zusatz">[in blue and square brackets]</span>. Correct names are marked in the same way where the print has a spelling error, and so are regions that are missing or misspelt in the print. The filter finds both versions.</en></t>
   <t id="orte-beschreibung"><de>Alle {1} Orte des Bomber's Baedeker (1944) mit Region, Zahl der Einträge und höchster Priorität, auch nach heutigen Namen zu finden</de><en>All {1} places in The Bomber's Baedeker (1944) with region, number of entries and highest priority; present-day names can be searched as well</en></t>
   <t id="heutiger-name"><de>Heutiger Name</de><en>Present-day name</en></t>
   <t id="heutiger-name-titel"><de>Heutiger Name, ergänzt vom DH Lab</de><en>Present-day name, supplied by the DH Lab</en></t>
+  <t id="richtig" js="suche karte druckkarten"><de>richtig: {1}</de><en>correct: {1}</en></t>
+  <t id="richtiger-name"><de>Richtiger Name</de><en>Correct name</en></t>
+  <t id="richtiger-name-titel"><de>Richtiger Name, ergänzt vom DH Lab: Der Druck hat hier einen Schreibfehler</de><en>Correct name, supplied by the DH Lab: the print has a spelling error here</en></t>
   <t id="orte-filter"><de>Liste eingrenzen</de><en>Narrow the list</en></t>
-  <t id="orte-beispiel"><de>Ort oder Region</de><en>Place or region</en></t>
+  <t id="orte-beispiel"><de>z. B. Breslau oder Silesia</de><en>e.g. Breslau or Silesia</en></t>
   <t id="hoechste-prio"><de>Höchste Priorität</de><en>Highest priority</en></t>
   <t id="meilen-ab-london"><de>Meilen ab London</de><en>Miles from London</en></t>
   <t id="spalte-seite"><de>Seite</de><en>Page</en></t>
@@ -148,6 +151,7 @@
   <t id="ort-weiter"><de>Nächster Ort: {1}</de><en>Next place: {1}</en></t>
   <t id="koord-druck"><de>Koordinaten im Druck</de><en>Coordinates in the print</en></t>
   <t id="koord-berichtigt"><de>berichtigt</de><en>corrected</en></t>
+  <t id="koord-berichtigt-unsicher"><de>berichtigt, nicht sicher</de><en>corrected, not certain</en></t>
   <t id="koord-umgerechnet"><de>umgerechnet</de><en>converted</en></t>
   <t id="entfernung"><de>Entfernung von London</de><en>Distance from London</en></t>
   <t id="berechnet-klammer"><de> (berechnet: {1})</de><en> (calculated: {1})</en></t>
@@ -159,9 +163,10 @@
   <t id="berichtigt-titel"><de>Berichtigt vom DH Lab</de><en>Corrected by the DH Lab</en></t>
   <t id="unterfuehrung"><de>Unterführungszeichen, aufgelöst vom DH Lab</de><en>Ditto marks, expanded by the DH Lab</en></t>
   <t id="koord-berichtigung"><de>Koordinaten berichtigt durch das DH Lab: {1}</de><en>Coordinates corrected by the DH Lab: {1}</en></t>
+  <t id="koord-berichtigung-unsicher"><de>Koordinaten berichtigt durch das DH Lab: {1}. Die Berichtigung ist wahrscheinlich, aber nicht sicher.</de><en>Coordinates corrected by the DH Lab: {1}. The correction is probable, but not certain.</en></t>
   <t id="anmerkung"><de>Anmerkung des DH Lab:</de><en>Note by the DH Lab:</en></t>
   <t id="gefuehrt-als"><de>In Suche und Karte geführt als: {1}</de><en>Listed in search and map as: {1}</en></t>
-  <t id="prio-ergaenzt"><de>Priorität, ergänzt vom DH Lab: Im Druck steht sie nur einmal für die ganze Gruppe</de><en>Priority, supplied by the DH Lab: the print gives it only once for the whole group</en></t>
+  <t id="prio-ergaenzt" js="suche karte"><de>Priorität, ergänzt vom DH Lab: Im Druck steht sie nur einmal für die ganze Gruppe</de><en>Priority, supplied by the DH Lab: the print gives it only once for the whole group</en></t>
   <t id="eintrag-link"><de>Eintrag {1}: verlinken und zitieren</de><en>Entry {1}: link and cite</en></t>
   <t id="bezug-standort"><de>Standort:</de><en>Site of:</en></t>
   <t id="bezug-eigentum"><de>Laut Quelle im Besitz von</de><en>According to the source owned by</en></t>
@@ -296,6 +301,9 @@
   <t id="suche-beschreibung"><de>Volltextsuche in allen Einträgen und Ortsbeschreibungen des Bomber's Baedeker (1944)</de><en>Full-text search in all entries and place descriptions of The Bomber's Baedeker (1944)</en></t>
   <t id="ueber-beschreibung"><de>Was im Bomber's Baedeker online von der Quelle stammt und was die Edition ergänzt</de><en>What comes from the source and what the edition adds in The Bomber's Baedeker online</en></t>
   <t id="heute-treffer" js="suche"><de>Heutiger Name, Ergänzung der Edition:</de><en>Present-day name, added by the edition:</en></t>
+  <t id="richtig-treffer" js="suche"><de>Richtiger Name, Ergänzung der Edition:</de><en>Correct name, added by the edition:</en></t>
+  <t id="filter-einheitlich" js="suche"><de>Bezeichnungen vereinheitlicht vom DH Lab</de><en>Names standardised by the DH Lab</en></t>
+  <t id="filter-regionen" js="suche"><de>Wie im Druck. Großschreibung angeglichen, fehlende und falsch geschriebene Angaben ergänzt vom DH Lab</de><en>As in the print. Capitals adjusted, missing and misspelt names supplied by the DH Lab</en></t>
   <t id="heute-quelle" js="suche"><de>In der Quelle:</de><en>In the source:</en></t>
   <t id="heute-suchen" js="suche"><de>Im Text nach „{1}“ suchen</de><en>Search the text for “{1}”</en></t>
   <t id="vorwort-treffer" js="suche"><de>Vorwort</de><en>Preface</en></t>

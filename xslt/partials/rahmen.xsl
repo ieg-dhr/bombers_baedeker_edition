@@ -42,8 +42,23 @@
     </xsl:function>
     <xsl:function name="bb:name" as="xs:string">
         <xsl:param name="platz" as="element(tei:place)"/>
-        <xsl:sequence select="$platz/tei:placeName || (if (bb:heute($platz)) then ' [' || bb:heute($platz) || ']' else '')"/>
+        <xsl:sequence select="string-join(($platz/tei:placeName, bb:zusatzname($platz)[. != '']), ' ')"/>
     </xsl:function>
+    <!-- Der heutige Name als Zusatz: [Wrocław], bei falsch gedruckten Namen [richtig: Glauzig] -->
+    <xsl:function name="bb:schreibfehler" as="xs:boolean">
+        <xsl:param name="platz" as="element(tei:place)"/>
+        <xsl:sequence select="exists($platz/tei:note[@type = 'heute'][@subtype = 'schreibfehler'])"/>
+    </xsl:function>
+    <xsl:function name="bb:zusatzname" as="xs:string">
+        <xsl:param name="platz" as="element(tei:place)"/>
+        <xsl:variable name="heute" select="bb:heute($platz)"/>
+        <xsl:sequence select="if ($heute = '') then '' else '[' || (if (bb:schreibfehler($platz)) then bb:t('richtig', $heute) else $heute) || ']'"/>
+    </xsl:function>
+    <!-- Region wie im Druck; was das DH Lab ergänzt oder berichtigt, folgt blau in eckigen Klammern -->
+    <xsl:template match="tei:region | tei:region/tei:choice" mode="region"><xsl:apply-templates select="* | text()[normalize-space()]" mode="region"/></xsl:template>
+    <xsl:template match="tei:reg" mode="region"/>
+    <xsl:template match="tei:supplied" mode="region"><span class="zusatz" title="{bb:t('ergaenzt-fehlt')}">[{normalize-space(.)}]</span></xsl:template>
+    <xsl:template match="tei:corr" mode="region"><xsl:text> </xsl:text><span class="zusatz" title="{bb:t('berichtigt-titel')}">[{normalize-space(.)}]</span></xsl:template>
 
     <!-- Rang der Prioritäten für Farbe und Sortierung -->
     <xsl:function name="bb:klasse" as="xs:string">

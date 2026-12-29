@@ -90,6 +90,11 @@ def anzeige(name):
     return re.sub(r"[^\W\d_]+\.?", wort, name)
 
 
+def kurz(name):
+    """Lange Namen für Listen und Karte an einer Wortgrenze kürzen, erkennbar am Auslassungszeichen."""
+    return name if len(name) < 110 else name[:90].rsplit(" ", 1)[0] + " …"
+
+
 def suchform(*namen):
     """Vergleichsform für Filter und Kartensuche, passend zu bb.glatt in html/js/sprache.js.
 
@@ -122,6 +127,11 @@ def prio(item):
     return wert if wert in RANG else ""
 
 
+def prio_ergaenzt(item):
+    """Der Druck gibt die Priorität nur einmal für eine Gruppe, das DH Lab hat sie hier wiederholt."""
+    return item.find(f"{T}measure/{T}num/{T}supplied") is not None
+
+
 def zerlege():
     baum = etree.parse(str(QUELLE), etree.XMLParser(huge_tree=True))
     wurzel = baum.getroot()
@@ -141,7 +151,7 @@ def zerlege():
         ort = copy.deepcopy(e)
         ort.tail = None
         name = text(ort.find(f"{T}placeName/{T}settlement"))
-        region = text(ort.find(f"{T}placeName/{T}region"), lese=True)
+        region = ort.find(f"{T}placeName/{T}region")
         kennung = e.get(XID)
         assert kennung and kennung not in ids, f"Ort ohne eindeutige xml:id: {name}"
         ids.add(kennung)
@@ -166,10 +176,11 @@ def zerlege():
                 name_lese, name_druck = fassung(kopf, "lese"), fassung(kopf, "druck")
                 eintraege.append({
                     "id": x.get(XID),
-                    "name": name_lese or fassung(x, "lese")[:80],
+                    "name": name_lese or kurz(fassung(x, "lese")),
                     "name_druck": name_druck if name_druck != name_lese else "",
                     "branche": branche,
                     "prio": prio(x),
+                    "prio_ergaenzt": prio_ergaenzt(x),
                     "seite": erste_seite.get("n"),
                     "text": " ".join(fassung(c, "lese") for c in x if isinstance(c.tag, str) and c.tag not in (T + "label", T + "measure")),
                 })
@@ -182,7 +193,8 @@ def zerlege():
         meilen = re.search(r"\d+", text(ort.find(f".//{T}dim")))
         seiten = ([seite(start)] if start is not None else []) + [seite(p) for p in ort.iter(T + "pb")]
         orte.append({
-            "id": kennung, "name": anzeige(name), "region": region, "koord": koord,
+            "id": kennung, "name": anzeige(name), "region": text(region, lese=True), "koord": koord,
+            "region_tei": etree.tostring(region, encoding="unicode", with_tail=False) if region is not None else "",
             "korrigiert": wahl is not None and wahl.find(T + "sic") is not None,
             "meilen": int(meilen.group()) if meilen else None,
             "einwohner": re.sub(r"^Population ", "", text(ort.find(f".//{T}population"))),
@@ -219,7 +231,10 @@ def zerlege():
 
 
 def heutige_namen(orte):
-    """Heutige Namen aus register/heutige_namen.json, wo sie vom Druck abweichen: [deutsch, englisch]."""
+    """Heutige Namen aus register/heutige_namen.json, wo sie vom Druck abweichen: [deutsch, englisch].
+
+    schreibfehler: Der Druck schreibt den Namen falsch, die Website nennt den richtigen Namen.
+    """
     namen = json.loads((ROOT / "register/heutige_namen.json").read_text(encoding="utf-8"))
     fremd = set(namen) - {o["id"] for o in orte}
     assert not fremd, f"register/heutige_namen.json nennt unbekannte Orte: {sorted(fremd)}"
@@ -228,10 +243,11 @@ def heutige_namen(orte):
             n = namen[o["id"]]
             assert n["name"] != o["name"], f"register/heutige_namen.json: {o['id']} heißt schon im Druck so"
             o["heute"] = [n["name"], n.get("en", n["name"])]
+            o["schreibfehler"] = n.get("schreibfehler", False)
             o["heute_wikidata"] = n.get("wikidata", "")
     ziel = ROOT / "html/daten"
     ziel.mkdir(parents=True, exist_ok=True)
-    daten = [[o["id"], o["name"], o["heute"], suchform(*o["heute"])] for o in orte if o.get("heute")]
+    daten = [[o["id"], o["name"], o["heute"], suchform(*o["heute"]), int(o["schreibfehler"])] for o in orte if o.get("heute")]
     (ziel / "heute.json").write_text(json.dumps(daten, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
 
@@ -337,16 +353,16 @@ def register(orte):
         p.set(XID, f"ort-{o['id']}")
         etree.SubElement(p, T + "placeName").text = o["name"]
         if o["region"]:
-            etree.SubElement(p, T + "region").text = o["region"]
+            p.append(etree.fromstring(o["region_tei"]))  # samt Auszeichnung, siehe Vorlage "region" in rahmen.xsl
         if o["koord"]:
             etree.SubElement(etree.SubElement(p, T + "location"), T + "geo").text = " ".join(map(str, o["koord"]))
         for sprache, heute in zip(("de", "en"), o.get("heute", ())):
-            n = etree.SubElement(p, T + "note", type="heute")
+            n = etree.SubElement(p, T + "note", type="heute", **({"subtype": "schreibfehler"} if o["schreibfehler"] else {}))
             n.set("{http://www.w3.org/XML/1998/namespace}lang", sprache)
             n.text = heute
         if o.get("heute_wikidata"):
             etree.SubElement(p, T + "note", type="heute-wikidata").text = o["heute_wikidata"]
-        etree.SubElement(p, T + "note", type="suche").text = suchform(o["name"], o["region"], *o.get("heute", ()))
+        etree.SubElement(p, T + "note", type="suche").text = suchform(o["name"], o["region"], text(p.find(T + "region")), *o.get("heute", ()))
         hoechste = max((e["prio"] for e in o["eintraege"] if e["prio"]), key=RANG.get, default="")
         for art in ("meilen", "luftlinie"):
             if o.get(art):
@@ -390,14 +406,14 @@ def weitere_seiten(orte, wurzel):
 
 
 def kartendaten(orte):
-    """Kompakte Daten für die interaktive Zielkarte."""
+    """Kompakte Daten für die interaktive Zielkarte. Am Ende eines Eintrags steht 1, wenn das DH Lab die Priorität ergänzt hat."""
     branchen = sorted({e["branche"] for o in orte for e in o["eintraege"]})
     daten = {
         "branchen": branchen,
         "orte": [
             [o["id"], o["name"], o["region"], *o["koord"],
-             [[e["name"][:90], branchen.index(e["branche"]), e["prio"]] for e in o["eintraege"]],
-             *([o["heute"]] if o.get("heute") else [])]
+             [[kurz(e["name"]), branchen.index(e["branche"]), e["prio"], *([1] if e["prio_ergaenzt"] else [])] for e in o["eintraege"]],
+             *([o["heute"], int(o["schreibfehler"])] if o.get("heute") else [])]
             for o in orte if o["koord"] and o["eintraege"]
         ],
     }
@@ -428,10 +444,12 @@ def firmenbezuege(orte):
                     treffer = saetze[0]
                 b = etree.SubElement(firma, "bezug", typ=gruppe.get("type"), eintrag=nr, ort=ort["id"], ortsname=ort["name"],
                                      branche=e["branche"], prio=e["prio"], seite=e["seite"], rang=str(RANG.get(e["prio"], 0)))
+                if e["prio_ergaenzt"]:
+                    b.set("prio-ergaenzt", "ja")
                 for i, k in enumerate(("x", "y")):
                     if ort.get("xy"):
                         b.set(k, str(ort["xy"][i]))
-                etree.SubElement(b, "name").text = e["name"] if len(e["name"]) < 110 else e["name"][:90].rsplit(" ", 1)[0] + " …"
+                etree.SubElement(b, "name").text = kurz(e["name"])
                 etree.SubElement(b, "beleg").text = treffer if len(treffer) < 320 else treffer[:300].rsplit(" ", 1)[0] + " …"
     if fehlend:
         raise SystemExit(f"register/listorg.xml verweist auf unbekannte Einträge: {fehlend}")

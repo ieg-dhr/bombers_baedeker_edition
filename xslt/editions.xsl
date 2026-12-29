@@ -107,16 +107,16 @@
         <dl class="steckbrief">
             <xsl:if test="bb:heute($platz)">
                 <xsl:variable name="q" select="$platz/tei:note[@type = 'heute-wikidata']"/>
-                <div class="zusatz"><dt>{bb:t('heutiger-name')}</dt><dd>[{bb:heute($platz)}]<xsl:if test="$q"><xsl:text> </xsl:text><a class="beleg" href="https://www.wikidata.org/wiki/{$q}">Wikidata</a></xsl:if></dd></div>
+                <div class="zusatz"><dt>{bb:t(if (bb:schreibfehler($platz)) then 'richtiger-name' else 'heutiger-name')}</dt><dd>[{bb:heute($platz)}]<xsl:if test="$q"><xsl:text> </xsl:text><a class="beleg" href="https://www.wikidata.org/wiki/{$q}">Wikidata</a></xsl:if></dd></div>
             </xsl:if>
-            <xsl:if test="$platz/tei:region"><div><dt>{bb:t('region')}</dt><dd>{$platz/tei:region}</dd></div></xsl:if>
+            <xsl:if test="$platz/tei:region"><div><dt>{bb:t('region')}</dt><dd><xsl:apply-templates select="$platz/tei:region" mode="region"/></dd></div></xsl:if>
             <xsl:if test="$k">
                 <div><dt>{bb:t('koord-druck')}</dt><dd>{$k/(tei:orig | tei:sic)/tei:geo}</dd></div>
-                <xsl:if test="$k/tei:corr"><div class="zusatz"><dt>{bb:t('koord-berichtigt')}</dt><dd>{$k/tei:corr/tei:geo}</dd></div></xsl:if>
+                <xsl:if test="$k/tei:corr"><div class="zusatz"><dt>{bb:t(if ($k/tei:corr/@cert = 'medium') then 'koord-berichtigt-unsicher' else 'koord-berichtigt')}</dt><dd>{$k/tei:corr/tei:geo}</dd></div></xsl:if>
                 <div class="zusatz"><dt>{bb:t('koord-umgerechnet')}</dt><dd>{replace($k/tei:reg/tei:geo, ' ', ', ')}</dd></div>
             </xsl:if>
             <xsl:if test="$n[@type = 'meilen']">
-                <div><dt>{bb:t('entfernung')}</dt><dd>{$n[@type = 'meilen']} miles<xsl:if test="$n[@type = 'luftlinie'] and abs(number($n[@type = 'luftlinie']) - number($n[@type = 'meilen'])) &gt; 15"><span class="zusatz">{bb:t('berechnet-klammer', $n[@type = 'luftlinie'])}</span></xsl:if></dd></div>
+                <div><dt>{bb:t('entfernung')}</dt><dd>{normalize-space($ort/tei:placeName/tei:dimensions)}<xsl:if test="$n[@type = 'luftlinie'] and abs(number($n[@type = 'luftlinie']) - number($n[@type = 'meilen'])) &gt; 15"><span class="zusatz">{bb:t('berechnet-klammer', $n[@type = 'luftlinie'])}</span></xsl:if></dd></div>
             </xsl:if>
             <div class="zusatz"><dt>{bb:t('anzahl-eintraege')}</dt><dd>{$n[@type = 'eintraege']}</dd></div>
         </dl>
@@ -139,7 +139,7 @@
             <header class="ortskopf">
                 <h2><xsl:apply-templates select="tei:settlement" mode="teil"/><xsl:if test="normalize-space(tei:region)"><xsl:text> </xsl:text><span class="{if (tei:region/tei:supplied) then 'ergaenzt' else 'klammer'}"><xsl:apply-templates select="tei:region" mode="teil"/></span></xsl:if></h2>
                 <p><span><xsl:apply-templates select="tei:choice | tei:geo" mode="teil"/></span><xsl:text> </xsl:text><span><xsl:apply-templates select="tei:dimensions" mode="teil"/></span><xsl:text> </xsl:text><xsl:if test="normalize-space(tei:population)"><span class="klammer"><xsl:value-of select="normalize-space(tei:population)"/></span></xsl:if></p>
-                <xsl:if test="tei:choice/tei:corr"><p class="zusatz">{bb:t('koord-berichtigung', tei:choice/tei:corr/tei:geo)}</p></xsl:if>
+                <xsl:if test="tei:choice/tei:corr"><p class="zusatz">{bb:t(if (tei:choice/tei:corr/@cert = 'medium') then 'koord-berichtigung-unsicher' else 'koord-berichtigung', tei:choice/tei:corr/tei:geo)}</p></xsl:if>
                 <xsl:for-each select="tei:note[@type = 'editorial']"><p class="zusatz">{bb:t('anmerkung')} <span lang="en">{normalize-space(.)}</span></p></xsl:for-each>
             </header>
         </xsl:if>

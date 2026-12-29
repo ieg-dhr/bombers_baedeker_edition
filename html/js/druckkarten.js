@@ -25,7 +25,7 @@
     d.innerHTML = '<h2><a></a></h2><p></p>';
     d.querySelector("a").href = `ort-${o.id}.html`;
     d.querySelector("a").textContent = o.name;
-    if (o.heute) d.querySelector("h2").append(" ", Object.assign(document.createElement("span"), { className: "zusatz", textContent: bb.heute(o.heute) }));
+    if (o.heute) d.querySelector("h2").append(" ", Object.assign(document.createElement("span"), { className: "zusatz", textContent: bb.heute(o.heute, o.schreibfehler) }));
     d.querySelector("p").textContent = bb.eintraege(o.n);
     if (o.prio) d.querySelector("p").insertAdjacentHTML("beforeend", `, ${bb.t("hoechste-prio-satz")} <span class="prio ${KLASSE[o.prio]}">(${o.prio})</span>`);
     return d;
@@ -57,7 +57,7 @@
         for (const f of o.flaechen) teile.push(L.polygon(f.map((p) => ort(...p)), RAHMEN));
         for (const [x0, y0, x1, y1] of o.namen) teile.push(L.rectangle([ort(x0, y0), ort(x1, y1)], { ...RAHMEN, weight: 1, fillOpacity: 0.04 }));
       }
-      const g = L.featureGroup(teile).bindTooltip([o.name, bb.heute(o.heute)].filter(Boolean).join(" "), { sticky: true }).bindPopup(() => inhalt(o), { minWidth: 200 });
+      const g = L.featureGroup(teile).bindTooltip([o.name, bb.heute(o.heute, o.schreibfehler)].filter(Boolean).join(" "), { sticky: true }).bindPopup(() => inhalt(o), { minWidth: 200 });
       const grund = teile.map((t) => ({ ...t.options }));
       const hervor = (an) => teile.forEach((t, i) => t.setStyle(an ? { ...AKTIV, dashArray: null } : { weight: grund[i].weight * staerke(), fillOpacity: grund[i].fillOpacity, dashArray: grund[i].dashArray ?? null }));
       hervor(false);
@@ -70,7 +70,7 @@
 
     document.querySelectorAll("[data-blatt]").forEach((d) => { d.hidden = d.dataset.blatt !== name; });
     document.querySelector(`[name=blatt][value=${name}]`).checked = true;
-    document.getElementById("kartenorte").replaceChildren(...b.orte.flatMap((o) => [new Option(o.name), ...(o.heute ? [Object.assign(new Option(), { value: bb.heute(o.heute).slice(1, -1), label: `${o.name} ${bb.heute(o.heute)}` })] : [])]));
+    document.getElementById("kartenorte").replaceChildren(...b.orte.flatMap((o) => [new Option(o.name), ...(o.heute ? [Object.assign(new Option(), { value: bb.heutiger(o.heute), label: `${o.name} ${bb.heute(o.heute, o.schreibfehler)}` })] : [])]));
     const erkannt = b.orte.filter((o) => o.rahmen).length;
     document.getElementById("kartenzahl").textContent = name === "staedte" ? bb.t("staedte-zahl", erkannt, b.orte.length - erkannt) : bb.t("ruhr-zahl", b.orte.length);
     feld.value = "";

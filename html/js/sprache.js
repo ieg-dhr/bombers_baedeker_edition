@@ -13,8 +13,10 @@
     t,
     glatt,
     formen: (name) => [glatt(name), glatt(umlaute(name))], // "Köln" -> "koln" und "koeln"
-    // Heutiger Name [deutsch, englisch]: Zutat der Edition, deshalb immer in eckigen Klammern und mit der Klasse "zusatz"
-    heute: (namen) => (namen ? `[${namen[sprache === "de" ? 0 : 1]}]` : ""),
+    // Heutiger Name [deutsch, englisch]: Zutat der Edition, deshalb immer in eckigen Klammern und mit der Klasse "zusatz".
+    // Ist der Name im Druck falsch geschrieben, steht "richtig:" davor.
+    heutiger: (namen) => namen[sprache === "de" ? 0 : 1],
+    heute: (namen, schreibfehler) => (namen ? `[${schreibfehler ? t("richtig", bb.heutiger(namen)) : bb.heutiger(namen)}]` : ""),
     // Sprungmarke der Adresse; ungültige Zeichenfolgen wie "#100%" zählen als keine
     marke: () => { try { return decodeURIComponent(location.hash.slice(1)); } catch { return ""; } },
     wurzel,

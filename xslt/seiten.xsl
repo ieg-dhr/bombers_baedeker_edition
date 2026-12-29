@@ -25,7 +25,7 @@
                                     <label><input type="checkbox" value="{.}" checked=""/><span class="prio {bb:klasse(.)}">({.})</span> {bb:t('stufe-' || (if (. = '1+') then '1plus' else if (. = '-') then '0' else .))}</label>
                                 </xsl:for-each>
                             </fieldset>
-                            <fieldset id="f-branche"><legend>{bb:t('branche')}</legend><p class="knoepfe"><button type="button" data-alle="1">{bb:t('alle')}</button> <button type="button" data-alle="0">{bb:t('keine')}</button></p></fieldset>
+                            <fieldset id="f-branche"><legend>{bb:t('branche')}</legend><p class="zusatz klein">{bb:t('filter-einheitlich')}</p><p class="knoepfe"><button type="button" data-alle="1">{bb:t('alle')}</button> <button type="button" data-alle="0">{bb:t('keine')}</button></p></fieldset>
                             <p id="kartenzahl" role="status"/>
                             <details id="ortswahl"><summary>{bb:t('karte-liste')}</summary><ul/></details>
                             <p class="klein">{bb:t('karte-hinweis', count($orte//tei:place[not(tei:location) and number(tei:note[@type='eintraege']) &gt; 0]))}<xsl:variable name="falsch" select="$hinweis[number(tei:note[@type='eintraege']) &gt; 0]"/><xsl:if test="$falsch"><xsl:call-template name="satz"><xsl:with-param name="id" select="'karte-falsch'"/><xsl:with-param name="w1"><xsl:for-each select="$falsch"><xsl:if test="position() &gt; 1">{if (position() = last()) then bb:t('und') else ', '}</xsl:if><a href="{@xml:id}.html">{tei:placeName}</a></xsl:for-each></xsl:with-param></xsl:call-template></xsl:if></p>

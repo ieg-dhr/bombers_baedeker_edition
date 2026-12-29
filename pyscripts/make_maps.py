@@ -148,7 +148,7 @@ def druckkarten(orte):
     assert not fremd, f"register/karten/druck.json nennt unbekannte Orte: {sorted(fremd)}"
     for o in orte:
         prio = max((e["prio"] for e in o["eintraege"]), key=lambda p: rang.get(p, -1), default="")
-        kopf = {"id": o["id"], "name": o["name"], "n": len(o["eintraege"]), "prio": prio} | ({"heute": o["heute"]} if o.get("heute") else {})
+        kopf = {"id": o["id"], "name": o["name"], "n": len(o["eintraege"]), "prio": prio} | ({"heute": o["heute"], "schreibfehler": o["schreibfehler"]} if o.get("heute") else {})
         karten = []
         if o["id"] in quelle["staedte"]["namen"]:
             aus["staedte"]["orte"].append(kopf | {"rahmen": quelle["staedte"]["namen"][o["id"]]})

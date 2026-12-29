@@ -5,7 +5,8 @@ await pagefind.init();
 
 // Namen der Filter in Index und Adresszeile, in beiden Sprachen gleich, und ihre Beschriftung
 const GRUPPEN = { Priorität: "prioritaet", Branche: "branche", Firma: "firma", Region: "filter-region" };
-const KLASSE = { "(1+)": "p1plus", "(1)": "p1", "(2)": "p2", "(3)": "p3", "(-)": "p0" };
+const HINWEIS = { Branche: "filter-einheitlich", Region: "filter-regionen" }; // was hier vom Wortlaut des Drucks abweicht
+const KLASSE = { "1+": "p1plus", 1: "p1", 2: "p2", 3: "p3", "-": "p0" };
 const RANG = ["(1+)", "(1)", "(2)", "(3)", "(-)", "ohne Angabe"];
 const feld = document.getElementById("q");
 const kasten = document.getElementById("filter");
@@ -31,7 +32,7 @@ for (const g of Object.keys(GRUPPEN)) {
   const d = document.createElement("details");
   const vorwahl = adresse.getAll(g);
   d.open = g === "Priorität" || g === "Branche" || vorwahl.length > 0;
-  d.innerHTML = `<summary>${bb.t(GRUPPEN[g])}</summary><div class="rolle"></div>`;
+  d.innerHTML = `<summary>${bb.t(GRUPPEN[g])}</summary>${HINWEIS[g] ? `<p class="zusatz klein">${bb.t(HINWEIS[g])}</p>` : ""}<div class="rolle"></div>`;
   for (const [w] of werte) {
     const l = document.createElement("label");
     l.innerHTML = '<input type="checkbox"> <span></span> <span class="anzahl"></span>';
@@ -52,7 +53,8 @@ const zeigen = async () => {
     const a = li.querySelector("a");
     a.href = t.meta.ziel;
     a.textContent = t.meta.title;
-    if (t.meta.prio) li.querySelector(".kopf").insertAdjacentHTML("beforeend", `<span class="prio ${KLASSE[t.meta.prio]}">${t.meta.prio}</span>`);
+    // [2] statt (2): Priorität vom DH Lab ergänzt
+    if (t.meta.prio) li.querySelector(".kopf").append(Object.assign(document.createElement("span"), { className: `prio ${KLASSE[t.meta.prio.slice(1, -1)]}`, textContent: t.meta.prio, title: t.meta.prio.startsWith("[") ? bb.t("prio-ergaenzt") : "" }));
     li.querySelector(".ort-zeile").textContent = [t.meta.ort ?? bb.t(t.meta.art === "vorwort" ? "vorwort-treffer" : "ortsbeschreibung"), t.meta.branche, bb.t("seite-im-satz", t.meta.seite)].filter(Boolean).join(", ");
     li.querySelector(".auszug").innerHTML = t.excerpt;
     liste.append(li);
@@ -88,12 +90,12 @@ const zeigeHeutige = async (wort, dieser) => {
     if (dieser !== lauf) return;
     passend = namen.filter(([, , , formen]) => formen.split(" | ").some((f) => f === q || (q.length > 3 && (f.startsWith(q) || q.split(" ").includes(f)))));
   }
-  heutiger.replaceChildren(...passend.slice(0, 5).map(([id, name, heute]) => {
+  heutiger.replaceChildren(...passend.slice(0, 5).map(([id, name, heute, , schreibfehler]) => {
     const p = Object.assign(document.createElement("p"), { className: "zusatz" });
     const kurz = name.replace(/\s*[(/].*$/, "");
     const ort = Object.assign(document.createElement("a"), { href: `ort-${id}.html`, textContent: name });
     const im_text = Object.assign(document.createElement("a"), { href: `?q=${encodeURIComponent(kurz)}`, textContent: bb.t("heute-suchen", kurz) });
-    p.append(`${bb.t("heute-treffer")} ${bb.heute(heute)}. ${bb.t("heute-quelle")} `, ort, ". ", im_text);
+    p.append(`${bb.t(schreibfehler ? "richtig-treffer" : "heute-treffer")} ${bb.heute(heute)}. ${bb.t("heute-quelle")} `, ort, ". ", im_text);
     return p;
   }));
 };

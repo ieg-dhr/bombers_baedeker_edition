@@ -30,7 +30,7 @@
   const lage = L.layerGroup().addTo(karte);
   const gewaehlt = (id) => new Set([...document.querySelectorAll(`#${id} input:checked`)].map((i) => i.value));
   const punkte = new Map();
-  const heutiger = (o) => Object.assign(document.createElement("span"), { className: "zusatz", textContent: bb.heute(o[6]) });
+  const heutiger = (o) => Object.assign(document.createElement("span"), { className: "zusatz", textContent: bb.heute(o[6], o[7]) });
   const inhalt = (o, treffer) => {
     const d = document.createElement("div");
     d.innerHTML = `<h2><a href="ort-${o[0]}.html"></a></h2><ul lang="en"></ul>`;
@@ -42,7 +42,8 @@
       a.href = `ort-${o[0]}.html#${o[0]}.${nr}`;
       a.textContent = e[0];
       li.append(a);
-      if (e[2]) li.insertAdjacentHTML("beforeend", `<span class="prio ${KLASSE[e[2]]}">(${e[2]})</span>`);
+      // e[3]: Priorität vom DH Lab ergänzt, deshalb wie auf der Ortsseite in eckigen Klammern
+      if (e[2]) li.append(Object.assign(document.createElement("span"), { className: `prio ${KLASSE[e[2]]}`, textContent: e[3] ? `[${e[2]}]` : `(${e[2]})`, title: e[3] ? bb.t("prio-ergaenzt") : "" }));
       d.querySelector("ul").append(li);
     }
     return d;
@@ -58,7 +59,7 @@
       n += treffer.length;
       const rang = Math.max(...treffer.map(([e]) => RANG[e[2]]));
       const m = L.circleMarker([o[3], o[4]], { radius: 2.6 + 1.7 * Math.sqrt(treffer.length), color: RAND[rang] ?? "#ffffff", weight: 1, fillColor: FARBE[rang], fillOpacity: 0.94 });
-      m.bindTooltip(`${[o[1], bb.heute(o[6])].filter(Boolean).join(" ")}: ${treffer.length}`).bindPopup(() => inhalt(o, treffer), { minWidth: 270, maxWidth: 340 });
+      m.bindTooltip(`${[o[1], bb.heute(o[6], o[7])].filter(Boolean).join(" ")}: ${treffer.length}`).bindPopup(() => inhalt(o, treffer), { minWidth: 270, maxWidth: 340 });
       m.addTo(lage);
       punkte.set(o[0], m);
     }

@@ -25,15 +25,16 @@ Die Edition entsteht aus der TEI-Datei in [ieg-dhr/bombers_baedeker](https://git
 
 ## Druck und Ergänzungen
 
-Die Ortsseiten zeigen den Wortlaut des Drucks in Schwarz. Ergänzungen und Berichtigungen des DH Lab (`resp="#DHLab"`) folgen in Blau und in eckigen Klammern. In Listen, Karte und Suche stehen die Namen in der ergänzten Form, ebenfalls mit Klammern; die Suche findet auch die Form des Drucks.
+Die Ortsseiten zeigen den Wortlaut des Drucks in Schwarz. Ergänzungen und Berichtigungen des DH Lab (`resp="#DHLab"`) folgen in Blau und in eckigen Klammern. In Listen, Karte und Suche stehen Namen, Regionen und Prioritäten in der ergänzten Form, ebenfalls mit Klammern; die Suche findet auch die Form des Drucks. `check_site.py` vergleicht Regionen und Prioritäten mit der TEI-Datei.
 
 | TEI | Ortsseite |
 | --- | --- |
 | `choice` mit `orig` und `reg` | `" " " [Focke Wulf G.m.b.H.] Hastedt` |
 | `choice` mit `sic` und `corr` | `Ashaffenburg [Aschaffenburg]` |
-| `supplied` | `[Reinickendorf West Waldstr.]`, Priorität `[2]` statt `(2)` |
+| `supplied` | `[Reinickendorf West Waldstr.]`, Priorität `[2]` statt `(2)`, auch in Suche, Zielkarte und Firmenregister |
 | `choice` mit `sic` und leerem `corr` | `[im Druck doppelt]` hinter dem Text, den der Druck versehentlich zweimal hat |
-| `region` mit `orig` und `reg` | wie im Druck, in Listen und Suche einheitlich |
+| `region` mit `orig` und `reg` | wie im Druck, auch in der Ortsliste; nur der Filter der Suche nutzt `reg` |
+| `corr` mit `cert="medium"` bei Koordinaten | Hinweis, dass die Berichtigung nicht sicher ist |
 | `note type="editorial"` | „Anmerkung des DH Lab“ unter dem Ortskopf |
 | `label/@n` mit `orig` und `reg` | Überschrift wie im Druck, einheitliche Bezeichnung als Tooltip |
 
@@ -47,7 +48,7 @@ Der Name des Drucks bleibt überall stehen. Der heutige Name ist Zutat der Editi
 "insterburg": {"name": "Tschernjachowsk", "en": "Chernyakhovsk", "wikidata": "Q5655"}
 ```
 
-`en` steht nur da, wenn der Name auf Englisch anders lautet. Aufgenommen sind Orte, die heute anders heißen oder anders geschrieben werden. Bei Stadtteilen steht die Stadt in runden Klammern. Orte, die nur eingemeindet wurden und ihren Namen behalten haben, fehlen. Die Zuordnungen sind mit Wikidata abgeglichen (Name und Lage) und vom DH Lab bestätigt.
+`en` steht nur da, wenn der Name auf Englisch anders lautet. `"schreibfehler": true` steht bei Orten, deren Name im Druck falsch geschrieben ist. Dort heißt der Zusatz `Glausig [richtig: Glauzig]`. Aufgenommen sind Orte, die heute anders heißen oder anders geschrieben werden. Bei Stadtteilen steht die Stadt in runden Klammern. Orte, die nur eingemeindet wurden und ihren Namen behalten haben, fehlen. Die Zuordnungen sind mit Wikidata abgeglichen (Name und Lage) und vom DH Lab bestätigt.
 
 ### TEI-Auszüge
 

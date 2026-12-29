@@ -240,7 +240,7 @@ figure.breit { margin-top: 1.5rem; max-width: 78rem; }
 .belegort ul { list-style: none; padding: 0; margin: 0; }
 .belegort li { margin-bottom: 1rem; }
 .belegort p { margin: 0; }
-.belegort .kopf { display: flex; justify-content: space-between; gap: 1rem; font-weight: 600; }
+.belegort .kopf { display: flex; justify-content: space-between; align-items: start; gap: 1rem; font-weight: 600; }
 .ort-zeile { font-size: .92rem; color: var(--grau); }
 blockquote { margin: .3rem 0 0; }
 
@@ -289,7 +289,7 @@ input[type=radio] { accent-color: var(--leinen); width: 1.05rem; height: 1.05rem
 .leaflet-popup-content { margin: .9rem 1.1rem; max-height: 19rem; overflow-y: auto; font-size: .97rem; line-height: 1.4; }
 .leaflet-popup-content h2 { font-size: 1.15rem; margin-bottom: .4rem; }
 .leaflet-popup-content ul { list-style: none; margin: 0; padding: 0; }
-.leaflet-popup-content li { display: flex; justify-content: space-between; gap: .8rem; padding: .2rem 0; border-top: 1px solid var(--linie); }
+.leaflet-popup-content li { display: flex; justify-content: space-between; align-items: start; gap: .8rem; padding: .2rem 0; border-top: 1px solid var(--linie); }
 .leaflet-bar a { border-radius: 0 !important; }
 
 /* Suche */
@@ -306,7 +306,7 @@ input[type=radio] { accent-color: var(--leinen); width: 1.05rem; height: 1.05rem
 #trefferzahl { font-size: 1.15rem; font-weight: 600; margin: .2rem 0 1rem; }
 #treffer { list-style: none; margin: 0; padding: 0; }
 #treffer li { border-top: 1px solid var(--linie); padding: .9rem 0; }
-#treffer .kopf { display: flex; justify-content: space-between; gap: 1rem; font-weight: 600; margin: 0; }
+#treffer .kopf { display: flex; justify-content: space-between; align-items: start; gap: 1rem; font-weight: 600; margin: 0; }
 #treffer .ort-zeile { margin: 0 0 .25rem; }
 #treffer .auszug { margin: 0; }
 mark { background: #ffe58a; color: inherit; }

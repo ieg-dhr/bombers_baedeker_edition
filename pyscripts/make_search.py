@@ -17,6 +17,8 @@ from pathlib import Path
 
 from lxml import etree
 
+from prepare import kurz
+
 ROOT = Path(__file__).resolve().parent.parent
 T = "{http://www.tei-c.org/ns/1.0}"
 HILFE = ROOT / "data/suchseiten"
@@ -57,10 +59,12 @@ def main():
         for e in o["eintraege"]:
             nr += 1
             p = f"({e['prio']})" if e["prio"] else ""
+            # angezeigt wie auf der Ortsseite: [2], wenn das DH Lab die Priorität ergänzt hat; der Filter fasst beide zusammen
+            gezeigt = f"[{e['prio']}]" if e["prio_ergaenzt"] else p
             druck = f"Im Druck: {e['name_druck'].rstrip('.')}. " if e["name_druck"] else ""
             schreibe(nr, f"{e['name'].rstrip('.')}. {druck}{e['text']}",
-                     {"title": e["name"] if len(e["name"]) < 110 else e["name"][:90].rsplit(" ", 1)[0] + " …",
-                      "ort": o["name"], "branche": branche(e["branche"]) if e["branche"] else "", "seite": e["seite"].strip("[]"), "prio": p, "ziel": f"ort-{o['id']}.html#{e['id']}"},
+                     {"title": kurz(e["name"]),
+                      "ort": o["name"], "branche": branche(e["branche"]) if e["branche"] else "", "seite": e["seite"].strip("[]"), "prio": gezeigt, "ziel": f"ort-{o['id']}.html#{e['id']}"},
                      {"Priorität": [p or "ohne Angabe"], "Branche": [branche(e["branche"])], "Region": [o["region"]], "Firma": zu_firma.get(e["id"], [])})
     seite = ""
     for d in etree.parse(str(ROOT / "data/anhang/vorwort.xml")).iter(f"{T}pb", f"{T}div"):

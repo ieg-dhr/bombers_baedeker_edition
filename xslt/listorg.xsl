@@ -92,7 +92,7 @@
                                             <ul>
                                                 <xsl:for-each select="current-group()">
                                                     <li>
-                                                        <p class="kopf"><a href="ort-{@ort}.html#{@eintrag}" lang="en">{name}</a><xsl:if test="@prio != ''"><xsl:text> </xsl:text><span class="prio {bb:klasse(@prio)}">({@prio})</span></xsl:if></p>
+                                                        <p class="kopf"><a href="ort-{@ort}.html#{@eintrag}" lang="en">{name}</a><xsl:if test="@prio != ''"><xsl:text> </xsl:text><xsl:choose><xsl:when test="@prio-ergaenzt"><span class="prio {bb:klasse(@prio)}" title="{bb:t('prio-ergaenzt')}">[{@prio}]</span></xsl:when><xsl:otherwise><span class="prio {bb:klasse(@prio)}">({@prio})</span></xsl:otherwise></xsl:choose></xsl:if></p>
                                                         <p class="ort-zeile">{if (@branche != '') then bb:branche(@branche) || ', ' || bb:t('seite-im-satz', bb:seitenzahl(@seite)) else bb:t('seite', bb:seitenzahl(@seite))}</p>
                                                         <xsl:if test="normalize-space(beleg)"><blockquote lang="en">{beleg}</blockquote></xsl:if>
                                                     </li>
